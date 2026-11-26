@@ -233,3 +233,15 @@ In Reports page, click Email subscription adjacent to Add button at the upper-ri
 Start typing the report name in the Reports field to select the report name from the drop-down list. Choose the frequency of e-mail as daily, weekly, monthly as per your choice, add the subject of the email and click Add to subscribe.
 
 Click Edit to modify the subscription. Click Remove to delete the subscription.
+
+## Public Catalog Reports {#public-catalog-reports}
+
+Public Catalog Reports in Adobe Learning Manager allow Administrators to track learning content consumption by visitors who access public catalogs without signing in. These reports provide insights into the content accessed by visitors and the number of unique non-logged-in users who consume learning content each month.
+
+The following reports are available:
+- **Content consumption**: Provides details of the learning content accessed by non-logged-in visitors within a selected date range, including the visitor ID, access date and time, content type, and associated learning objects.
+- **Monthly active users**: Provides a monthly count of unique non-logged-in visitors who consume learning content. Multiple content accesses by the same visitor within a month are counted as a single user.
+
+Both reports are available for download in CSV format.
+
+See [Download Public Catalog reports](../../administrators/feature-summary/experience-builder/non-logged-in-experience.md) for more information.

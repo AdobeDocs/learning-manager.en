@@ -12,13 +12,25 @@ Adobe Learning Manager native portal will support a non-logged way of accessing 
 
 The non-logged in experience enables learners to browse courses without being logged in to a portal.
 
-For the non-logged in homepage to be enabled, the Integration Admin must enable and configure the [Training Data Connector](/help/migrated/integration-admin/feature-summary/connectors.md#training-data-access).
+## Activate Public Catalog
 
-The training can then be exported from the connector.
+To enable the non-logged in experience, the Administrator must activate Public Catalog in Adobe Learning Manager.
+
+1. Log in to Adobe Learning Manager as an Administrator.
+1. Select **[!UICONTROL Settings]** from the left navigation pane.
+1. Select **[!UICONTROL Public Catalog]**.
+1. Select **[!UICONTROL Activate Public Catalog]**.
+1. Select **[!UICONTROL Proceed]** to confirm the activation.
 
 >[!NOTE]
 >
->Ensure that the option Native Learning Manager is selected. 
+>Once activated, Public Catalog cannot be deactivated.
+
+After activation, the Administrator can select the catalogs to make publicly accessible, enable content playback for eligible learning modules, and configure search and AI discoverability, overview page metadata, and data delivery settings.
+
+For existing accounts that previously used the Training Data Access (TDA) connector, existing configurations are preserved, and previously enabled catalogs are automatically selected.
+
+See Non-logged-in learning in Adobe Learning Manager for more information.
 
 The Administrator can modify and configure the homepage, which is meant for non-logged in users.
 
