@@ -319,6 +319,21 @@ Create and manage a library of physical or virtual classroom locations. These lo
 
 See [Add classroom locations in Adobe Learning Manager](/help/migrated/administrators/feature-summary/classroom.md) for more information.
 
+## Public Catalog
+
+The Public Catalog setting in Adobe Learning Manager lets administrators make learning content accessible to visitors without requiring them to sign in. Administrators can control which catalogs are publicly available, enable content playback for eligible learning modules, and configure how search engines and AI assistants discover public learning pages.
+
+**Key points**
+
+- Select specific catalogs or make all catalogs publicly accessible.
+- Allow visitors to browse courses, learning paths, and certifications without signing in.
+- Enable content playback for supported self-paced learning modules marked for public consumption by authors.
+- Configure public discoverability and control access for search and AI crawlers.
+- Configure default and individual learning object metadata.
+- Manage data delivery settings for custom or headless learning experiences.
+
+See [Non-logged-in learning in Adobe Learning manager](../experience-builder/non-logged-in-experience.md) for more information.
+
 ## Reports
 
 This section allows you to configure Compliance and Group Success dashboards. 

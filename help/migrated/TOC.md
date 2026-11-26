@@ -222,6 +222,7 @@ nudge: true
    * [User login](authors/feature-summary/user-login.md)
    * [Content library](authors/feature-summary/content-library.md)
    * [Create, modify, and publish courses](authors/feature-summary/courses.md)
+   * {hide-from-toc} [Create a non-logged-in course](./authors/feature-summary/non-logged-in-course.md)
    * [Create a course with Safe Exam Browser](./authors/feature-summary/create-a-course-with-safe-exam-browser.md)
    * [Create a learning path](/help/migrated/authors/feature-summary/create-learning-path.md)
    * [Catalogs](authors/feature-summary/catalogs.md)
@@ -307,6 +308,7 @@ nudge: true
    * [Log in](learners/feature-summary/user-login.md)
    * [Profile Settings](learners/feature-summary/settings.md)
    * [Catalogs](learners/feature-summary/catalogs.md)
+   * {hide-from-toc} [Preview a non-logged in course](../migrated/learners/feature-summary/non-logged-in-course-learners.md)
    * Virtual Coach {#virtualcoach}
       * [Practice a role play with Virtual Coach](learners/feature-summary/virtual-coach/practice-role-play-with-virtual-coach.md)
       * [Understand your Virtual Coach performance report](learners/feature-summary/virtual-coach/understand-virtual-coach-performance-report.md)
