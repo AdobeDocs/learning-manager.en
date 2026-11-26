@@ -87,11 +87,3 @@ A lock icon indicates that the module is not available for public consumption. A
 
 * The module is eligible for public consumption.
 * The module is enabled for public consumption.
-
-### Why cannot an Author see the public consumption option?
-
-The public consumption controls are available to Authors only after the Administrator enables public content playback in the Public Catalog settings. The Administrator must verify that public content playback is enabled in **Admin Settings** > **Public Catalog**.
-
-### Why cannot an Author add or edit search metadata?
-
-The options to edit the meta title and meta description become available only after the learning object is published. Author must publish the learning object before adding or editing its search metadata.
