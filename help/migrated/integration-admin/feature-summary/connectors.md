@@ -248,7 +248,7 @@ For more information, see [Activate Public Catalog](../../administrators/feature
 
 ## eCommerce and marketing connectors
 
-These connectors enable monetization of learning content and integration with marketing automation platforms.
+These connectors enables the monetization of learning content and integration with marketing automation platforms.
 
 ### Adobe Commerce connector
 
