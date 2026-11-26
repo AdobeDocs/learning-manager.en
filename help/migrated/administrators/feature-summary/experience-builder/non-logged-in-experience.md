@@ -9,7 +9,7 @@ exl-id: e4685cab-08ca-4b6b-93f4-a9eecf382dc4
 
 The non-logged-in experience in Adobe Learning Manager allows organizations to make their learning content and portal pages accessible to visitors without requiring them to sign in. This helps organizations reach external audiences, promote training programs, and provide prospective learners, customers, and partners with access to publicly available learning resources.
 
-Using Experience Builder, administrators can create and customize public-facing pages through a drag-and-drop interface. They can showcase courses, learning paths, categories, and promotional content using supported widgets. Branding and localization options help organizations tailor the learning experience to their brand identity and audience requirements.
+Administrators can create and customize public-facing pages through a drag-and-drop interface. They can showcase courses, learning paths, categories, and promotional content using supported widgets. Branding and localization options help organizations tailor the learning experience to their brand identity and audience requirements.
 
 Visitors can browse public catalogs, search and filter learning content, and view overview pages for courses, learning paths, and certifications. When administrators enable content playback, visitors can also play eligible self-paced learning modules that authors have marked for public consumption. Enrollment and personalized learning features continue to require visitors to sign in.
 
