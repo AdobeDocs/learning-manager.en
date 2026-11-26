@@ -12,7 +12,7 @@ product_v2:
 
 Adobe Learning Manager exposes a learner assistant agent, `almLearnerAssistant`, over the open A2A protocol. Any A2A-compatible client (including your own custom agents or supported third-party AI assistants) can discover its capabilities and call it directly, using your organization's existing Adobe Learning Manager OAuth credentials.
 
-The agent can answer learning questions grounded in your organization's own catalog, build personalized multi-course learning paths, and guide learners through using Adobe Learning Manager — all through a standard, discoverable interface.
+The agent can answer learning questions grounded in your organization's own catalog, build personalized multi-course learning paths, and guide learners through using Adobe Learning Manager, all through a standard, discoverable interface.
 
 ## What is A2A, and why does it matter here?
 
@@ -27,7 +27,7 @@ Adobe Learning Manager's public agent card advertises three distinct skills. Eac
 
 ### Learning Q&A
 
-answer_assistant
+**answer_assistant**
 
 Answers factual, conceptual, and content-specific learning questions grounded in your organization's own Adobe Learning Manager catalog — courses, certifications, learning plans, and job aids. Can summarize a specific item or compare two side by side.
 
@@ -35,7 +35,7 @@ Answers factual, conceptual, and content-specific learning questions grounded in
 
 ### Personalized Learning Paths
 
-learning_path_assistant
+**learning_path_assistant**
 
 Runs a guided conversation to understand a learner's goal, target role, or skill gap, and produces a saved, structured, multi-course learning path — not just a one-off answer.
 
@@ -43,7 +43,7 @@ Runs a guided conversation to understand a learner's goal, target role, or skill
 
 ### How-To Guidance
 
-knowledge_assistant
+**knowledge_assistant**
 
 Step-by-step guidance for using Adobe Learning Manager itself as a learner — enrolling in courses, tracking progress, badges, and certificates. Sourced from official Experience League documentation.
 
@@ -70,7 +70,7 @@ Step-by-step guidance for using Adobe Learning Manager itself as a learner — e
    ```
 3. Send a message
 
-   POST a JSON-RPC request to the URL in the agent card's `supportedInterfaces`. The example below uses A2A 1.0 (`SendMessage`). Use `SendStreamingMessage` with `Accept: text/event-stream` to receive the answer incrementally. Legacy A2A 0.3 clients can keep using `message/send` / `message/stream` — see [Protocol versions](#versions).
+   POST a JSON-RPC request to the URL in the agent card's `supportedInterfaces`. The example below uses A2A 1.0 (`SendMessage`). Use `SendStreamingMessage` with `Accept: text/event-stream` to receive the answer incrementally. Legacy A2A 0.3 clients can keep using `message/send` / `message/stream`.
 
    ```
    POST <endpoint from supportedInterfaces>
@@ -94,7 +94,7 @@ Step-by-step guidance for using Adobe Learning Manager itself as a learner — e
    ```
 4. Read the answer and keep the conversation going
 
-   Join the agent's text in order (see [Reading streaming responses](#streaming)), show citations, and send follow-ups with the returned `contextId` (and `taskId` when the agent is waiting for input).
+   Join the agent's text in order, show citations, and send follow-ups with the returned `contextId` (and `taskId` when the agent is waiting for input).
 
 ## Agent card, skills and extended card
 
@@ -108,7 +108,7 @@ The agent card at `/.well-known/agent-card.json` is public and does not require 
 | `defaultInputModes` | `text/plain`, `application/json` (JSON is used for [learning-object references](#entities)) |
 | `defaultOutputModes` | `text/plain` (structured data such as citations is delivered as JSON data parts) |
 | `securitySchemes` / `securityRequirements` | HTTP `bearer` authentication with the Adobe Learning Manager access token — see [Authentication](#auth). The scheme currently also carries `bearerFormat: "JWT"`; Adobe Learning Manager access tokens are **opaque strings, not JWTs**, so don't decode or validate them as JWTs. |
-| `skills[]` | The three skills below, each with `id`, `name`, `description`, `tags` and `examples`. The [extended card](#agent-card) lists the skills enabled for the signed-in learner's account. |
+| `skills[]` | The three skills below, each with `id`, `name`, `description`, `tags` and `examples`. The extended card lists the skills enabled for the signed-in learner's account. |
 
 | Skill id | Name | Use it for |
 | --- | --- | --- |
@@ -134,7 +134,7 @@ Because `capabilities.extendedAgentCard` is `true`, an authenticated client can 
 
 The skill `id`, `name`, `description`, `tags` and `examples` in the extended card can differ from the public card, and they can differ between accounts. This is expected. After authentication, use the extended card and don't hard-code skill ids from the public card. Skills are informational either way: requests always go to the same endpoint and the agent does the routing.
 
-## Authentication
+## Authentication {#auth}
 
 | Property | Value |
 | --- | --- |
@@ -156,7 +156,7 @@ The same applies to streaming requests: the 401 is returned as a normal HTTP res
 
 Do not copy browser cookies, browser session credentials, or other browser-generated headers into an A2A integration, never hard-code tokens, and never write tokens to logs or put them in URLs. When a learner signs out or switches account, clear any cached extended card and conversation state for them.
 
-### Obtaining a learner access token
+### Obtaining a learner access token {#obtain-token}
 
 The A2A endpoint uses the standard Adobe Learning Manager OAuth 2.0 authorization-code flow. All OAuth URLs use the same `<your-alm-domain>` as the agent card. Full details are in the [Developer Manual](https://experienceleague.adobe.com/en/docs/learning-manager/using/integration/developer-manual).
 
@@ -249,7 +249,7 @@ Use `"method": "SendMessage"` and `Accept: application/json`. The call returns o
 | `id` | Yes | JSON-RPC request id. New value for every request. |
 | `message.messageId` | Yes | New, unique value for every turn. |
 | `message.role` | Yes | `ROLE_USER` |
-| `message.parts` | Yes | One text part with the learner's message, plus an optional JSON data part for [learning-object references](#entities). Other part types (files, images, raw bytes) are rejected. |
+| `message.parts` | Yes | One text part with the learner's message, plus an optional JSON data part for learning-object references. Other part types (files, images, raw bytes) are rejected. |
 | `message.contextId` | No | Omit on the first turn — the agent creates one and returns it. Send it on every follow-up. |
 | `message.taskId` | No | Send it to answer a task that is waiting for input (`INPUT_REQUIRED`). Never send the id of a finished task. |
 | `configuration` | No | Optional A2A 1.0 request configuration. `historyLength` limits the `history` returned (`0` returns none). `returnImmediately: true` makes `SendMessage` return straight away with a `TASK_STATE_WORKING` task, which you then poll with `GetTask`. `acceptedOutputModes` is ignored (output is always text plus JSON data parts). The 0.3 field `blocking` has no effect on 1.0 requests. |
@@ -281,7 +281,7 @@ You can fetch a task later with `GetTask` (`{"id": "<taskId>"}`), which returns 
 { "jsonrpc": "2.0", "id": "1", "result": { "task": { "id": "<taskId>", … } } }
 ```
 
-To build the answer from a `GetTask` result (for example after `returnImmediately: true`), follow [Reading non-streaming responses](#nonstreaming).
+To build the answer from a `GetTask` result (for example after `returnImmediately: true`), refer to Reading non-streaming responses.
 
 ## Reading streaming responses
 
@@ -314,7 +314,7 @@ data: {"jsonrpc":"2.0","id":"1","result":{"statusUpdate":{"taskId":"<taskId>","c
 3. **Always merge `citations` artifacts, including those with `isFullResponse: true`,** keyed by marker number. The consolidated copy repeats citations you may already have, and merging by key removes the duplicates. Some responses deliver citations *only* in the consolidated copy, so skipping it would lose them. See [Citations](#structured).
 4. Some status updates have an empty `message` — ignore them.
 5. Data parts with `"type": "reasoning"` are progress notes about what the agent is doing. Display `text` as a progress indicator, or ignore them; they are not part of the answer. Example: `{"type": "reasoning", "reasoningType": "thinking", "text": "Searching for the right courses…"}`. `reasoningType` is informational and new values may appear.
-6. The turn ends with a status update in one of the end-of-turn states listed in [Protocol versions](#versions); the stream then closes.
+6. The turn ends with a status update in one of the end-of-turn states listed in Protocol versions; the stream then closes.
 
 ## Reading non-streaming responses
 
@@ -428,7 +428,7 @@ Only `query` is required, and `include=model.instances` is needed to get `instan
 }
 ```
 
-Every placeholder in the text must have a matching key in `entities`. Other examples: "What are the prerequisites for {1}?", "What will I learn after completing {1}?", "Explain <topic> from {1}.", "Create a revision plan based on {1}."
+Every placeholder in the text must have a matching key in `entities`. Other examples: "What are the prerequisites for {1}?", "What will I learn after completing {1}?", "Explain topic from {1}.", "Create a revision plan based on {1}."
 
 ### 3. Compare two learning objects
 
@@ -490,7 +490,7 @@ Agent messages and artifacts carry `metadata.respondingEntity`, an array naming 
 
 Treat it as diagnostic only: values can change and their spelling can vary between events in the same response (for example `yukonGenAiAgent` on messages but `yukon_genai_agent` on citation artifacts, or `knowledgeAgent` and `knowledgeagent`), so normalize before comparing (lowercase and remove `_`). It may be absent (don't reject an otherwise valid response because of that), and it must never be used for authorization or to route requests on the client side.
 
-## Errors
+## Errors {#errors}
 
 Protocol errors are returned as a JSON-RPC `error` object with **HTTP 200**. When `error.data` contains a `google.rpc.ErrorInfo` entry, its `reason` is a stable, machine-readable code — prefer it over the message text.
 
@@ -519,7 +519,7 @@ The codes above apply to A2A 1.0 requests. A2A 0.3 requests can receive a generi
 
 If the agent itself cannot complete an answer (for example, a dependent service is temporarily unavailable), it usually replies with an explanatory text message rather than an error — display it to the learner.
 
-## Limits & unsupported features
+## Limits and unsupported features
 
 | Topic | Details |
 | --- | --- |
@@ -530,7 +530,7 @@ If the agent itself cannot complete an answer (for example, a dependent service 
 | Push notifications | Not supported. Use streaming, or `GetTask` to check a task later. |
 | Scope | Learner use cases only. How-to guidance covers using Adobe Learning Manager as a learner, not admin, author or manager tasks. |
 
-## Protocol & technical reference
+## Protocol and technical reference
 
 | Capability | Details |
 | --- | --- |
