@@ -2,7 +2,7 @@
 title: Create a course for visitors who are not signed in
 description: Make self-paced course modules publicly consumable, restrict public access, and edit search and AI metadata for learning objects in Adobe Learning Manager.
 ---
-# Create a course for non-logged-in learners
+# Create a course for non-logged-in Learners
 
 Adobe Learning Manager allows Authors to make selected self-paced modules available to visitors without requiring them to sign in. This helps prospective learners preview course content before creating an account and allows organizations to make learning content accessible to a wider audience.
 
