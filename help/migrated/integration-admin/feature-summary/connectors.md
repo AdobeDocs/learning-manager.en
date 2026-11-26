@@ -240,7 +240,7 @@ The Training Data Access connector enables organizations to create custom learni
 - Headless learning experience creation.
 - Advanced search and ﬁltering capabilities.
 
-> [!NOTE]
+>[!NOTE]
 > 
 > Starting with the December 2026 (M47) release, the Training Data Access (TDA) connector is deprecated. Administrators must enable TDA through the Activate Public Catalog settings to continue using it.
 
