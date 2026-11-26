@@ -1418,14 +1418,45 @@ The UUID column is populated only if UUID is enabled at the account level. If it
 **I have a custom Administrator role, but I can't find this report**
 Confirm that your custom role has been granted Report privileges. Contact your account owner or a full Administrator to request this access if needed.
 
-## Public Catalog Reports {#public-catalog-reports}
+## Download Public Catalog reports {#public-catalog-reports}
 
-Public Catalog Reports in Adobe Learning Manager allow Administrators to track learning content consumption by visitors who access public catalogs without signing in. These reports provide insights into the content accessed by visitors and the number of unique non-logged-in users who consume learning content each month.
+**Public Catalog Reports** track visitors who play content in public catalogs. Browsing a catalog or viewing a learning object overview page does not count toward usage.
 
-The following reports are available:
-- **Content consumption**: Provides details of the learning content accessed by non-logged-in visitors within a selected date range, including the visitor ID, access date and time, content type, and associated learning objects.
-- **Monthly active users**: Provides a monthly count of unique non-logged-in visitors who consume learning content. Multiple content accesses by the same visitor within a month are counted as a single user.
+Adobe Learning Manager identifies each visitor using a unique visitor ID generated from browser signals. The ID remains consistent for the same browser on the same device but differs across browsers and devices. The ID cannot be decoded or linked to an individual user. If a visitor signs in or registers, Adobe Learning Manager counts them as a signed-in user rather than an anonymous visitor for that month.
 
-Both reports are available for download in CSV format.
+To download a **Public Catalog** **Report**:
 
-See [Download Public Catalog reports](../../administrators/feature-summary/experience-builder/non-logged-in-experience.md) for more information.
+1. Select **Reports** from the left navigation pane.
+
+2. Navigate to the **Public Catalog Reports** section.
+
+   ![Public catalog reports section](./assets/public-catalog-reports-section.png)
+
+3. Select one of the following reports:
+
+   1. **Content consumption**: When generating **Content consumption** report, choose a valid date range and select **Generate**. This report provides details about the content accessed by visitors who are not signed in, including the visitor ID, access date and time, content type, and the specific course, module, Learning Path, Certification, video, or audio resource accessed.
+
+      ![Content consumption report options](./assets/content-consumption-report-options.png)
+
+   2. **Monthly active users**: Select the report to initiate the download. A confirmation message appears, indicating that the report request has been submitted successfully. Once the report is ready, it is automatically downloaded to your default download folder. The **Monthly active users** report includes unique users based on their fingerprints, counting repeated access within the same month as a single user.
+
+   The report is downloaded in CSV format. Depending on the selected report type, the CSV file contains the following fields:
+
+**Content consumption fields**
+
+| **Field** | **Description** |
+|----|----|
+| Visitor ID | Unique anonymous identifier assigned to a visitor who accesses public learning content. |
+| Date Accessed | Date and time when the visitor accessed the content. |
+| Content Type | Types of content accessed, such as PDF or VIDEO. |
+| Module ID | Identifier of the module accessed. |
+| Course ID | Identifier of the course associated with the module. |
+| Resource | URL or identifier of the content resource accessed. |
+| Learning Reference | Reference to the associated learning object, when available. |
+
+**Monthly active users fields**
+
+| **Field** | **Description** |
+|----|----|
+| Month | Month and year for which usage is reported. |
+| Unique Non-Logged In Users | Number of unique visitors who played content without signing in during the specified month. Multiple content accesses by the same visitor within a month are counted as one. |

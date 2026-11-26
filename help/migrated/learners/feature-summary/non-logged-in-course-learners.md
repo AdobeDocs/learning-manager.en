@@ -60,16 +60,18 @@ To preview a course module:
 
    ![Course module open in the limited player](assets/locked-unlocked-course.png)
 
-## Frequently asked questions
+### Frequently asked questions
 
-### Why is not a course appearing on the public site?
++++ Why is not a course appearing on the public site?
 
 The Administrator must verify the Public Catalog configuration in **Admin Settings** > **Public Catalog**. For a course to appear on the public site, it must belong to a catalog that the Administrator has selected for public access.
 
 * **New accounts**: No catalogs are selected for public access by default. The Administrator must manually select the required catalogs.
 * **Existing accounts**: For accounts that previously used the non-logged-in experience, the previously enabled catalogs are preselected.
 
-### Why cannot an anonymous visitor play a module?
++++
+
++++ Why cannot an anonymous visitor play a module?
 
 Making a catalog publicly accessible does not automatically make its course modules available for public consumption.
 
@@ -81,9 +83,13 @@ Ensure that the following conditions are met:
 
 Classroom, virtual classroom, pre-work, and test-out content are not supported for anonymous consumption.
 
-### Why does a module display a lock icon?
++++
+
++++ Why does a module display a lock icon?
 
 A lock icon indicates that the module is not available for public consumption. Anonymous visitors must sign in to access the restricted content. If the module is intended for public consumption, the Author must verify that:
 
 * The module is eligible for public consumption.
 * The module is enabled for public consumption.
+
++++

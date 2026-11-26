@@ -2,13 +2,14 @@
 title: Create a course for visitors who are not signed in
 description: Make self-paced course modules publicly consumable, restrict public access, and edit search and AI metadata for learning objects in Adobe Learning Manager.
 ---
-# Create a course for visitors who are not signed in
+# Create a course for non-logged-in learners
 
 Adobe Learning Manager allows Authors to make selected self-paced modules available to visitors without requiring them to sign in. This helps prospective learners preview course content before creating an account and allows organizations to make learning content accessible to a wider audience.
 
 As an Author, you can control which supported course modules are publicly consumable, restrict public access when needed, and manage metadata for courses, learning paths and certifications to improve discoverability through search engines and AI assistants. You can also configure redirects for retired courses to direct visitors to relevant replacement content.
 
-> [!NOTE]
+>[!NOTE]
+> 
 > Learning objects are publicly discoverable only when an Administrator activates Public Catalog and makes their associated catalogs public. Custom metadata editing requires Administrator configuration. Search and AI discovery is available only for accounts with a custom domain.
 
 ## Make course modules available without signing in
@@ -37,7 +38,8 @@ To mark modules as publicly consumable:
 
 5. Select **Add Modules** in **Content** to add the core modules that make up the course.
 
-   > [!NOTE]
+   >[!NOTE]
+   > 
    > Public consumption applies only to **Content Modules**. Pre-work modules, test-out modules, Virtual Classroom and other non-self-paced modules, third-party licensed content, and acquired catalog content are not supported.
 
 6. Make the self-paced modules available using one of the following options:
@@ -111,12 +113,16 @@ Changes to courses and catalog associations in Adobe Learning Manager may take s
 | Add or remove a course from a catalog | Synchronization runs every 15 minutes, followed by 1 to 5 minutes of processing. | 15 to 20 minutes |
 | Enable or disable Enable Public consumption for modules | Changes apply only to courses created after catalog mapping is complete. The course synchronization timeline applies where relevant. | Not applicable |
 
-## Frequently asked questions
+### Frequently asked questions
 
-### Why cannot an Author see the public consumption option?
++++ Why cannot an Author see the public consumption option?
 
 The public consumption controls are available to Authors only after the Administrator enables public content playback in the Public Catalog settings. The Administrator must verify that public content playback is enabled in **Admin Settings** > **Public Catalog**.
 
-### Why cannot an Author add or edit search metadata?
++++
+
++++ Why cannot an Author add or edit search metadata?
 
 The options to edit the meta title and meta description become available only after the learning object is published. Author must publish the learning object before adding or editing its search metadata.
+
++++

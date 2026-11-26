@@ -1,7 +1,7 @@
 ---
-description: Explains how Experience Builder can publish public-facing learning pages and catalogs for anonymous visitors, including key capabilities, supported widgets, prerequisites (Training Data Access Connector), limitations, and guidance for configuration, scalability, and migration from the legacy non-logged-in homepage.
+description: Explains how Administrators can publish public-facing learning pages and catalogs for anonymous visitors, including key capabilities, supported widgets, prerequisites (Training Data Access Connector), limitations, and guidance for configuration, scalability, and migration from the legacy non-logged-in homepage.
 jcr-language: en_us
-title: Configure and manage non‑logged‑in pages in Experience Builder
+title: Configure and manage non‑logged‑in pages
 exl-id: e4685cab-08ca-4b6b-93f4-a9eecf382dc4
 ---
 
@@ -13,11 +13,11 @@ Administrators can create and customize public-facing pages through a drag-and-d
 
 Visitors can browse public catalogs, search and filter learning content, and view overview pages for courses, learning paths, and certifications. When administrators enable content playback, visitors can also play eligible self-paced learning modules that authors have marked for public consumption. Enrollment and personalized learning features continue to require visitors to sign in.
 
-Experience Builder adapts page content and widget visibility based on the visitor's sign-in status. Administrators can configure and preview the signed-in and non-logged-in experiences before publishing their pages.
+The Public Catalog page under Settings allows Administrators to select which catalogs are publicly accessible, control content playback, and manage how search engines and AI assistants discover public learning pages. Administrators can also configure page metadata and set up data delivery for custom or headless learning experiences.
 
-The Public Catalog page under Settings allows administrators to select which catalogs are publicly accessible, control content playback, and manage how search engines and AI assistants discover public learning pages. Administrators can also configure page metadata and set up data delivery for custom or headless learning experiences.
-
-Public Catalog replaces the Training Data Access (TDA) connector previously available in Integration Admin. For existing customers, configurations are preserved, and previously enabled catalogs are automatically selected in the Public Catalog settings.
+>[!NOTE]
+>
+> Public Catalog replaces the Training Data Access (TDA) connector previously available in Integration Admin. For existing customers, configurations are preserved, and previously enabled catalogs are automatically selected in the Public Catalog settings.
 
 ## Real-world use cases of non-logged-in experience
 
@@ -29,10 +29,10 @@ Public Catalog replaces the Training Data Access (TDA) connector previously avai
 
 ## Key concepts of non-logged in experience
 
-Experience Builder's non-logged-in experience lets you publicly showcase learning content and portal pages, allowing visitors to browse without logging in.
+Non-logged-in experience allows you publicly showcase learning content and portal pages, allowing visitors to browse without logging in.
 
 - **Configure Public Catalog:** Activate Public Catalog from **Settings > Public Catalog** and select the catalogs you want to make publicly accessible. Public Catalog replaces the Training Data Access (TDA) connector previously available in Integration Admin.
-- **Customize public-facing pages:** Create pages and menus using Experience Builder, add supported widgets, configure branding and localization, and preview both signed-in and non-logged-in experiences. Widget visibility adapts based on the visitor's sign-in status.
+- **Customize public-facing pages:** Create pages and menus, add supported widgets, configure branding and localization, and preview both signed-in and non-logged-in experiences. Widget visibility adapts based on the visitor's sign-in status.
 - **Enable learning content discovery:** Allow visitors to browse public catalogs, search and filter learning content, and view overview pages for courses, learning paths, and certifications without signing in.
 - **Enable content playback:** Allow visitors to play eligible self-paced learning modules that authors have marked for public consumption. Enrollment and personalized learning features continue to require authentication.
 - **Configure search and AI discoverability:** Control how search engines and AI assistants discover public learning pages. Configure default and individual learning object metadata to support discoverability.
@@ -60,7 +60,7 @@ Depending on the Public Catalog configuration, visitors can:
 
 ## What's not available without logging in
 
-On a non-logged-in Experience Builder site, visitors cannot access features or content that require user authentication. They are unable to enroll in trainings, start or consume courses, or access personalized widgets such as My Learning, Calendar, Compliance, Leaderboard, or Social Learning. These widgets depend on user-specific data and are only available after logging in.
+On a non-logged-in site, visitors cannot access features or content that require user authentication. They are unable to enroll in trainings, start or consume courses, or access personalized widgets such as My Learning, Calendar, Compliance, Leaderboard, or Social Learning. These widgets depend on user-specific data and are only available after logging in.
 
 Visitors also cannot perform actions like enrolling in a course or accessing any content that requires tracking progress or user context. Attempting to enroll or start a training prompts the visitor to log in or sign up before proceeding.
 
@@ -103,7 +103,8 @@ To activate the **Public Catalog**:
 
    The **Activate Public Catalog** pop-up window appears.
 
-   > [!NOTE]
+   >[!NOTE]
+   > 
    > Activating Public Catalog for an account cannot be reversed.
 
    ![Activate public catalog confirmation](./assets/activate-public-catalog-confirmation.png)
@@ -165,7 +166,8 @@ To enable public discoverability:
 
    The **Allowed crawlers** and **Default page metadata** options appear.
 
-   > [!NOTE]
+   >[!NOTE]
+   > 
    > Public discoverability can only be enabled for accounts with a custom domain.
 
    ![Public discoverability settings](./assets/public-discoverability-settings.png)
@@ -176,7 +178,8 @@ To enable public discoverability:
 
    2. **AI crawlers**: Allows the AI assistants such as OAI-SearchBot, Claude-SearchBot, PerplexityBot, and others to discover and reference public courses.
 
-   > [!NOTE]
+   >[!NOTE]
+   > 
    > Adobe Learning Manager updates the **robots.txt** file based on your crawler selection. When **Public discoverability** is disabled, public pages remain accessible through direct links, but crawlers governed by these settings cannot access them.
 
 3. Enter the following in the **Default page metadata**:
@@ -184,8 +187,8 @@ To enable public discoverability:
    1. **Meta Title**: Enter the title that appears as the headline in search results. You can enter up to 60 characters.
 
    2. **Meta Description**: Enter the description that appears under the title in search results. You can enter up to 160 characters.
-
-   > Adobe Learning Manager uses this metadata for catalog and search pages and as a fallback for learning objects without generated or author-specified metadata.
+   
+      Adobe Learning Manager uses this metadata for catalog and search pages and as a fallback for learning objects without generated or author-specified metadata.
 
 4. Select **Save**.
 
@@ -208,14 +211,16 @@ To configure the Overview page metadata:
    | **Auto generate for each learning object** | Learning manager writes the metadata for each Course, Learning Path, and Certification from its content. |
    | **Authors fill in for each learning object** | Authors write the meta title and meta description. |
 
-   > [!NOTE]
+   >[!NOTE]
+   > 
    > Adobe Learning Manager automatically generates structured data (JSON-LD), regardless of whether the page metadata is generated automatically or entered manually by the Author. It adds the JSON-LD to the page's HTML head section to help search engines and other crawlers understand the content and structure of public learning pages.
    >
    > Authors can provide metadata, such as the meta title and description, when the Administrator enables the option, but they do not need to create JSON-LD manually.
 
 3. Select **Save**.
 
-   > [!NOTE]
+   >[!NOTE]
+   > 
    > Changes to the course title, course description, meta title, or meta description appear on the non-logged-in site in approximately 10 to 15 minutes.
 
 ## Update Training Data Access integrations for Public Catalog
@@ -242,48 +247,69 @@ Complete these steps for each catalog that your public experience uses:
 
 3. Select **Save**.
 
-## Download Public Catalog reports {#download-catalog-reports}
+## Learner APIs
 
-**Public Catalog Reports** track visitors who play content in public catalogs. Browsing a catalog or viewing a learning object overview page does not count toward usage.
+Adobe Learning Manager - Learner APIs allow you to create a custom learning experience for your users. The usage of these APIs need a valid user token and are to be used only for the purpose of workflows where there is a fully licensed/registered Learner.
+ 
+>[!IMPORTANT]
+>
+>They are not to be used, as is, for any sort of data retrieval to support any non-logged in user/shared users or any other such cases. For building a headless or AEM based non logged in experience, please contact us. We will suggest the right approach based on your requirement.
+ 
+The non-logged in use cases require special handling. 
 
-Adobe Learning Manager identifies each visitor using a unique visitor ID generated from browser signals. The ID remains consistent for the same browser on the same device but differs across browsers and devices. The ID cannot be decoded or linked to an individual user. If a visitor signs in or registers, Adobe Learning Manager counts them as a signed-in user rather than an anonymous visitor for that month.
+**Reach out to the Solution Architecture team, in case you have any questions on the appropriate use of these APIs and ensure that a Solution Architect has vetted a solution before you deploy it**.
 
-To download a **Public Catalog** **Report**:
+## Launch the homepage options
 
-1. Select **Reports** from the left navigation pane.
+On the Adobe Learning Manager homepage, select **Branding**. Then, on the left pane, select Non-logged in Homepage.
 
-2. Navigate to the **Public Catalog Reports** section.
+![homepage options](assets/non-logged-in-homepage.png)
 
-   ![Public catalog reports section](./assets/public-catalog-reports-section.png)
+*Select the option Non-logged in Homepage*
 
-3. Select one of the following reports:
+## Add a banner
 
-   1. **Content consumption**: When generating **Content consumption** report, choose a valid date range and select **Generate**. This report provides details about the content accessed by visitors who are not signed in, including the visitor ID, access date and time, content type, and the specific course, module, Learning Path, Certification, video, or audio resource accessed.
+Add a banner for any marketing announcement or feature the trending topic of the day. Select **Add banner**.
 
-      ![Content consumption report options](./assets/content-consumption-report-options.png)
+![banner](assets/add-banner-image.png)
 
-   2. **Monthly active users**: Select the report to initiate the download. A confirmation message appears, indicating that the report request has been submitted successfully. Once the report is ready, it is automatically downloaded to your default download folder. The **Monthly active users** report includes unique users based on their fingerprints, counting repeated access within the same month as a single user.
+*Add a banner*
 
-   The report is downloaded in CSV format. Depending on the selected report type, the CSV file contains the following fields:
+Browse to the location of the image to be used as the banner. Then provide a link as an action button on the banner image. 
 
-**Content consumption fields**
+## Add categories
 
-| **Field** | **Description** |
-|----|----|
-| Visitor ID | Unique anonymous identifier assigned to a visitor who accesses public learning content. |
-| Date Accessed | Date and time when the visitor accessed the content. |
-| Content Type | Types of content accessed, such as PDF or VIDEO. |
-| Module ID | Identifier of the module accessed. |
-| Course ID | Identifier of the course associated with the module. |
-| Resource | URL or identifier of the content resource accessed. |
-| Learning Reference | Reference to the associated learning object, when available. |
+This component can be used to filter catalog by tags, skills, and catalog. This section contains a header and description for each category. Upon clicking, the user is redirected to the catalog page with the applied filters.  
 
-**Monthly active users fields**
+Select **[!UICONTROL Add category]**. Then enter the details for the category. 
 
-| **Field** | **Description** |
-|----|----|
-| Month | Month and year for which usage is reported. |
-| Unique Non-Logged In Users | Number of unique visitors who played content without signing in during the specified month. Multiple content accesses by the same visitor within a month are counted as one. |
+![add category](assets/add-category.png)
+
+*Add the categories*
+
+Save the category. The category is added to the section.
+
+## Add a catalog
+
+Add a catalog for non-logged in users so that they can browse all the training on the platform.
+
+![add catalog](assets/add-catalog.png)
+
+*Add a catalog*
+
+All exported training will be present.
+
+## Download Public Catalog Reports
+
+Public Catalog Reports in Adobe Learning Manager allow Administrators to track learning content consumption by visitors who access public catalogs without signing in. These reports provide insights into the content accessed by visitors and the number of unique non-logged-in users who consume learning content each month.
+
+The following reports are available:
+- **Content consumption**: Provides details of the learning content accessed by non-logged-in visitors within a selected date range, including the visitor ID, access date and time, content type, and associated learning objects.
+- **Monthly active users**: Provides a monthly count of unique non-logged-in visitors who consume learning content. Multiple content accesses by the same visitor within a month are counted as a single user.
+
+Both reports are available for download in CSV format.
+
+View [Download Public Catalog reports](../feature-summary/reports.md#public-catalog-reports) for more information.
 
 ### Understand when changes appear on the public site
 
@@ -342,7 +368,7 @@ When a visitor navigates between modules, the module identifier in the URL updat
 
 ## Frequently asked questions
 
-### Why are not changes to learning objects reflected immediately on the public site?
++++ Why are not changes to learning objects reflected immediately on the public site?
 
 Changes to learning objects and their associated metadata may take some time to appear in the non-logged-in experience. The updates are reflected in approximately 10 to 15 minutes, compared to the previous daily export cycle.
 
@@ -352,6 +378,10 @@ If recent changes are not visible on the public site, Administrators and Authors
 >
 >The 10 to 15-minutes synchronization interval was observed during the feature demonstration. Refer to the published Adobe Learning Manager synchronization Service Level Agreement (SLA) for the supported production timeframe.
 
-### Why cannot an Administrator enable crawler access?
++++
+
++++ Why cannot an Administrator enable crawler access?
 
 Crawler access for public discoverability requires the Adobe Learning Manager account to use a custom domain. Administrator must verify that a custom domain is configured for the account before enabling crawler access.
+
++++
