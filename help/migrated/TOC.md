@@ -63,6 +63,7 @@ nudge: true
       * [Active Fields](/help/migrated/administrators/feature-summary/active-fields.md)   
    * [Enable Safe Exam Browser](./administrators/feature-summary/safe-exam-browser.md)
    * [Add classroom locations](administrators/feature-summary/classroom.md)
+   * [Non-logged-in learning in Adobe Learning Manager](/help/migrated/administrators/feature-summary/non-logged-in-experience.md)
    * [Create course instances and learning paths](administrators/feature-summary/courses.md)
    * [Group (team) submissions and rubric based assessments](/help/migrated/administrators/feature-summary/team-submissions-and-rubrics.md)
    * [Module access time control](/help/migrated/administrators/feature-summary/module-access-time-control.md)
@@ -84,7 +85,6 @@ nudge: true
          * [Overview](/help/migrated/administrators/feature-summary/experience-builder/customization-overview.md)
          * [Customize Experience Builder](/help/migrated/administrators/feature-summary/experience-builder/customization-experience-builder.md)
       * [Experience Builder guidelines and limitations](/help/migrated/administrators/feature-summary/experience-builder/experience-builder-guidelines.md)
-      * [Non-logged in experience in Experience Builder](/help/migrated/administrators/feature-summary/experience-builder/non-logged-in-experience.md)
       * [Use a non-logged-in menu URL for self-registration](/help/migrated/administrators/feature-summary/experience-builder/non-logged-in-menu-url-self-registration.md)      
    * Settings {#settings}
       * [Overview](/help/migrated/administrators/feature-summary/settings/settings-overview.md)
@@ -166,7 +166,7 @@ nudge: true
    * [Map skill with skill domains](administrators/feature-summary/curation-skills.md)
    * [Native extensibility](administrators/feature-summary/native-extensibility.md)
    * [Multiple enrollment](administrators/feature-summary/multiple-enrollment.md)
-   * [Non-logged in experience for learners](administrators/feature-summary/non-logged-in-experience-learners.md)
+   * {hide-from-toc} [Non-logged in experience for learners](administrators/feature-summary/non-logged-in-experience-learners.md)
    * [Learning Programs](administrators/feature-summary/learning-programs.md)
    * [Product Terminology](administrators/feature-summary/product-terminology.md)
 * Integration Admin {#integration}
