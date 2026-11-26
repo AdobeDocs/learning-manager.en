@@ -147,7 +147,7 @@ To enable Catalog access:
 
 ## Configure public course discovery
 
-Adobe Learning Manager can make your public course pages for courses, learning paths, and certifications discoverable by search engines and AI assistants. As an Administrator, you choose which crawlers can access your public pages and what titles and descriptions they show.
+Adobe Learning Manager can make your public course pages for courses, learning paths, and certifications discoverable by search engines and AI assistants. As an Administrator, you choose which crawlers can access your public pages and what titles and descriptions they shows.
 
 ### About public course discovery
 
