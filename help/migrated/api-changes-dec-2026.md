@@ -2079,7 +2079,7 @@ The API returns only learning objects that are available through Public Catalog.
 
 Every endpoint uses the following base URL. Copy it from the **Search service URL** field. Don't build it by hand.
 
-[https://{host}/almsearch/api/v1/{env}/{accountId}/{uuid](https://{host}/almsearch/api/v1/{env}/{accountId}/{uuid)
+[https://{host}/almsearch/api/v1/{env}/{accountId}/{uuid}](https://{host}/almsearch/api/v1/{env}/{accountId}/{uuid})
 
 | **Path parameter** | **Type** | **Description** |
 |----|----|----|
