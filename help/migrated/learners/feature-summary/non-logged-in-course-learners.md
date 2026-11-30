@@ -4,11 +4,9 @@ description: Find courses, learning paths, and certifications in the public cata
 ---
 # Preview course modules without signing in
 
-Adobe Learning Manager allows you to explore courses, learning paths and certifications and preview selected learning content without signing in. You can discover courses through search engines, AI assistants, or your organization's public catalog and review available content before creating an account.
+Adobe Learning Manager allows you to explore courses, learning paths, and certifications without signing in. You can discover learning content through search engines, AI assistants, or your organization's public catalog.
 
-You can browse learning object details, preview supported modules that are publicly accessible, and identify content that requires sign-in. To track your learning progress, complete courses, or earn certificates, you must sign in to Adobe Learning Manager.
-
-This article explains how to find courses, learning paths and certifications in the public catalog and preview available course modules without signing in.
+You can browse the public catalog, find courses, and view course details before creating an account or signing in.
 
 >[!NOTE]
 >
@@ -18,14 +16,9 @@ This article explains how to find courses, learning paths and certifications in 
 
 The public catalog shows the courses, learning paths, and certifications that your organization has made available to visitors who are not signed in. You can browse and filter the catalog, and open the overview page of a course to see its details.
 
-The address of a public catalog or course page contains `/nl/`. This indicates that you are viewing the page without signing in.
-
 To find a course:
 
-1. Do one of the following:
-
-   1. Search for the course through a search engine or an AI assistant.
-   1. Open the public catalog of your organization's academy.
+1. Open the public catalog of your organization's academy.
 
    >[!NOTE]
    >
@@ -37,7 +30,7 @@ To find a course:
 
    The **Course overview** page opens, displaying the course details and available module.
 
-## Preview a course module
+<!-- ## Preview a course module
 
 You can preview course modules that the course Author has made publicly available without signing in. On the course overview page, modules available for preview appear unlocked, while those that require sign-in appear with a lock icon. To access locked modules, sign in or register from the course overview page.
 
@@ -58,7 +51,7 @@ To preview a course module:
 
    This opens a publicly available module. The module opens in a limited player, where you can view supported content, such as videos, PDFs, and SCORM modules, without signing in.
 
-   ![Course module open in the limited player](assets/locked-unlocked-course.png)
+   ![Course module open in the limited player](assets/locked-unlocked-course.png) -->
 
 ### Frequently asked questions
 
@@ -71,7 +64,7 @@ The Administrator must verify the Public Catalog configuration in **Admin Settin
 
 +++
 
-+++ Why cannot an anonymous visitor play a module?
+<!-- +++ Why cannot an anonymous visitor play a module?
 
 Making a catalog publicly accessible does not automatically make its course modules available for public consumption.
 
@@ -92,4 +85,4 @@ A lock icon indicates that the module is not available for public consumption. A
 * The module is eligible for public consumption.
 * The module is enabled for public consumption.
 
-+++
++++ -->

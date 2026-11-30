@@ -1422,8 +1422,6 @@ Confirm that your custom role has been granted Report privileges. Contact your a
 
 **Public Catalog Reports** track visitors who play content in public catalogs. Browsing a catalog or viewing a learning object overview page does not count toward usage.
 
-Adobe Learning Manager identifies each visitor using a unique visitor ID generated from browser signals. The ID remains consistent for the same browser on the same device but differs across browsers and devices. The ID cannot be decoded or linked to an individual user. If a visitor signs in or registers, Adobe Learning Manager counts them as a signed-in user rather than an anonymous visitor for that month.
-
 To download a **Public Catalog** **Report**:
 
 1. Select **Reports** from the left navigation pane.
@@ -1434,11 +1432,11 @@ To download a **Public Catalog** **Report**:
 
 3. Select one of the following reports:
 
-   1. **Content consumption**: When generating **Content consumption** report, choose a valid date range and select **Generate**. This report provides details about the content accessed by visitors who are not signed in, including the visitor ID, access date and time, content type, and the specific course, module, Learning Path, Certification, video, or audio resource accessed.
+   1. **Content consumption**: When generating **Content consumption** report, choose a valid date range and select **Generate**. This report provides details about the content accessed by visitors who are not signed in.
 
       ![Content consumption report options](./assets/content-consumption-report-options.png)
 
-   2. **Monthly active users**: Select the report to initiate the download. A confirmation message appears, indicating that the report request has been submitted successfully. Once the report is ready, it is automatically downloaded to your default download folder. The **Monthly active users** report includes unique users based on their fingerprints, counting repeated access within the same month as a single user.
+   2. **Monthly active users**: Select the report to initiate the download. A confirmation message appears, indicating that the report request has been submitted successfully. Once the report is ready, it is automatically downloaded to your default download folder. The **Monthly active users** report provides the number of unique non-logged-in users for each month. Users who access learning content multiple times within the same month are counted only once.
 
    The report is downloaded in CSV format. Depending on the selected report type, the CSV file contains the following fields:
 

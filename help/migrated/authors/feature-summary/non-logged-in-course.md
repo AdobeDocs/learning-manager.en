@@ -2,11 +2,17 @@
 title: Create a course for visitors who are not signed in
 description: Make self-paced course modules publicly consumable, restrict public access, and edit search and AI metadata for learning objects in Adobe Learning Manager.
 ---
-# Create a course for non-logged-in Learners
+<!-- # Create a course for non-logged-in Learners
 
 Adobe Learning Manager allows Authors to make selected self-paced modules available to visitors without requiring them to sign in. This helps prospective learners preview course content before creating an account and allows organizations to make learning content accessible to a wider audience.
 
-As an Author, you can control which supported course modules are publicly consumable, restrict public access when needed, and manage metadata for courses, learning paths and certifications to improve discoverability through search engines and AI assistants. You can also configure redirects for retired courses to direct visitors to relevant replacement content.
+As an Author, you can control which supported course modules are publicly consumable, restrict public access when needed, and manage metadata for courses, learning paths and certifications to improve discoverability through search engines and AI assistants. -->
+
+# Manage search metadata for learning objects
+
+Adobe Learning Manager allows Authors to manage metadata for courses, learning paths, and certifications to improve their discoverability through search engines and AI assistants. This helps prospective learners discover relevant learning opportunities.
+
+As an Author, you can manage meta titles and meta descriptions for learning objects to control how their information appears in search results.
 
 >[!NOTE]
 > 
@@ -14,11 +20,9 @@ As an Author, you can control which supported course modules are publicly consum
 
 ## Make course modules available without signing in
 
-You can allow Learners to preview selected self-paced core modules without signing in to Adobe Learning Manager. Modules that you don't mark as publicly consumable stay available only to signed-in learners. You can mark only self-paced modules. Module types that don't support public consumption show as not applicable.
+You can allow Learners to preview selected self-paced core modules without signing in to Adobe Learning Manager. Modules that you don't mark as publicly consumable stay available only to signed-in learners. You can mark only self-paced modules as publicly consumable. Module types that don't support public consumption are shown as **Not applicable**.
 
 Visitors who play content without signing in can't use notes or bookmarks. They also can't track progress, earn completions, or receive certificates. For learning paths and certifications, public access follows the settings of each course they contain.
-
-Adobe Learning Manager creates a readable URL for each public course from its title. The URL still works if you later change the title. Each publicly consumable module also has its own link that opens the player directly, which you can share.
 
 To mark modules as publicly consumable:
 
@@ -46,14 +50,14 @@ To mark modules as publicly consumable:
 
    | **Option** | **Description** |
    |----|----|
-   | **Select all self-paced Modules** | Make all self-paced modules publicly playable. Non-self-paced modules continue to require sign-in. |
+   | **Select all self-paced Modules** | Make all self-paced modules publicly playable. Other modules continue to require sign-in. |
    | **Publicly consumable** | Select this option for each self-paced module that you want to make publicly playable. |
 
-7. Select **Save** > **Publish**. On the course overview page, the modules that you selected are unlocked. The modules that you did not select display a lock icon.
+7. Select **Save** > **Publish**. On the non-logged-in course overview page, the modules that you selected are unlocked. The modules that you did not select display a lock icon.
 
 ### Restrict public access to a module
 
-You can restrict public access to a module at any time. Once restricted, visitors must sign in to access the module. Search engines automatically remove content that is no longer publicly accessible from their search results.
+You can restrict public access to a module at any time. Once restricted, visitors must sign in to access the module.
 
 To restrict public access to a module:
 
@@ -67,9 +71,9 @@ To restrict public access to a module:
 
 ## Edit search and AI metadata for learning objects
 
-Adobe Learning Manager automatically generates metadata for courses, learning paths and certifications including the meta title, meta description, and structured data. Search engines and AI assistants use this information to discover and display learning object details. They do not receive the module content.
+When the Administrator enables automatic metadata generation, Adobe Learning Manager automatically generates metadata for courses, learning paths and certifications including the meta title, meta description, and structured data. Search engines and AI assistants use this information to discover and display learning object details. They do not receive the module content.
 
-The **Search & AI Metadata** page is available only for published courses when an Administrator enables **Authors fill in for each learning object** in the **Public Catalog** settings. If this option is not enabled, Adobe Learning Manager uses the automatically generated metadata.
+The **Search & AI Metadata** page is available only for published courses, learning paths and certififcations when an Administrator enables **Authors fill in for each learning object** in the **Public Catalog** settings. If this option is not enabled, Adobe Learning Manager uses the automatically generated metadata.
 
 Authors can provide a meta title and meta description for courses, learning paths, and certifications. The following are the default values:
 
@@ -101,7 +105,7 @@ To customize the metadata for a published course:
 
 6. Select **Save**.
 
-   Search engines and AI assistants use customized values instead of automatically generated values for the fields you edit. Adobe Learning Manager replaces the automatically generated metadata with the customized values you provide. If you customize only the meta title or meta description, the other field retains its automatically generated value.
+   Search engines and AI assistants use customized values instead of automatically generated values for the fields you edit. If you customize only the meta title or meta description, the other field retains its automatically generated value.
 
 ## When changes appear on the public site
 
@@ -115,11 +119,11 @@ Changes to courses and catalog associations in Adobe Learning Manager may take s
 
 ### Frequently asked questions
 
-+++ Why cannot an Author see the public consumption option?
+<!-- +++ Why cannot an Author see the public consumption option?
 
 The public consumption controls are available to Authors only after the Administrator enables public content playback in the Public Catalog settings. The Administrator must verify that public content playback is enabled in **Admin Settings** > **Public Catalog**.
 
-+++
++++ -->
 
 +++ Why cannot an Author add or edit search metadata?
 

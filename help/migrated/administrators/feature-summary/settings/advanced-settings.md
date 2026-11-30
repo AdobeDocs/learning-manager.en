@@ -321,13 +321,15 @@ See [Add classroom locations in Adobe Learning Manager](/help/migrated/administr
 
 ## Public Catalog
 
-The Public Catalog setting in Adobe Learning Manager lets administrators make learning content accessible to visitors without requiring them to sign in. Administrators can control which catalogs are publicly available, enable content playback for eligible learning modules, and configure how search engines and AI assistants discover public learning pages.
+The Public Catalog setting in Adobe Learning Manager lets administrators make learning content accessible to visitors without requiring them to sign in. Administrators can control which catalogs are publicly available, configure how search engines and AI assistants discover public learning pages, and set up data delivery for custom or headless learning experiences using service endpoints and allowed domains.
+
+<!-- Administrators can control which catalogs are publicly available, enable content playback for eligible learning modules, and configure how search engines and AI assistants discover public learning pages.-->
 
 **Key points**
 
 - Select specific catalogs or make all catalogs publicly accessible.
 - Allow visitors to browse courses, learning paths, and certifications without signing in.
-- Enable content playback for supported self-paced learning modules marked for public consumption by authors.
+<!-- Enable content playback for supported self-paced learning modules marked for public consumption by authors.-->
 - Configure public discoverability and control access for search and AI crawlers.
 - Configure default and individual learning object metadata.
 - Manage data delivery settings for custom or headless learning experiences.

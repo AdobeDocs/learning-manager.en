@@ -11,39 +11,40 @@ The non-logged-in experience in Adobe Learning Manager allows organizations to m
 
 Administrators can create and customize public-facing pages through a drag-and-drop interface. They can showcase courses, learning paths, categories, and promotional content using supported widgets. Branding and localization options help organizations tailor the learning experience to their brand identity and audience requirements.
 
-Visitors can browse public catalogs, search and filter learning content, and view overview pages for courses, learning paths, and certifications. When administrators enable content playback, visitors can also play eligible self-paced learning modules that authors have marked for public consumption. Enrollment and personalized learning features continue to require visitors to sign in.
+Visitors can browse public catalogs, search and filter learning content, and view overview pages for courses, learning paths, and certifications. 
+
+<!-- When Administrators enable content playback, visitors can also play eligible self-paced learning modules that authors have marked for public consumption. Enrollment and personalized learning features continue to require visitors to sign in.-->
 
 The Public Catalog page under Settings allows Administrators to select which catalogs are publicly accessible, control content playback, and manage how search engines and AI assistants discover public learning pages. Administrators can also configure page metadata and set up data delivery for custom or headless learning experiences.
 
 >[!NOTE]
 >
-> Public Catalog replaces the Training Data Access (TDA) connector previously available in Integration Admin. For existing customers, configurations are preserved, and previously enabled catalogs are automatically selected in the Public Catalog settings.
+> Features in the Public Catalog under Administrator settings replaces the Training Data Access (TDA) connector previously available in Integration Admin. For existing customers, configurations are preserved, and previously enabled catalogs are automatically selected in the Public Catalog settings.
 
 ## Real-world use cases of non-logged-in experience
 
 - **Marketing and outreach**: Organizations can promote their training programs to external audiences, such as prospective customers, partners, or job applicants, by making course catalogs and program details publicly accessible.
 - **Corporate training portals**: Companies can provide a public-facing portal for compliance or onboarding information, allowing new hires or contractors to see what training is available before they receive credentials.
 - **Event or campaign landing pages**: Organizations running learning campaigns or events can create dedicated public pages to highlight featured courses, schedules, or resources, increasing visibility and engagement.
-- **Public learning**: Allow visitors to access eligible learning content without creating an account or signing in.
+<!-- **Public learning**: Allow visitors to access eligible learning content without creating an account or signing in. -->
 - **Search and AI discoverability**: Make public learning pages discoverable by supported search engines and AI assistants.
 
 ## Key concepts of non-logged in experience
 
 Non-logged-in experience allows you publicly showcase learning content and portal pages, allowing visitors to browse without logging in.
 
-- **Configure Public Catalog:** Activate Public Catalog from **Settings > Public Catalog** and select the catalogs you want to make publicly accessible. Public Catalog replaces the Training Data Access (TDA) connector previously available in Integration Admin.
+- **Configure Public Catalog:** Activate Public Catalog from **Settings > Public Catalog** and select the catalogs you want to make publicly accessible.
 - **Customize public-facing pages:** Create pages and menus, add supported widgets, configure branding and localization, and preview both signed-in and non-logged-in experiences. Widget visibility adapts based on the visitor's sign-in status.
 - **Enable learning content discovery:** Allow visitors to browse public catalogs, search and filter learning content, and view overview pages for courses, learning paths, and certifications without signing in.
-- **Enable content playback:** Allow visitors to play eligible self-paced learning modules that authors have marked for public consumption. Enrollment and personalized learning features continue to require authentication.
+<!-- **Enable content playback:** Allow visitors to play eligible self-paced learning modules that authors have marked for public consumption. Enrollment and personalized learning features continue to require authentication. -->
 - **Configure search and AI discoverability:** Control how search engines and AI assistants discover public learning pages. Configure default and individual learning object metadata to support discoverability.
-- **Configure data delivery and monitor usage:** Manage allow-listed domains and service endpoints for custom or headless learning experiences. Use Public Catalog reports to monitor anonymous content consumption and monthly active visitors.
+- **Configure data delivery:** Manage allow-listed domains and service endpoints for custom or headless learning experiences. <!-- Use Public Catalog reports to monitor anonymous content consumption and monthly active visitors.-->
 
 ## Prerequisites for non-logged in experience
 
 Before configuring the non-logged-in experience in Adobe Learning Manager, ensure the following:
 
 - You have Administrator access to Adobe Learning Manager.
-- Public Catalog is activated for your account.
 - The catalogs you want to make accessible to non-logged-in visitors are configured as public catalogs.
 - Your Adobe Learning Manager account is configured with a custom domain if you want to enable public discoverability through search engines and AI assistants.
 
@@ -55,14 +56,12 @@ Depending on the Public Catalog configuration, visitors can:
 - Search for publicly available learning content.
 - View overview pages for courses, learning paths, and certifications.
 - Explore promotional content, banners, and supported widgets on public pages.
-- Play eligible self-paced learning modules when content playback is enabled and the modules are marked for public consumption by the author.
+<!-- Play eligible self-paced learning modules when content playback is enabled and the modules are marked for public consumption by the author. -->
 - Visitors must sign in to enroll in learning objects or access features that require an authenticated user.
 
 ## What's not available without logging in
 
 On a non-logged-in site, visitors cannot access features or content that require user authentication. They are unable to enroll in trainings, start or consume courses, or access personalized widgets such as My Learning, Calendar, Compliance, Leaderboard, or Social Learning. These widgets depend on user-specific data and are only available after logging in.
-
-Visitors also cannot perform actions like enrolling in a course or accessing any content that requires tracking progress or user context. Attempting to enroll or start a training prompts the visitor to log in or sign up before proceeding.
 
 ## Supported widgets in non-logged-in mode
 
@@ -79,11 +78,13 @@ Widgets that require user context, such as My Learning, Calendar, Compliance, Le
 
 ## Activate Public Catalog in Adobe Learning Manager {#activate-public-catalog}
 
-The **Public Catalog** settings replace the TDA connector previously available in **Integration Admin**, which was required to make learning content accessible to non-logged-in visitors. You can now manage public access to learning content directly from **Settings** > **Public Catalog** without configuring a separate connector. The TDA connector is no longer available in **Integration Admin**.
+The **Public Catalog** settings replace the TDA connector previously available in **Integration Admin**, which was required to make learning content accessible to non-logged-in visitors. You can now manage public access to learning content directly from **Settings** > **Public Catalog** without configuring a separate connector. 
 
-For existing customers, configurations are preserved, and previously enabled catalogs are automatically selected in the **Public Catalog** settings.
+>[!NOTE]
+>
+> As of December 2026 release, The TDA connector is no longer available in **Integration Admin**. For existing customers, configurations are preserved, and previously enabled catalogs are automatically selected in the **Public Catalog** settings.
 
-Before activation, the **Public Catalog** page displays a banner with an **Activate Public Catalog** button. The settings below the banner remain unavailable until you activate Public Catalog. Once activated, you can configure catalog access, content playback, search and AI discoverability, overview page metadata, and data delivery.
+Before activation, the **Public Catalog** page displays a banner with an **Activate Public Catalog** button. The settings below the banner remain unavailable until you activate Public Catalog. Once activated, you can configure catalog access, <!--content playback --> search and AI discoverability, overview page metadata, and data delivery.
 
 To activate the **Public Catalog**:
 
@@ -119,7 +120,7 @@ The **Public Catalog** page also displays the **Training Data Access (TDA)** con
 
 ## Select catalogs for public access
 
-Choose the catalogs that visitors can browse. Only learning objects in these catalogs appear publicly and are available to search engines and AI assistants.
+Choose the catalogs that visitors can browse. Only learning objects in these catalogs appear publicly and are available to search engines and AI assistants. Only enabled catalogs are eligible for non-logged in experiences.
 
 To enable Catalog access:
 
@@ -134,7 +135,7 @@ To enable Catalog access:
    | Option | Description |
    | --- | --- |
    | Search Catalogs | Search for a specific catalog by name. |
-   | Make all Catalogs public | Make all existing catalogs public. Any catalogs added or enabled later are automatically made public. Selecting this option makes all catalogs public. |
+   | Make all Catalogs public | Make all enabled catalogs public. Any catalogs added or enabled later are automatically made public. |
    | Select All | Select all catalogs currently listed in the dialog box. |
    | Select individual catalogs | Select the checkboxes next to the catalogs you want to make public. <br> **Note**: For new accounts, all catalogs are deselected by default. For existing accounts, previously enabled catalogs are selected automatically. |
 
@@ -148,6 +149,8 @@ To enable Catalog access:
 
 ## Configure public course discovery
 
+Search and AI discovery settings apply to academies hosted by Adobe Learning Manager also known as native academies and require a custom domain. Headless academies manage rendering and crawling on their own front end and use the metadata that Adobe Learning Manager provides through the public API.
+
 Adobe Learning Manager can make your public course pages for courses, learning paths, and certifications discoverable by search engines and AI assistants. As an Administrator, you choose which crawlers can access your public pages and what titles and descriptions they show.
 
 ### About public course discovery
@@ -156,7 +159,7 @@ Search engines and AI assistants use automated programs, called crawlers, to rea
 
 When a crawler visits, Adobe Learning Manager serves a pre-rendered version of the page that includes the title, description, course details, and module list. Adobe Learning Manager also generates a sitemap and a robots.txt file for each academy, based on your settings. The sitemap lists only courses in your selected catalogs and uses readable URLs that include the course title.
 
-Crawlers see only what a visitor can see without signing in. Allowing a crawler doesn't guarantee that a search engine or AI assistant indexes, ranks, or cites your pages. Search and AI discovery settings apply to academies hosted on Adobe infrastructure, and they require a custom domain. Headless academies manage rendering and crawling on their own front end and use the metadata that Adobe Learning Manager provides through the public API.
+Crawlers see only what a visitor can see without signing in. Allowing a crawler doesn't guarantee that a search engine or AI assistant indexes, ranks, or cites your pages.
 
 **Note:** When **Public discoverability** is enabled, AI crawlers can read course metadata such as the title, description, course ID, learning type, duration, skills, and completion information. Crawlers do not receive the module content.
 
@@ -194,11 +197,11 @@ To enable public discoverability:
 
 ### Control metadata for individual learning objects
 
-The **Overview page metadata** section allows you to configure metadata, such as meta titles and meta descriptions, for individual learning objects. By default, each learning object uses its auto-generated metadata. You can choose to have Adobe Learning Manager automatically generate metadata or allow Authors to provide metadata for each course, learning path, and certification.
+The **Overview page metadata** section allows you to configure metadata, such as meta titles and meta descriptions, for individual learning objects. You can choose to have Adobe Learning Manager automatically generate metadata or allow Authors to provide metadata for each course, learning path, and certification.
 
 To configure the Overview page metadata:
 
-1. Enable **Per-learning-object metadata** to use individual metadata for courses, learning paths, and certifications. If disabled, all overview pages use the default page metadata.
+1. If public discoverability is enabled, enable **Per-learning-object metadata** to use individual metadata for courses, learning paths, and certifications. If disabled, all overview pages use the default page metadata.
 
    **Note:** Adobe Learning Manager automatically generates structured data (JSON-LD) regardless of the metadata setting. The metadata is available through public APIs for both Adobe-hosted and headless academies.
 
@@ -247,18 +250,6 @@ Complete these steps for each catalog that your public experience uses:
 
 3. Select **Save**.
 
-## Learner APIs
-
-Adobe Learning Manager - Learner APIs allow you to create a custom learning experience for your users. The usage of these APIs need a valid user token and are to be used only for the purpose of workflows where there is a fully licensed/registered Learner.
- 
->[!IMPORTANT]
->
->They are not to be used, as is, for any sort of data retrieval to support any non-logged in user/shared users or any other such cases. For building a headless or AEM based non logged in experience, please contact us. We will suggest the right approach based on your requirement.
- 
-The non-logged in use cases require special handling. 
-
-**Reach out to the Solution Architecture team, in case you have any questions on the appropriate use of these APIs and ensure that a Solution Architect has vetted a solution before you deploy it**.
-
 ## Launch the homepage options
 
 On the Adobe Learning Manager homepage, select **Branding**. Then, on the left pane, select Non-logged in Homepage.
@@ -299,7 +290,7 @@ Add a catalog for non-logged in users so that they can browse all the training o
 
 All exported training will be present.
 
-## Download Public Catalog Reports
+<!-- ## Download Public Catalog Reports
 
 Public Catalog Reports in Adobe Learning Manager allow Administrators to track learning content consumption by visitors who access public catalogs without signing in. These reports provide insights into the content accessed by visitors and the number of unique non-logged-in users who consume learning content each month.
 
@@ -309,7 +300,7 @@ The following reports are available:
 
 Both reports are available for download in CSV format.
 
-View [Download Public Catalog reports](../feature-summary/reports.md#public-catalog-reports) for more information.
+View [Download Public Catalog reports](../feature-summary/reports.md#public-catalog-reports) for more information. -->
 
 ### Understand when changes appear on the public site
 
@@ -327,7 +318,7 @@ Changes to learning objects, catalogs, and Public Catalog settings in Adobe Lear
 
 Learn how to make learning objects and course modules available to anonymous visitors on Adobe Experience Manager (AEM) sites using the Public Catalog feature in Adobe Learning Manager.
 
-Adobe Learning Manager extends Public Catalog functionality to supported AEM learning experiences. Anonymous visitors can discover learning objects associated with public catalogs and access eligible course modules that authors have enabled for public consumption.
+Adobe Learning Manager extends Public Catalog functionality to supported AEM learning experiences. Anonymous visitors can discover learning objects associated with public catalogs. <!-- and access eligible course modules that authors have enabled for public consumption. -->
 
 ### Public catalog visibility
 
@@ -351,12 +342,6 @@ On the learning object page in AEM:
 Organizations can make learning object information publicly available while restricting access to learning content to signed-in learners.
 
 **Note:** Making a catalog public allows visitors to discover associated learning objects but doesn't grant access to the underlying learning content.
-
-### Access modules using direct links
-
-The AEM learning object page supports direct links to individual modules.
-
-When a visitor navigates between modules, the module identifier in the URL updates to reflect the selected module. Visitors can use this URL to directly access a specific module within the supported public learning experience.
 
 ## Limitations
 
