@@ -2437,6 +2437,7 @@ POST {baseUrl}/categories
 Content-Type: application/json
 
 ```
+
 #### Request body
 
 | **Field** | **Type** | **Default** | **Description** |
