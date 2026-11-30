@@ -93,9 +93,9 @@ To customize the metadata for a published course:
 
    This opens the **Search metadata** page for the course with the following details:
 
-   1. **Meta title**: Uses the course title.
+   1. **Meta title**: Displays the course title.
 
-   2. **Meta description**: Uses the course’s short description.
+   2. **Meta description**: Displays the course’s short description.
 
 4. Select **Edit**.
 
