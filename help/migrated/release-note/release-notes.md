@@ -61,6 +61,10 @@ Live Hub now supports sessions of up to 5,000 attendees, multilingual closed cap
 
 [Learn more](/help/migrated/integration-admin/feature-summary/configure-alm-mcp-server.md)
 
+**LTI support for NRPS:** Adobe Learning Manager now reads custom learner attributes through the optional Names and Role Provisioning Services endpoint of Learning Tools Interoperability. It also reads them from the launch request. Attributes such as country or city are stored in groupable profile fields. Launch parameters need a required prefix so that Adobe Learning Manager recognizes them. Some learning systems, such as Moodle, do not support this endpoint. Learn more in the integration documentation.
+
+[Learn more](/help/migrated/integration-admin/feature-summary/lti-support-for-nrps.md)
+
 **Email Builder for courses and instances:** The full Email Builder experience is now available for course-level and instance-level emails. Administrators define account layouts and templates, and Authors customize course and instance emails while inheriting the layout and formatting. A template links to the nearest available layout, and you can unlink a template to edit it independently. **Banner** and **Signature** settings have moved from the **Settings** tab, which is removed, to **Global Layout**. If Email Builder is already enabled for your account, you receive these changes automatically.
 
 [Learn more](/help/migrated/authors/feature-summary/customize-course-instance-emails.md)
@@ -316,12 +320,12 @@ Only the header row is affected; the underlying location data in the exported fi
 **Instructor cannot join the Virtual Classroom between modules**
 Instructors cannot join the Virtual Classroom when attempting to enter a room outside the scheduled time of their assigned course module.
 
-Adobe Learning Manager uses a single Virtual Classroom room for all modules within a course. When an Instructor launches the room, the session is associated with the module linked to that instructor’s join URL. Any subsequent join request must match the active module associated with the room. If another instructor attempts to join using a different module’s join link while a different module is active, access to the room is denied. Only one module can be active in the shared room at a time.
+Adobe Learning Manager uses a single Virtual Classroom room for all modules within a course. When an Instructor launches the room, the session is associated with the module linked to that instructor's join URL. Any subsequent join request must match the active module associated with the room. If another instructor attempts to join using a different module's join link while a different module is active, access to the room is denied. Only one module can be active in the shared room at a time.
 
 This behavior is expected in the current release. Enhancements to allow course Instructors to join the room regardless of the active module are planned for a future release.
 
 **Audio breaks up when the mic and speaker differ on macOS**
-Audio may intermittently break up or sound garbled during a Virtual Classroom session on macOS when the selected microphone and speaker are different devices. This behavior can occur when different devices are used for audio input and output, such as AirPods for the microphone and the built-in speaker for playback. Because each device introduces its own audio delay, echo cancellation is less effective, and background noise suppression can occasionally misidentify portions of speech as noise. This may result in brief audio interruptions. The issue is more noticeable when the speaker’s voice is captured at a low volume, such as when the microphone is positioned farther away.
+Audio may intermittently break up or sound garbled during a Virtual Classroom session on macOS when the selected microphone and speaker are different devices. This behavior can occur when different devices are used for audio input and output, such as AirPods for the microphone and the built-in speaker for playback. Because each device introduces its own audio delay, echo cancellation is less effective, and background noise suppression can occasionally misidentify portions of speech as noise. This may result in brief audio interruptions. The issue is more noticeable when the speaker's voice is captured at a low volume, such as when the microphone is positioned farther away.
 
 This is a known platform limitation and is not specific to Adobe Learning Manager. Similar behavior has been observed in other conferencing applications. No fix is included in this release, and the issue is being evaluated for a future release.
 
@@ -345,7 +349,7 @@ In Adobe Learning Manager, learners can join a Live Hub session through the port
 **Instructor cannot join a module already in use**
 When Instructors attempt to launch two course modules that use the same Virtual Classroom at the same time, only the first Instructor can successfully enter the room.
 
-Adobe Learning Manager uses a single shared Virtual Classroom for a course instance. When the first Instructor joins the room, the room is associated with that Instructor’s module. Additional join requests are validated against the active module. If another Instructor attempts to join using a different module link, access is denied. As a result, concurrent Instructor-led sessions cannot be conducted within the same course instance using separate modules that share a room.
+Adobe Learning Manager uses a single shared Virtual Classroom for a course instance. When the first Instructor joins the room, the room is associated with that Instructor's module. Additional join requests are validated against the active module. If another Instructor attempts to join using a different module link, access is denied. As a result, concurrent Instructor-led sessions cannot be conducted within the same course instance using separate modules that share a room.
 
 This behavior is expected in the current release and is consistent with the existing room architecture. The functionality is under review for future enhancement based on customer feedback.
 
