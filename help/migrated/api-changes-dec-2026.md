@@ -2063,4 +2063,650 @@ A common use case is an automated setup of a Zoom connector for a new account or
 5. Call `POST /ctr/xtsas/{connectionId}/enable` with `val` set to `true` or `false` to enable or disable the connection. Then call `GET /ctr/xtsas` and check the `enabled` flag to confirm the state.
 6. To change the credentials later, repeat steps 2 and 3 with the connection ID.
 
+## Public Catalog Search API reference
 
+Use the Public Catalog Search API to search, list, and filter the learning objects that you make public with Public Catalog in Adobe Learning Manager. Call the API from your custom or headless front end to build catalog pages, search boxes, filters, and course availability displays for visitors who aren't signed in.
+
+The API returns only learning objects that are available through Public Catalog.
+
+### Before you begin
+
+1. An Administrator activates Public Catalog and selects the catalogs to expose.
+2. Copy the **Search service URL** from **Settings** > **Public Catalog** > **Data delivery**. It includes your environment, account ID, and UUID.
+3. Add the domains of your front end to **Allow listed domains**. This is required if you deliver content through your own custom or headless front end.
+
+#### Base URL and endpoints
+
+Every endpoint uses the following base URL. Copy it from the **Search service URL** field. Don't build it by hand.
+
+[https://{host}/almsearch/api/v1/{env}/{accountId}/{uuid](https://{host}/almsearch/api/v1/{env}/{accountId}/{uuid)
+
+| **Path parameter** | **Type** | **Description** |
+|----|----|----|
+| env | string | Environment segment, for example stage1. |
+| accountId | string | Your Adobe Learning Manager account ID, a 64-bit integer written as a string. |
+| uuid | string | The identifier that authorizes requests to your account. |
+
+Paths are case-sensitive. For example, searchfilters is lowercase.
+
+| **Method** | **Path** | **Purpose** |
+|----|----|----|
+| POST | /search | Search or list learning objects. |
+| GET | /filterableData | Get the filter values available in your account. |
+| GET | /learningObjectIds | List the IDs of public learning objects. |
+| GET | /loSummary | Get seat and waitlist data for the instances of a course. |
+| POST | /categories | Get catalogs, recommendation roles, and recommendation products. |
+| POST | /searchfilters | Suggest catalog, skill, and tag names as a visitor types. |
+
+All successful responses use HTTP 200. A POST request requires a JSON body, even if all fields are optional. Send {} rather than no body. GET requests have no body.
+
+### Authorization
+
+The API doesn't use a bearer token. The account ID and UUID in the URL authorize each request. If the UUID doesn't match your account's configuration, most endpoints return HTTP 401.
+
+Treat the UUID as a secret:
+
+* Don't commit the URL to public repositories.
+* Remove the UUID from logs and shared examples.
+* If you call the API from browser code, anyone who views your page can see the URL. Call the API from your server when you need to keep the URL private.
+
+The API doesn't define a rate-limit response. Your deployment can apply additional access controls, such as allowed domains.
+
+### Request and response conventions
+
+| **Convention** | **Detail** |
+|----|----|
+| Request header | Send Content-Type: application/json on POST requests. Send Accept: application/json on all requests. |
+| Response encoding | JSON, UTF-8. |
+| IDs | IDs are strings. |
+| Arrays | Sets are returned as arrays of distinct values, in no guaranteed order. |
+| Null values | Most responses omit properties that have no value. Empty arrays and objects aren't generally omitted. |
+| Unknown request fields | Unknown top-level fields are ignored. Unknown keys inside filters.term, filters.terms, and filters.range return an error. |
+| Examples | Examples in this reference use synthetic data. |
+
+Not every learning object contains every field. A field in an example doesn't guarantee that every response includes it.
+
+### Learning Objects the API returns
+
+`Search`, `learningObjectIds`, and the recommendation data in `categories` return a learning object only when all of the following are true:
+
+* It's a course, learning path, certification, or job aid.
+* It's published and open for enrollment, or otherwise active.
+* It belongs to a catalog that is enabled and public. If the default catalog is enabled and public, all learning objects in your account meet this condition.
+* It's available through **Public Catalog** for your account.
+
+Responses translate internal values to public values. Learning paths appear as learningProgram, and all qualifying states appear as **Published**.
+
+Other endpoints use different scopes, which their sections describe.
+
+### POST /search
+
+Searches public learning objects. If query is null, omitted, or empty, the endpoint lists learning objects instead.
+
+```
+POST {baseUrl}/search?page=0&size=10\
+Content-Type: application/json
+
+```
+
+#### Query parameters
+
+| **Name** | **Type** | **Default** | **Description** |
+|----|----|----|----|
+| page | integer | 0 | Zero-based page number. The offset is page * size. |
+| size | integer | 10 | Number of results per page. The maximum is 1000. |
+
+This endpoint uses offset pagination. Very deep pages can fail because of backend result-window limits.
+
+#### Request body
+
+| **Field** | **Type** | **Required** | **Description** |
+|----|----|----|----|
+| query | string | No | Text to search for. If empty or omitted, the endpoint lists learning objects. |
+| filters | object | No | Filters to apply. Send {} for no filters. See [Filters](https://word-edit.officeapps.live.com/we/wordeditorframe.aspx?new=1&ui=en-US&rs=en-US&mscc=1&hid=70F851A2-90AA-0001-383D-04A932A38E59&wopisrc=https%3A%2F%2Fadobe.sharepoint.com%2Fsites%2FD-ALP%2F_vti_bin%2Fwopi.ashx%2Ffiles%2Fbdc33f847de7467794be30f88524d995&wdenableroaming=1&jsapi=1&jsapiver=inline&corrid=4f2836e3-4a21-a03e-e084-535bf4331d78&usid=4f2836e3-4a21-a03e-e084-535bf4331d78&newsession=1&sftc=1&uih=sharepointcom&uihit=docaspx-inline&muv=1&ats=PairwiseBroker&cac=1&sams=1&mtf=1&sfp=1&sdp=1&hch=1&hwfh=1&dchat=1&afdflight=63&sc=%7B%22pmo%22%3A%22https%3A%2F%2Fadobe.sharepoint.com%22%2C%22pmshare%22%3Atrue%7D&wdlcid=en-US&ctp=LeastProtected&rct=Normal&csiro=1&wdredirectionreason=Unified_SingleFlush&wdorigin=Other#filters). |
+| sort | object | No | Sort order. See [Sort](https://word-edit.officeapps.live.com/we/wordeditorframe.aspx?new=1&ui=en-US&rs=en-US&mscc=1&hid=70F851A2-90AA-0001-383D-04A932A38E59&wopisrc=https%3A%2F%2Fadobe.sharepoint.com%2Fsites%2FD-ALP%2F_vti_bin%2Fwopi.ashx%2Ffiles%2Fbdc33f847de7467794be30f88524d995&wdenableroaming=1&jsapi=1&jsapiver=inline&corrid=4f2836e3-4a21-a03e-e084-535bf4331d78&usid=4f2836e3-4a21-a03e-e084-535bf4331d78&newsession=1&sftc=1&uih=sharepointcom&uihit=docaspx-inline&muv=1&ats=PairwiseBroker&cac=1&sams=1&mtf=1&sfp=1&sdp=1&hch=1&hwfh=1&dchat=1&afdflight=63&sc=%7B%22pmo%22%3A%22https%3A%2F%2Fadobe.sharepoint.com%22%2C%22pmshare%22%3Atrue%7D&wdlcid=en-US&ctp=LeastProtected&rct=Normal&csiro=1&wdredirectionreason=Unified_SingleFlush&wdorigin=Other#sort). |
+| lang | array of strings | No | Ordered locale preferences for response text, for example ["en_US","fr_FR"]. |
+| queryMatchType | string | No | Set phrase_prefix to match the start of phrases, which suits typeahead. Any other value, or no value, uses the default strategy. |
+| includeOrQueryInSearch | boolean | No | Default true. Broadens the default text match so that results that match some of the words also appear. Has no effect in listing mode or with phrase_prefix. |
+
+**Text search.** A text query searches localized names and descriptions across locales, including skill and catalog names. Name matches rank higher than description matches.
+
+**Localization.** lang chooses the language of the text in the response. It doesn't limit which localized fields can match. The API compares the first two letters of each preference in order, and falls back to the first available nonempty value. A localized field can be an empty string. For overview and long descriptions, the default locale is en_US.
+
+#### Sort
+
+| **Field** | **Type** | **Description** |
+|----|----|----|
+| name | string | Field to sort by. dateCreated and publishDate are supported aliases for the creation and publication dates. |
+| order | string | asc or desc, case-insensitive. |
+
+If you omit sort, text searches return results in relevance order. Only publishDate and dateCreated are documented sort fields. Other fields aren't validated, and an unsupported field or invalid order can cause the request to fail.
+
+#### Filters
+
+All filter keys are case-sensitive.
+
+| **Field** | **Type** | **Combination** |
+|----|----|----|
+| terms | object: filter key → array of strings | OR within a key. AND across keys. |
+| term | object: filter key → string | Single-value filters. |
+| range | object: filter key → array of range objects | OR between ranges for the same key. AND across keys. |
+
+**filters.terms keys**
+
+All values are arrays of strings, including numeric IDs and levels.
+
+| **Key** | **Values and behavior** |
+|----|----|
+| loType | course, learningProgram, certification, jobAid. |
+| loId | Up to **25** typed IDs, for example course:101. Bare IDs are accepted but can match more than one type. Unknown IDs don't return an error. They match nothing. |
+| tags | Exact tag strings. |
+| authors | Author **IDs**, not display names. |
+| deliveryType | Classroom, Virtual Classroom, Blended, Self Paced, Activity. |
+| loSkillNames | Exact skill names. |
+| loSkillLevels | Skill level ID strings. |
+| catalogNames | Catalog names. Only enabled catalogs match. Unknown names match nothing. |
+| cities | Exact city names. The response field is named city. |
+| availability | seatAvailable, waitlistAvailable. Multiple values combine with OR. Classroom, virtual classroom, and blended courses must have an instance with the flag. Other learning objects pass this filter. |
+| recommendationRoleNames | Exact recommendation role names. |
+| recommendationProductNames | Exact recommendation product names. |
+| recommendationRoleLevels | Recommendation role level strings. |
+| recommendationProductLevels | Recommendation product level strings. |
+
+Role and product names and levels are filtered independently. Filtering on a name and a level doesn't mean that the level belongs to that name.
+
+**filters.term keys**
+
+| **Key** | **Value** | **Behavior** |
+|----|----|----|
+| enrollmentDeadlinePassed | String "true" or "false" | Despite the name, "true" keeps learning objects whose latest enrollment deadline hasn't passed, or that have no deadline. "false" adds no restriction. Send a string, not a JSON boolean. |
+
+**filters.range keys**
+
+Each range object has optional string fields gt, gte, lt, and lte. These are exclusive and inclusive lower and upper bounds.
+
+| **Key** | **Bound format** |
+|----|----|
+| duration | Numeric string, in the same unit as the duration response field. |
+| publishDate | Date-time string. |
+| dateCreated | Date-time string. |
+| averageRating | Numeric string on a 0–5 scale, for example "4.5". |
+| ratingsCount | Numeric string. |
+| price | Numeric string. The API doesn't provide a currency or convert currencies. |
+| sessionStartTime | Date-time string, matched against session start times. |
+| sessionEndTime | Date-time string, matched against session end times. |
+
+**Date-time format:** yyyy-MM-dd'T'HH:mm:ss.SSS'Z', for example 2026-11-01T00:00:00.000Z. Use UTC.
+
+**Range rules**
+
+* Use at most one lower bound (gt or gte) and one upper bound (lt or lte) per range. Don't combine gt with gte, or lt with lte.
+* Session ranges require **both** sessionStartTime and sessionEndTime, with one nonempty range object each.
+* Session start bounds can't be earlier than the start of the current day (UTC).
+* When you supply a start lower bound, the span to the latest end bound can't be negative and can't exceed **366 calendar days**.
+
+#### Example request
+
+```
+BASE_URL='https://search.example.com/almsearch/api/v1/stage1/950001/REPLACE_WITH_UUID'
+curl --request POST "$BASE_URL/search?page=0&size=10" 
+--header 'Content-Type: application/json' 
+--header 'Accept: application/json' 
+--data '{
+"query": "leadership",
+"lang": ["en_US"],
+"queryMatchType": "phrase_and_match",
+"includeOrQueryInSearch": true,
+"filters": {
+"terms": {
+"loType": ["course"],
+"deliveryType": ["Self Paced"]
+},
+"range": {
+"averageRating": [{"gte": "4.0"}]
+}
+},
+"sort": {"name": "publishDate", "order": "desc"}
+}'
+
+```
+
+To list learning objects, send `{"filters":{},"lang":["en_US"]}` to the same URL.
+
+#### Response
+
+| **Field** | **Type** | **Description** |
+|----|----|----|
+| results | array of PublicSearchResponse | The current page. [] if nothing matches. |
+| request | object | The request as the service interpreted it, including defaults. It isn't necessarily identical to what you sent. |
+| self | string | Absolute URL for the current page. |
+| next | string | URL for the next page. Omitted when the page contains fewer results than size. A full last page can still include next, and following it returns no results. |
+| count | integer | Total number of matches, not the page length. For very large result sets, the total can be approximate. |
+
+To get the next page, send a **POST request with the same body** to the next URL. Don't send a GET request. The next URL keeps page and size and doesn't preserve other query parameters.
+
+```
+{
+"results": [
+{
+"loId": "course:101",
+"loType": "course",
+"status": "Published",
+"name": "Leadership foundations",
+"briefDescription": "Build leadership skills.",
+"deliveryType": "Self Paced",
+"duration": 3600,
+"authors": ["Example Author"],
+"tags": ["leadership"],
+"catalogInfo": [{"id": "10", "name": "Default Catalog"}]
+}
+],
+"request": {
+"filters": {},
+"lang": ["en_US"],
+"includeOrQueryInSearch": true
+},
+"self": "<https://search.example.com/almsearch/api/v1/stage1/950001/REPLACE_WITH_UUID/search?page=0&size=10>",
+"count": 1
+}
+
+```
+
+### GET /filterableData
+
+Returns the filter values that exist across your account. Use it to build filter controls. It isn't conditioned on a search query. It takes no parameters and isn't paginated.
+
+`GET {baseUrl}/filterableData`
+
+`curl "$BASE_URL/filterableData" --header 'Accept: application/json'`
+
+#### Response
+
+| **Field** | **Type** | **Description** |
+|----|----|----|
+| terms | object: filter key → array of strings | Available multi-value filters. |
+| range | object: filter key → array of strings | The distinct values that exist. These aren't minimum and maximum bounds or predefined buckets. |
+| term | object: filter key → array of strings | Available single-value filter data. |
+
+Each filter returns up to **1000** distinct values. Filters with no values are absent. terms.availability always contains seatAvailable and waitlistAvailable. range.averageRating values use a one-decimal 0–5 scale.
+
+```
+{
+"terms": {
+"loType": ["course", "learningProgram"],
+"deliveryType": ["Self Paced"],
+"tags": ["leadership"],
+"catalogNames": ["Default Catalog"],
+"loId": ["course:101", "learningProgram:102"],
+"availability": ["seatAvailable", "waitlistAvailable"]
+},
+"range": {
+"duration": ["3600"],
+"averageRating": ["4.5"],
+"ratingsCount": ["12"]
+},
+"term": {}
+}
+
+```
+
+**Important:** Don't pass every returned facet value straight into /search filters. In particular, the authors values are display names, but the authors search filter expects author IDs. Enrollment-deadline values are deadlines, not the "true" and "false" strings that the enrollmentDeadlinePassed filter expects.
+
+If the UUID is invalid, the endpoint returns HTTP 401 with {}.
+
+### GET /learningObjectIds
+
+Lists the typed IDs of public learning objects. It takes no parameters and isn't paginated.
+
+`GET {baseUrl}/learningObjectIds`
+
+`bash`
+
+`curl "\$BASE_URL/learningObjectIds" --header 'Accept: application/json'`
+
+#### Response
+
+| **Field** | **Type** | **Description** |
+|----|----|----|
+| loIds | array of strings | Distinct typed IDs, such as course:101, learningProgram:102, certification:103, and jobAid:104. [] if there are none. |
+
+The endpoint returns at most **10,000** IDs, so it isn't guaranteed to be a complete export. No ordering is guaranteed.
+
+```
+{
+"loIds": ["course:101", "learningProgram:102", "jobAid:104"]
+}
+```
+
+### GET /loSummary
+
+Returns seat and waitlist data for each instance of a course.
+
+`GET {baseUrl}/loSummary?loId=course%3A101`
+
+| **Query parameter** | **Type** | **Required** | **Description** |
+|----|----|----|----|
+| loId | string | Yes | The typed ID of a course, for example course:101. The API uses the part after the last colon as the course ID. |
+
+```
+curl --get "$BASE_URL/loSummary"
+--data-urlencode 'loId=course:101'
+--header 'Accept: application/json'
+
+```
+
+#### Response
+
+| **Field** | **Type** | **Description** |
+|----|----|----|
+| results | array of LOSummaryResponseEntity | Up to **1000** instance summaries. Not paginated. |
+| count | integer | Total matches. Can exceed the number of returned entries. |
+
+```
+{
+"results": [
+{
+"instanceId": "201",
+"courseId": "101",
+"accountId": "950001",
+"seatConsumed": 15,
+"seatLimit": 20,
+"waitlistLimit": null,
+"waitlistCount": 0,
+"seatAvailable": true,
+"waitlistAvailable": true
+}
+],
+"count": 1
+}
+
+```
+
+If nothing matches, the response is `{"results":[],"count":0}`. If you omit loId, the endpoint returns HTTP 400. If the UUID is invalid, it returns HTTP 401 with `{"results":null,"count":0}`.
+
+This endpoint checks the UUID, the account, and the course. It doesn't check whether the course is itself available through Public Catalog. Use `search` to find public courses.
+
+An HTTP 200 response with an empty or partial body doesn't always prove that every lookup succeeded.
+
+### POST /categories
+
+Gets catalogs, recommendation roles, and recommendation products.
+
+```
+POST {baseUrl}/categories
+Content-Type: application/json
+
+```
+
+#### Request body
+
+| **Field** | **Type** | **Default** | **Description** |
+|----|----|----|----|
+| includeCatalogInfo | boolean | false | Include catalogs. |
+| includeRecommendationRoles | boolean | false | Include recommendation roles. |
+| includeRecommendationProducts | boolean | false | Include recommendation products. |
+| catalogIds | array of strings | None | Return only these catalogs, for example ["10","11"]. |
+| roleIds | array of strings | None | Return only these roles. Accepts "923" or "recommendationRole:924". |
+| productIds | array of strings | None | Return only these products. Accepts "23" or "recommendationProduct:24". |
+| lang | string | None | Accepted, but doesn't currently change the response. |
+| page | integer | 0 | Zero-based page, applied separately to each category list that you don't filter by ID. |
+| size | integer | 10 | Page size for each category list, not for the whole response. |
+
+Behavior to know:
+
+* {} returns {}. An ID list doesn't turn on its include flag. Set the flag too.
+* A nonempty ID list **bypasses pagination** for its category, up to 10,000 entries. An empty list means no ID filter.
+* For role and product IDs, the API uses the part after the last colon, and only if it's numeric. It discards invalid entries. A nonempty list that contains only invalid IDs returns no entries. It doesn't fall back to an unfiltered list.
+* Response order doesn't follow request order.
+
+#### Example request
+
+```
+{
+"includeRecommendationRoles": true,
+"includeRecommendationProducts": true,
+"includeCatalogInfo": true,
+"catalogIds": ["10"],
+"roleIds": ["recommendationRole:923"],
+"productIds": ["recommendationProduct:23"],
+"lang": "en_US",
+"page": 0,
+"size": 10
+}
+```
+
+#### Response
+
+| **Field** | **Type** | **Description** |
+|----|----|----|
+| catalogInfo | array of CatalogInfo | Present only when requested and nonempty. Enabled, public catalogs only. |
+| recommendationRoles | array of RecommendationRoleInfo | Present only when requested and nonempty. |
+| recommendationProducts | array of RecommendationRoleInfo | Present only when requested and nonempty. Same shape as roles. |
+
+Roles and products come from the learning objects that are visible through Public Catalog. Without an ID filter, entries have a name and levels, and no id. With an ID filter, IDs are returned as `recommendationRole`:<id> and `recommendationProduct`:<id>. Every role receives the same account-wide set of levels. The levels aren't mapped per role name. The same applies to products.
+
+```
+{
+"catalogInfo": [
+{"id": "10", "name": "Leadership", "description": "Leadership learning"}
+],
+"recommendationRoles": [
+{"id": "recommendationRole:923", "name": "Manager", "levels": ["1", "2"]}
+],
+"recommendationProducts": [
+{"id": "recommendationProduct:23", "name": "Example Product", "levels": ["1"]}
+]
+}
+
+```
+
+If there are no entries, the response is {}. If the UUID is invalid, the endpoint returns HTTP 401. An unexpected failure returns HTTP 500 with {}.
+
+```
+curl --request POST "$BASE_URL/categories"
+--header 'Content-Type: application/json'
+--data '{"includeCatalogInfo":true,"page":0,"size":10}'
+```
+
+### POST /searchfilters
+
+Suggests catalog, skill, and tag names as a visitor types. It doesn't search learning objects.
+
+```
+POST {baseUrl}/searchfilters
+Content-Type: application/json
+```
+
+#### Request body
+
+| **Field** | **Type** | **Default** | **Description** |
+|----|----|----|----|
+| query | string | None | The text typed so far. If null or empty, the endpoint returns HTTP 200 with {}. The service lowercases and trims the query. |
+| filterLoType | string | None | Required when query has a value. catalog, skill, tag, or a comma-separated combination. Case-insensitive. |
+| size | integer | 10 | Maximum matches fetched **for each type**, not the total response length. |
+
+Duplicate types are removed. Unknown types are ignored when at least one valid type remains. If no valid type remains, the endpoint returns HTTP 500 with {}. If filterLoType is missing or empty for a nonempty query, the endpoint returns HTTP 400.
+
+Don't rely on a whitespace-only query behaving like an empty string.
+
+#### Response
+
+| **Field** | **Type** | **Description** |
+|----|----|----|
+| catalogs | array of strings | Catalog names. Present only if you requested catalog. |
+| skills | array of strings | Skill names. Present only if you requested skill. |
+| tags | array of strings | Tag names. Present only if you requested tag. |
+
+A requested type with no matches returns []. A type that you didn't request is omitted. Results are names, not IDs. The service limits matches by size before it removes duplicate names, so you can get fewer distinct names than size. No ordering, count, or pagination is provided.
+
+Matching uses the start of the typed phrase. Catalog names come from enabled, public catalogs. Skills and tags aren't limited to the learning objects in a current search.
+
+```
+curl --request POST "$BASE_URL/searchfilters"
+--header 'Content-Type: application/json'
+--data '{"query":"lead","filterLoType":"catalog,skill,tag","size":10}'
+
+```
+
+```
+{
+"catalogs": ["Leadership"],
+"skills": ["Leadership fundamentals"],
+"tags": ["leadership"]
+}
+```
+
+### Response schemas
+
+#### PublicSearchResponse
+
+Fields with no value are omitted. Which fields appear depends on the learning object type and its data.
+
+| **Field** | **Type** | **Description** |
+|----|----|----|
+| loId | string | Typed ID, \<loType\>:\<id\>. |
+| loType | string | course, learningProgram, certification, or jobAid. |
+| status | string | Published. |
+| name | string | Localized name. Can be an empty string. |
+| description | string | Localized overview, for courses, learning paths, and certifications. Not populated for job aids. |
+| briefDescription | string | Localized short description. Can be an empty string. |
+| deliveryType | string | Classroom, Virtual Classroom, Blended, Self Paced, or Activity. An unknown raw value is returned unchanged. |
+| duration | integer | Duration, with no unit conversion. |
+| publishDate | string | Publication date. |
+| dateCreated | string | Creation date. |
+| authors | array of strings | Author display names. [] if none. The authors filter uses IDs. |
+| tags | array of strings | Tags, for courses and job aids. |
+| loSkillNames | array of strings | Skill names. |
+| loSkillLevels | array of strings | Skill level IDs, not display labels. |
+| averageRating | number | Average rating, for courses and learning paths. See [Usage notes](https://word-edit.officeapps.live.com/we/wordeditorframe.aspx?new=1&ui=en-US&rs=en-US&mscc=1&hid=70F851A2-90AA-0001-383D-04A932A38E59&wopisrc=https%3A%2F%2Fadobe.sharepoint.com%2Fsites%2FD-ALP%2F_vti_bin%2Fwopi.ashx%2Ffiles%2Fbdc33f847de7467794be30f88524d995&wdenableroaming=1&jsapi=1&jsapiver=inline&corrid=4f2836e3-4a21-a03e-e084-535bf4331d78&usid=4f2836e3-4a21-a03e-e084-535bf4331d78&newsession=1&sftc=1&uih=sharepointcom&uihit=docaspx-inline&muv=1&ats=PairwiseBroker&cac=1&sams=1&mtf=1&sfp=1&sdp=1&hch=1&hwfh=1&dchat=1&afdflight=63&sc=%7B%22pmo%22%3A%22https%3A%2F%2Fadobe.sharepoint.com%22%2C%22pmshare%22%3Atrue%7D&wdlcid=en-US&ctp=LeastProtected&rct=Normal&csiro=1&wdredirectionreason=Unified_SingleFlush&wdorigin=Other#usage-notes). |
+| ratingsCount | integer | Number of ratings, for courses and learning paths. |
+| thumbnailImageUrl | string | Thumbnail URL. |
+| loInstances | array of [LOInstance](https://word-edit.officeapps.live.com/we/wordeditorframe.aspx?new=1&ui=en-US&rs=en-US&mscc=1&hid=70F851A2-90AA-0001-383D-04A932A38E59&wopisrc=https%3A%2F%2Fadobe.sharepoint.com%2Fsites%2FD-ALP%2F_vti_bin%2Fwopi.ashx%2Ffiles%2Fbdc33f847de7467794be30f88524d995&wdenableroaming=1&jsapi=1&jsapiver=inline&corrid=4f2836e3-4a21-a03e-e084-535bf4331d78&usid=4f2836e3-4a21-a03e-e084-535bf4331d78&newsession=1&sftc=1&uih=sharepointcom&uihit=docaspx-inline&muv=1&ats=PairwiseBroker&cac=1&sams=1&mtf=1&sfp=1&sdp=1&hch=1&hwfh=1&dchat=1&afdflight=63&sc=%7B%22pmo%22%3A%22https%3A%2F%2Fadobe.sharepoint.com%22%2C%22pmshare%22%3Atrue%7D&wdlcid=en-US&ctp=LeastProtected&rct=Normal&csiro=1&wdredirectionreason=Unified_SingleFlush&wdorigin=Other#loinstance) | Instances, for courses, learning paths, and certifications. Omitted for job aids. |
+| catalogInfo | array of [CatalogInfo](https://word-edit.officeapps.live.com/we/wordeditorframe.aspx?new=1&ui=en-US&rs=en-US&mscc=1&hid=70F851A2-90AA-0001-383D-04A932A38E59&wopisrc=https%3A%2F%2Fadobe.sharepoint.com%2Fsites%2FD-ALP%2F_vti_bin%2Fwopi.ashx%2Ffiles%2Fbdc33f847de7467794be30f88524d995&wdenableroaming=1&jsapi=1&jsapiver=inline&corrid=4f2836e3-4a21-a03e-e084-535bf4331d78&usid=4f2836e3-4a21-a03e-e084-535bf4331d78&newsession=1&sftc=1&uih=sharepointcom&uihit=docaspx-inline&muv=1&ats=PairwiseBroker&cac=1&sams=1&mtf=1&sfp=1&sdp=1&hch=1&hwfh=1&dchat=1&afdflight=63&sc=%7B%22pmo%22%3A%22https%3A%2F%2Fadobe.sharepoint.com%22%2C%22pmshare%22%3Atrue%7D&wdlcid=en-US&ctp=LeastProtected&rct=Normal&csiro=1&wdredirectionreason=Unified_SingleFlush&wdorigin=Other#cataloginfo) | Catalogs that contain the learning object. |
+| city | array of strings | Cities, for courses. The property name is singular. |
+| recommendationRoles | array of objects | Recommendation roles: id, name, levels. Omitted if empty. |
+| recommendationProducts | array of objects | Recommendation products: id, name, levels. Omitted if empty. |
+
+In `recommendationRoles` and `recommendationProducts`, names and levels aren't paired. Every name receives the merged set of levels for that learning object. Don't use an id that contains null, such as `recommendationRole:null`.
+
+#### LOInstance
+
+| **Field** | **Type** | **Description** |
+|----|----|----|
+| id | string | Instance ID. |
+| name | string | Instance name. |
+| status | string | Active, Retired, or Deleted. |
+| price | number | The learning object's price, repeated on every instance. It isn't a separate price for each instance. |
+
+#### LOSummaryResponseEntity
+
+| **Field** | **Type** | **Description** |
+|----|----|----|
+| instanceId | string | Instance ID. |
+| courseId | string | Course ID. |
+| accountId | string | Account ID. |
+| seatConsumed | integer | Seats in use. 0 if absent. |
+| seatLimit | integer or null | Always returned. null means unlimited. |
+| waitlistLimit | integer or null | Always returned. null means unlimited. |
+| waitlistCount | integer | Number of waitlisted learners. 0 if absent. |
+| seatAvailable | boolean | Whether seats are available. Omitted if unknown. |
+| waitlistAvailable | boolean | Whether the waitlist accepts learners. Omitted if unknown. |
+
+#### CatalogInfo
+
+| **Field**   | **Type** | **Description**                                    |
+|-------------|----------|----------------------------------------------------|
+| id          | string   | Catalog ID.                                        |
+| name        | string   | Catalog name.                                      |
+| description | string   | Catalog description. Returned by `categories` only. |
+
+#### RecommendationRoleInfo and RecommendationProductInfo
+
+Both use this schema in `categories` responses.
+
+| **Field** | **Type** | **Description** |
+|----|----|----|
+| id | string | Prefixed ID. Returned only when you filter by ID. |
+| name | string | Role or product name. |
+| levels | array of strings | Account-wide distinct levels for the category. Can be empty. |
+
+### Errors
+
+The API doesn't use one error format for every failure. Some failures return a JSON error object, some return an empty response object, and some return a plain HTTP 401 response whose body depends on the server.
+
+#### Error object
+
+| **Field** | **Type** | **Description** |
+|----|----|----|
+| status | string | Status name, for example BAD_REQUEST or UNAUTHORIZED. The HTTP status code is the real status. |
+| code | string | Optional error code. |
+| title | string | Summary. |
+| detail | string | Optional detail. |
+| source | object | Optional. {"info":"\<parameterName\>"}. |
+
+```
+{
+"status": "BAD_REQUEST",
+"code": "SIZE_ERROR",
+"title": "Page size exceeded",
+"detail": "The max supported value for the page size is 1000"
+}
+```
+
+#### Failures
+
+| **Cause** | **HTTP status** | **Response** |
+|----|----|----|
+| Missing body, malformed JSON, or a field of the wrong type | 400 | Error object, title Invalid Request Body. |
+| loId missing on /loSummary | 400 | Error object, title Missing Parameter, source.info set to loId. |
+| size above 1000 on /search | 400 | Error object, code SIZE_ERROR, title Page size exceeded. |
+| More than 25 values in filters.terms.loId | 400 | Error object, code SIZE_ERROR, title Too many loIds. |
+| Unknown key in filters.term, filters.terms, or filters.range | 400 | Error object, code UNSUPPORTED_FILTER. |
+| Invalid date or session range | 400 | Error object. Some failures set code RANGE_ERROR. |
+| Other invalid input, such as a non-numeric query parameter or invalid sort | 400 | Error object, title Generic Error. Check your input. |
+| Nonempty query without filterLoType on /searchfilters | 400 | Plain error. Body depends on the server. |
+| Invalid UUID on /search, /categories, or /searchfilters | 401 | Plain error. Body depends on the server. |
+| Invalid UUID on /filterableData | 401 | {} |
+| Invalid UUID on /loSummary | 401 | {"results":null,"count":0} |
+| /searchfilters request with no valid type | 500 | {} |
+| Unexpected failure on /categories or /searchfilters | 500 | {} |
+| A lookup that fails inside the service | Often 200 | Empty or partial body. |
+
+Your client shouldn't require every non-2xx body to match the error object. Errors raised before the request reaches the API, such as routing and content-negotiation errors, can return other bodies.
+
+### Caching
+
+Responses from every endpoint except  `learningObjectIds` can be cached on the server. By default, cached responses last about 15 minutes. Changes that you make in Adobe Learning Manager can therefore take time to appear in API responses.
+
+| **Endpoint**    | **A cached response is shared by requests with the same** |
+|-----------------|-----------------------------------------------------------|
+| /search         | Account, request body, page, and size.                    |
+| /filterableData | Account.                                                  |
+| /loSummary      | Account and loId.                                         |
+| /categories     | UUID and request body, **except page**.                   |
+| /searchfilters  | UUID and request body.                                    |
+
+### API limits
+
+| **Item** | **Limit** |
+|----|----|
+| search size | 1000 |
+| filters.terms.loId values | 25 |
+| Session range span | 366 calendar days |
+| filterableData values per filter | 1000 |
+| learningObjectIds IDs | 10,000 |
+| loSummary entries | 1000 |
+| categories entries for an ID-filtered or unfiltered category | 10,000 |
+| searchfilters size default | 10, per type |
+
+No endpoint returns a complete-export cursor. Don't use these endpoints to export all of your learning objects.
+
+### Usage recommendation
+
+* **Unsupported filters.** Don't use catalogLabelIds, andOfOrTerms, or compositeMatch. They aren't supported.
+* **Ratings scale.** The averageRating filter and filterableData use a 0–5 scale. The averageRating value in search results might not use the same scale.
+* **Counts.** count can be larger than the number of items that the response returns. The API skips items that it can't parse.
+* **Empty results.** An empty result isn't always proof that nothing matches. A lookup failure can produce an empty result with HTTP 200.
+* **Fields that aren't populated.** Fields such as bannerImageUrl, catalogLabels, and the enrollment and completion deadlines on instances aren't currently returned. Don't build on them.
+* **Environment segment.** env is part of the path, but it doesn't change which data the API returns.
+* **Service URL and domains.** Use the **Search service URL** from the **Data delivery** section. Only the domains in **Allow listed domains** can call the endpoints from your front end.
