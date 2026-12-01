@@ -799,7 +799,7 @@ Check out this [blog](https://elearning.adobe.com/2024/06/how-to-update-the-cont
 
 Adobe Learning Manager now provides authors with clearer options to manage content updates. Authors can update the content already available in a course. When a new version is added, the version number appears next to the content.
 
-When an administrator visits a course that has updated content, they will see an Update button next to the new version. Administrators will also see clear update options to choose how the new content version is applied to learners.
+When an author visits a course that has updated content, they will see an Update button next to the new version. Authors will also see clear update options to choose how the new content version is applied to learners.
 
 |Learner state |Update Now |Update Eventually |Update Not Started |
 |---|---|---|---|
@@ -809,6 +809,8 @@ When an administrator visits a course that has updated content, they will see an
 |Completed |V2 * |V2 * |V1 (preserved) |
 
 (*) Indicates that the module will be reset when the version is updated.
+
+![](assets/content-expiration-date.png)
 
 With Update Not Started, learners who have already completed the course continue to see the original content version (V1). This prevents unexpected playback issues and ensures a consistent experience for learners who revisit completed courses.
 
