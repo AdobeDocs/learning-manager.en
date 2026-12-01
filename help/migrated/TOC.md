@@ -64,6 +64,7 @@ nudge: true
    * [Enable Safe Exam Browser](./administrators/feature-summary/safe-exam-browser.md)
    * [Add classroom locations](administrators/feature-summary/classroom.md)
    * [Non-logged-in learning in Adobe Learning Manager](/help/migrated/administrators/feature-summary/non-logged-in-experience.md)
+   * {hide-from-toc} [Non-logged-in learning in Adobe Learning Manager](/help/migrated/administrators/feature-summary/non-logged-in-experience-test-ga.md)
    * [Create course instances and learning paths](administrators/feature-summary/courses.md)
    * [Group (team) submissions and rubric based assessments](/help/migrated/administrators/feature-summary/team-submissions-and-rubrics.md)
    * [Module access time control](/help/migrated/administrators/feature-summary/module-access-time-control.md)
@@ -223,6 +224,7 @@ nudge: true
    * [Content library](authors/feature-summary/content-library.md)
    * [Create, modify, and publish courses](authors/feature-summary/courses.md)
    * [Create a non-logged-in course](./authors/feature-summary/non-logged-in-course.md)
+   * {hide-from-toc} [Create a non-logged-in course](./authors/feature-summary/non-logged-in-course-test-ga.md)
    * [Create a course with Safe Exam Browser](./authors/feature-summary/create-a-course-with-safe-exam-browser.md)
    * [Create a learning path](/help/migrated/authors/feature-summary/create-learning-path.md)
    * [Catalogs](authors/feature-summary/catalogs.md)
@@ -309,6 +311,7 @@ nudge: true
    * [Profile Settings](learners/feature-summary/settings.md)
    * [Catalogs](learners/feature-summary/catalogs.md)
    * [Preview a non-logged in course](../migrated/learners/feature-summary/non-logged-in-course-learners.md)
+   * {hide-from-toc} [Preview a non-logged in course](../migrated/learners/feature-summary/non-logged-in-course-learners-test-ga.md)
    * Virtual Coach {#virtualcoach}
       * [Practice a role play with Virtual Coach](learners/feature-summary/virtual-coach/practice-role-play-with-virtual-coach.md)
       * [Understand your Virtual Coach performance report](learners/feature-summary/virtual-coach/understand-virtual-coach-performance-report.md)
