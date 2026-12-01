@@ -92,6 +92,7 @@ nudge: true
       * [Basic settings](/help/migrated/administrators/feature-summary/settings/basic-settings.md)
       * [Integration settings](/help/migrated/administrators/feature-summary/settings/integration-settings.md)
       * [Advanced settings](/help/migrated/administrators/feature-summary/settings/advanced-settings.md)
+      * {hide-from-toc} [Advanced settings](/help/migrated/administrators/feature-summary/settings/advanced-settings-test-ga.md)
    * Content marketplace {#content-marketplace}
       * [Content marketplace](administrators/feature-summary/content-marketplace.md)
       * [Curate Go1 courses to Learning Path](administrators/feature-summary/content-marketplace/curate-go1-playlist.md)
