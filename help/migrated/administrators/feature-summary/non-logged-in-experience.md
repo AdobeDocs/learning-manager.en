@@ -40,7 +40,9 @@ Non-logged-in experience allows you publicly showcase learning content and porta
 - **Configure search and AI discoverability:** Control how search engines and AI assistants discover public learning pages. Configure default and individual learning object metadata to support discoverability.
 - **Configure data delivery:** Manage allow-listed domains and service endpoints for custom or headless learning experiences. <!-- Use Public Catalog reports to monitor anonymous content consumption and monthly active visitors.-->
 
-## Prerequisites for non-logged in experience
+## Non-logged-in experience in Native ALM
+
+### Prerequisites for non-logged in experience
 
 Before configuring the non-logged-in experience in Adobe Learning Manager, ensure the following:
 
@@ -48,7 +50,7 @@ Before configuring the non-logged-in experience in Adobe Learning Manager, ensur
 - The catalogs you want to make accessible to non-logged-in visitors are configured as public catalogs.
 - Your Adobe Learning Manager account is configured with a custom domain if you want to enable public discoverability through search engines and AI assistants.
 
-## What visitors can do without logging in
+### What visitors can do without logging in
 
 Depending on the Public Catalog configuration, visitors can:
 
@@ -59,11 +61,11 @@ Depending on the Public Catalog configuration, visitors can:
 <!-- Play eligible self-paced learning modules when content playback is enabled and the modules are marked for public consumption by the author. -->
 - Visitors must sign in to enroll in learning objects or access features that require an authenticated user.
 
-## What's not available without logging in
+### What's not available without logging in
 
 On a non-logged-in site, visitors cannot access features or content that require user authentication. They are unable to enroll in trainings, start or consume courses, or access personalized widgets such as My Learning, Calendar, Compliance, Leaderboard, or Social Learning. These widgets depend on user-specific data and are only available after logging in.
 
-## Supported widgets in non-logged-in mode
+### Supported widgets in non-logged-in mode
 
 In non-logged-in mode, only widgets that do not require user-specific data are supported. These include:
 
@@ -75,6 +77,46 @@ In non-logged-in mode, only widgets that do not require user-specific data are s
 - Widgets that require user context, such as My Learning, Calendar, Compliance, Leaderboard, and Social Learning, are not available in non-logged-in mode.
 
 Widgets that require user context, such as My Learning, Calendar, Compliance, Leaderboard, and Social Learning, are not available in non-logged-in mode.
+
+### Launch the homepage options
+
+On the Adobe Learning Manager homepage, select **Branding**. Then, on the left pane, select Non-logged in Homepage.
+
+![homepage options](assets/non-logged-in-homepage.png)
+
+*Select the option Non-logged in Homepage*
+
+### Add a banner
+
+Add a banner for any marketing announcement or feature the trending topic of the day. Select **Add banner**.
+
+![banner](assets/add-banner-image.png)
+
+*Add a banner*
+
+Browse to the location of the image to be used as the banner. Then provide a link as an action button on the banner image. 
+
+### Add categories
+
+This component can be used to filter catalog by tags, skills, and catalog. This section contains a header and description for each category. Upon clicking, the user is redirected to the catalog page with the applied filters.  
+
+Select **[!UICONTROL Add category]**. Then enter the details for the category. 
+
+![add category](assets/add-category.png)
+
+*Add the categories*
+
+Save the category. The category is added to the section.
+
+### Add a catalog
+
+Add a catalog for non-logged in users so that they can browse all the training on the platform.
+
+![add catalog](assets/add-catalog.png)
+
+*Add a catalog*
+
+All exported training will be present.
 
 ## Activate Public Catalog in Adobe Learning Manager {#activate-public-catalog}
 
@@ -249,46 +291,6 @@ Complete these steps for each catalog that your public experience uses:
    2. **Search service URL**: An endpoint that powers search and filtering over your public catalog.
 
 3. Select **Save**.
-
-## Launch the homepage options
-
-On the Adobe Learning Manager homepage, select **Branding**. Then, on the left pane, select Non-logged in Homepage.
-
-![homepage options](assets/non-logged-in-homepage.png)
-
-*Select the option Non-logged in Homepage*
-
-## Add a banner
-
-Add a banner for any marketing announcement or feature the trending topic of the day. Select **Add banner**.
-
-![banner](assets/add-banner-image.png)
-
-*Add a banner*
-
-Browse to the location of the image to be used as the banner. Then provide a link as an action button on the banner image. 
-
-## Add categories
-
-This component can be used to filter catalog by tags, skills, and catalog. This section contains a header and description for each category. Upon clicking, the user is redirected to the catalog page with the applied filters.  
-
-Select **[!UICONTROL Add category]**. Then enter the details for the category. 
-
-![add category](assets/add-category.png)
-
-*Add the categories*
-
-Save the category. The category is added to the section.
-
-## Add a catalog
-
-Add a catalog for non-logged in users so that they can browse all the training on the platform.
-
-![add catalog](assets/add-catalog.png)
-
-*Add a catalog*
-
-All exported training will be present.
 
 <!-- ## Download Public Catalog Reports
 
