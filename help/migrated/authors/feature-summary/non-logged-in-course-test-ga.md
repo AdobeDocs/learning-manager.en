@@ -71,9 +71,9 @@ The **Search & AI Metadata** page is available only for published courses when a
 
 Authors can provide a meta title and meta description for courses, learning paths, and certifications. The following are the default values:
 
-- **Meta title**: Uses the course title.
+- **Meta title**: Uses the learning object title.
 
-- **Meta description**: Uses the course’s short description.
+- **Meta description**: Uses the learning object short description.
 
 To customize the metadata for a published course:
 
@@ -87,9 +87,9 @@ To customize the metadata for a published course:
 
    This opens the **Search metadata** page for the course with the following details:
 
-   1. **Meta title**: Uses the course title.
+   1. **Meta title**: Displays the learning object title.
 
-   2. **Meta description**: Uses the course’s short description.
+   2. **Meta description**: Displays the learning object description.
 
 4. Select **Edit**.
 
