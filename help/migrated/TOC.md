@@ -428,8 +428,7 @@ nudge: true
    * [New experience league announcements](/help/migrated/new-experience-league-announcement.md)
    * [How to submit a support ticket on Experience League](/help/migrated/how-to-submit-support-ticket.md)
    * [Create a trial account in Adobe Learning Manager](/help/migrated/create-trial-account.md)
-* API Changes {#api-changes}
-   * [Incremental User Report (Job API)](/help/migrated/incremental-user-report.md)   
+* API Changes {#api-changes}      
    * [API changes in the December 2026 release](/help/migrated/api-changes-dec-2026.md)
    * [API changes in the September 2026 release](/help/migrated/api-changes-sep-2026.md)
    * [API changes in the August 2026 release](/help/migrated/api-changes-august-2026.md)

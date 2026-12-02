@@ -27,7 +27,7 @@ All three endpoints require an admin access token with write permissions (ROLE_A
 | PUT | /primeapi/v2/userGroups/{id} | Update a group's name or description | 200 OK |
 | DELETE | /primeapi/v2/userGroups/{id} | Delete a custom user group | 204 No Content |
 
-## **Common request headers**
+### **Common request headers**
 
 All three endpoints require the following headers.
 
@@ -71,7 +71,9 @@ Creates a new custom user group with an initial list of members. The group is im
 | data[].type   | Yes          | string   | Must be "user". No other resource types are accepted.                               |
 | data[].id     | Yes          | string   | Numeric user ID string. The user must belong to the account and have ACTIVE status. |
 
-> **Note:** The data array is only used at creation to set the initial member list. To add or remove members after creation, use the existing user group membership endpoints.
+>[!NOTE]
+>
+>The data array is only used at creation to set the initial member list. To add or remove members after creation, use the existing user group membership endpoints.
 
 #### **Response 201 Created**
 
@@ -182,7 +184,9 @@ X-acap-caller-role: ROLE_ADMIN
 
 The response body is empty.
 
-> **Note:** DELETE is not idempotent. Sending a second DELETE request to the same group ID returns a 400 error with the DELETED_USERGROUP code — not 204. Treat a 400 DELETED_USERGROUP response as confirmation that the group is already deleted. Bulk deletion is not supported; each group requires a separate DELETE request.
+>[!NOTE]
+>
+>DELETE is not idempotent. Sending a second DELETE request to the same group ID returns a 400 error with the DELETED_USERGROUP code — not 204. Treat a 400 DELETED_USERGROUP response as confirmation that the group is already deleted. Bulk deletion is not supported; each group requires a separate DELETE request.
 
 #### **Validation rules DELETE**
 
@@ -538,7 +542,9 @@ Resolves the certification version that applies to the current learner, given th
 | **Rate limit (elevated or admin-level API credentials)** | 500 requests per hour    |
 | **Response format**                                      | application/vnd.api+json |
 
-**Note**: This API returns version information for a single learner at a time. It does not return a list of all versions of a certification.
+>[!NOTE]
+>
+>This API returns version information for a single learner at a time. It does not return a list of all versions of a certification.
 
 **Path parameters**
 
@@ -572,7 +578,9 @@ curl -X GET --header 'Accept: application/vnd.api+json' \
 
 The response uses the same structure as a standard Learning Object response, returning the resolved certification.
 
-**Important:** The id field in the response is the **resolved** certification's ID, the specific version applicable to this learner. It will commonly be different from the root certification ID you passed in as loId, since the whole purpose of this API is to translate a root ID into the correct current version.
+>[!IMPORTANT]
+>
+>The id field in the response is the **resolved** certification's ID, the specific version applicable to this learner. It will commonly be different from the root certification ID you passed in as loId, since the whole purpose of this API is to translate a root ID into the correct current version.
 
 ```
 {
@@ -613,31 +621,29 @@ The response uses the same structure as a standard Learning Object response, ret
 }
 ```
 
-**Note:** This API resolves the version for one learner per call. It does not return a list of every version that exists for a root certification.
+>[!NOTE]
+>
+>This API resolves the version for one learner per call. It does not return a list of every version that exists for a root certification.
 
 **Important points**
 
-- **Non-recurring certifications: I**f the loId you pass is a certification that is not configured to recur, the API returns that certification itself.
+* **Non-recurring certifications: I**f the loId you pass is a certification that is not configured to recur, the API returns that certification itself.
+* **Skipped intermediate versions: I**f a learner's active enrollment moved directly from an earlier version to a later one without an active enrollment between, the API still resolves correctly to the learner's actual current version. The presence of intermediate versions that the learner did not actively engage with does not affect resolution.
+* **Deleted versus retired certifications:** A certification version that has been deleted is excluded from resolution entirely. A retired certification may still be considered depending on its state; if you are relying on a specific version remaining resolvable, confirm its current state rather than assuming retirement alone removes it from consideration.
+* **Resolution is deterministic:** If a learner's enrollment data is in an inconsistent state (for example, more than one enrollment is marked as current), the API resolves to the most recently created version rather than returning an unpredictable result or an error.
 
-- **Skipped intermediate versions: I**f a learner's active enrollment moved directly from an earlier version to a later one without an active enrollment between, the API still resolves correctly to the learner's actual current version. The presence of intermediate versions that the learner did not actively engage with does not affect resolution.
-
-- **Deleted versus retired certifications:** A certification version that has been deleted is excluded from resolution entirely. A retired certification may still be considered depending on its state; if you are relying on a specific version remaining resolvable, confirm its current state rather than assuming retirement alone removes it from consideration.
-
-- **Resolution is deterministic:** If a learner's enrollment data is in an inconsistent state (for example, more than one enrollment is marked as current), the API resolves to the most recently created version rather than returning an unpredictable result or an error.
-
-**Note**: An administrator-scoped equivalent of this API is not currently available and is being evaluated for a future release.
+>[!NOTE]
+>
+>An administrator-scoped equivalent of this API is not currently available and is being evaluated for a future release.
 
 ### Use this API in your integration
 
 A common use case is an external page or portal that lists certifications a learner can access. Rather than linking directly to a specific certification ID, which may become outdated after a recurrence. Link using the root certification ID and resolve the correct version at the moment the learner selects it.
 
-1.Store or reference certifications in your integration using the **root certification ID,** the ID of the certification as it was first created, before any recurrences.
-
-2.When a learner selects a certification to view or act on, call GET /primeapi/v2/learningObjects/{loId}/applicableCertification, passing the root certification ID as loId.
-
-3.Use the certification version returned in the response to direct the learner to the correct destination, whether that is an enrollment action or a view of their current progress.
-
-This ensures learners always land on the version of the certification that matches their actual enrollment and progress, even as the certification recurs over time and generates new versions.
+* Store or reference certifications in your integration using the **root certification ID,** the ID of the certification as it was first created, before any recurrences.
+* When a learner selects a certification to view or act on, call GET /primeapi/v2/learningObjects/{loId}/applicableCertification, passing the root certification ID as loId.
+* Use the certification version returned in the response to direct the learner to the correct destination, whether that is an enrollment action or a view of their current progress.
+* This ensures learners always land on the version of the certification that matches their actual enrollment and progress, even as the certification recurs over time and generates new versions.
 
 ## Reporting: Root Training ID in the Learner Transcript
 
@@ -650,9 +656,327 @@ The **Root Training ID** column is available by default in the Learner Transcrip
 | A course embedded within a certification                        | The root certification ID of the parent certification, not the course's own ID |
 | A course or learning path that is not part of any certification | The same value as the Training ID or Embedded Course ID for that row           |
 
-**Note**: For very large accounts with a high volume of certifications, Root Training ID values in the Learner Transcript are resolved in batches. This does not change the accuracy of the data, but very large transcripts may take longer to generate.
+>[!NOTE]
+>
+>For very large accounts with a high volume of certifications, Root Training ID values in the Learner Transcript are resolved in batches. This does not change the accuracy of the data, but very large transcripts may take longer to generate.
 
 This column lets you group and report on a learner's complete history across every version of a recurring certification, rather than treating each recurrence as an unrelated, independent record. Each recurrence still appears as its own row in the Learner Transcript. The Root Training ID column simply identifies which rows belong to the same underlying certification.
 
-**Note:** Use the Root Training ID column when you need to trace a learner's full participation history across a recurring certification.
+>[!NOTE]
+>
+>Use the Root Training ID column when you need to trace a learner's full participation history across a recurring certification.
 
+## Incremental User Report (job API) {#incremental-user-report}
+
+### Overview
+
+Adobe Learning Manager's Incremental User Report is a new Job API feature that lets administrators and integration developers export only the users whose data has changed within a specified date-and-time window. Instead of pulling the complete user list every time, you can request a targeted slice covering only new or modified users.
+
+This document covers:
+
+- Why incremental reporting exists and when to use it
+- How the feature works – including the change-tracking model
+- The new Job API for incremental user reports (payload, parameters, pagination)
+- How to handle large accounts (5,00,000+ users)
+- Tracked vs. non-tracked fields
+- Limitations and non-goals
+
+### Why use incremental reporting
+
+This section explains the motivation for the feature and should help you decide whether incremental or full exports best fit your integration.
+
+### The problem with full user exports
+
+The current full user export (generateUsers job type) returns every user in an account with every execution. For large enterprise accounts this creates two significant problems:
+
+| Customer | User Volume |
+|----------|-------------|
+| Customer A | 2.1 million users |
+| Customer B | 7 million users |
+| Customer C | 1 million+ users |
+| Customer D | 7.7 million users (migration) |
+
+* At these scales the export pipeline runs at approximately 90% CPU utilization while fetching, processing, and storing data.
+* Downstream dashboards (PowerBI, Salesforce, custom integrations) re-ingest unchanged user records on every run, wasting bandwidth and processing time.
+* There is no way to ask "which users changed since my last export?" using the current API.
+
+### When to Use Incremental Reporting
+
+Use the incremental export when you need to keep an external system synchronized with Adobe Learning Manager user data. Typical use cases:
+
+* Keeping an enterprise dashboard (PowerBI, Tableau, SFDC) up to date with user profile changes.
+* Feeding downstream identity management systems with role, state, or metadata changes.
+* Running nightly or hourly delta-sync pipelines instead of full reloads.
+* Reducing API load and data-transfer costs for accounts with millions of users.
+
+Use the full export (generateUsers) when you need an authoritative baseline – for example, on first setup or after a long gap between syncs.
+
+| Export Mode | Use when… |
+|-------------|-----------|
+| Full export (generateUsers) | Initial bootstrap; accounts with fewer than 50k users; recovery after a missed sync window. |
+| Incremental export (generateUserIncrementalReport) | Regular delta-sync; large accounts; pipelines that need only changed records |
+
+### Current Full User Report
+
+(generateUsers) This section documents the existing Job API user report for reference. If you are already familiar with it, skip to the next section.
+
+### How It Works
+
+The current user CSV report is submitted as a job via the Jobs API. A Snaplogic pipeline picks up the task, executes a MySQL query against the CAPTIVATE database (user, usergroup, usergroup_user tables), and generates a CSV file.
+
+### Available Filters
+
+The payload supports three optional filters:
+
+* `expandMetadata` – Pass true to export metadata as a separate column.
+* `fetchActiveUsers` – Pass true to export only active users.
+* `peerAccountId` – To generate the user report for a peer account.
+
+### CSV Columns
+
+The exported CSV contains the following columns:
+
+```
+internalUserID, userEmail, customerDefinedUniqueUserId, name, managerEmail,
+
+userType, state, excludedFromGamification, pointsEarned, profile, roles,
+
+dateCreated, lastLoginDate, dateDeleted, uiLocale, contentLocale,
+
+timeZoneCode, userSource, group, AF_location, AF_login, AF_externalaf,
+
+lastSocialActivityDate
+
+```
+
+### Request Payload
+
+Job type: generateUsers. Admin role only.
+
+```
+{
+
+  "data": {
+
+    "type": "job",
+
+    "attributes": {
+
+      "description": "<description of your choice>",
+
+      "jobType": "generateUsers",
+
+      "payload": {
+
+        "expandMetadata": "<true to export metadata as separate column>",
+
+        "fetchActiveUsers": "<true to export ACTIVE users only>",
+
+        "peerAccountId": "<peerAccountId for peer account report>"
+
+      }
+
+    }
+
+  }
+
+}
+```
+
+### Limitations
+
+* No date-based filtering – every execution exports all users.
+* Not feasible for large accounts – pipeline resource exhaustion above ~1 million users.
+* No incremental or delta capability.
+
+### Incremental User Report (generateUserIncrementalReport)
+
+This section documents the newly introduced feature - Incremental User Report feature.
+
+### What is an incremental export?
+
+An incremental export returns only users whose tracked data has changed within a specified start and end date-time window. The backend stores a last-modified timestamp for each user's tracked fields. When you request a report for a given window, only users whose most recent change falls within that window are included.
+
+### How the change-tracking model Works
+
+Adobe Learning Manager maintains a last-modified timestamp that is updated whenever any tracked field for a user changes. 
+
+When you request an incremental report with a start_date_time and end_date_time, the system returns users whose last-modified timestamp falls within [start_date_time, end_date_time]. If a user was modified both within and after the window (i.e., they were changed again after end_date_time), that user is not included in the report – because their last-modified timestamp is now beyond the window.
+
+>[!NOTE]
+>
+>This means an incremental export captures users whose most recent change is in the specified window – not every user who was touched at any point during the window.
+
+### Fields tracked for changes
+
+A user is included in an incremental report if any of the following fields changed:
+
+| Field | Notes |
+|---|---|
+| userEmail | Email address of the user |
+| name | First name of the user |
+| managerId | User table stores managerId. If the managerId changes, the field is flagged as changed. If only the manager's email changes (same managerId), this field is NOT considered changed. |
+| type | Internal or external user classification |
+| state | Active or deleted |
+| profile | User profile assignment |
+| roles | Role additions or deletions |
+| uiLocale | User interface locale |
+| contentLocale | Content locale |
+| timeZoneCode | User time zone |
+| Active Fields (AF_*) | All configured active fields, e.g. AF_location, AF_login |
+| metadata | All configured metadata fields |
+
+### Fields not tracked for changes
+
+The following fields appear in the CSV output but do not trigger inclusion in an incremental export when they change:
+
+* excludedFromGamification
+* pointsEarned
+* lastLoginDate
+* dateDeleted
+* dateCreated
+* userSource
+* lastSocialActivityDate
+
+### Output format
+
+The incremental CSV report has the same columns and format as the full user CSV report. All columns appear in the same order, including all active field and metadata columns – regardless of which fields changed for the exported users.
+
+>[!NOTE]
+>
+>If a new active field is added or an existing one is removed, all users affected by that change will appear in the next incremental export. New columns from new active fields are appended at the end of the report so that existing integrations keyed on column position do not break.
+
+### New job API for Incremental User Report
+
+The incremental user report uses the Job API to generate a CSV file that contains users whose tracked data changed within the specified date-and-time window. For large result sets, use the same pagination model described later in this document: submit the same date window in each request and pass the last userId received in the previous response as fromUserId to retrieve the next chunk.
+
+### Job type
+
+Job type: generateUserIncrementalReport
+
+### Request payload
+
+```
+{
+
+    "data": {
+
+        "type": "job",
+
+        "attributes": {
+
+            "description": "description of your choice",
+
+            "jobType": "generateUserIncrementalReport",
+
+            "payload":{
+
+                 "fullExport": <Pass true to export all users. If fullExport is true, fromDate and toDate are ignored>,
+
+                 "expandMetadata": <Pass true to export metadata as separate columns>,
+
+                 "fromDate": <Start of the change window in ISO format, for example 2020-01-01T18:30:00.000Z>,
+
+                 "toDate": <End of the change window in ISO format, for example 2020-01-31T18:30:00.000Z>,
+
+                 "fromUserId": <For paginated requests, pass the last userId received in the previous response>
+
+            }
+
+        }
+
+   }
+
+}
+```
+
+### Payload parameters
+
+| Parameter | Type | Description |
+|---|---|---|
+| fromDate | String (ISO 8601) | Required for incremental export. Start of the change window. Use ISO 8601 format. |
+| toDate | String (ISO 8601) | Required for incremental export. End of the change window. Use ISO 8601 format. |
+| fromUserId | String | Optional. For paginated requests, pass the last userId received in the previous response as fromUserId. Omit this parameter for the first request. |
+| expandMetadata | Boolean | Optional. If true, exports metadata as separate columns. |
+
+For incremental export, pass `fromDate` and `toDate` to define the change window. If the result set is larger than one chunk, continue pagination by sending the same `fromDate` and `toDate` and passing the last `userId` from the previous response as `fromUserId`. If fullExport is true, the date window is ignored and the API generates a full user export.
+
+### Handling large accounts (500k+ Users)
+
+User reports are generated using a data platform pipeline and output is returned in chunks to support large accounts. If an incremental export covers more than 500,000 users, the report is paginated.
+
+### Pagination model
+
+To retrieve all pages for a large incremental export, pass the same startDateTime and endDateTime in each request, and additionally pass the userId of the last user received in the previous chunk as fromUserId. The API will return the next set of up to 500,000 users with userId greater than the passed fromUserId.
+
+### Pagination workflow
+
+Step 1: Submit the first request without fromUserId.
+
+```
+// First request – no fromUserId
+
+{
+
+  "payload": {
+
+    "startDateTime": "2026-05-01T00:00:00Z",
+
+    "endDateTime": "2026-05-31T23:59:59Z"
+
+  }
+
+}
+```
+
+Step 2: Receive the first chunk (up to 500,000 users). Note the last userId in the response.
+
+Step 3: Submit the next request, passing the same date window and the last userId from the previous response as fromUserId.
+
+```
+// Subsequent request – pass last userId from previous response as fromUserId
+
+{
+
+  "payload": {
+
+    "startDateTime": "2026-05-01T00:00:00Z",
+
+    "endDateTime": "2026-05-31T23:59:59Z",
+
+    "fromUserId": "<last userId from previous response>"
+
+  }
+
+}
+```
+
+Step 4: Repeat until a response returns fewer than 500,000 records, indicating you have reached the last page.
+
+| Request | fromUserId Parameter |
+|---|---|
+| First page | Omit fromUserId |
+| Second page | Pass the last userId from the first page as fromUserId |
+| Third page | Pass the last userId from the second page as fromUserId |
+| … (continue) | … |
+| Last page | Response contains fewer than 500,000 records |
+
+>[!NOTE]
+>
+>Ensure your `startDateTime` and `endDateTime` remain identical across all paginated requests for a single export run. Changing the date window mid-pagination will produce inconsistent results.
+
+### Limitations
+
+The incremental user report is intentionally scoped. The following capabilities are out of scope:
+
+* Not a user audit report – it does not list which specific fields changed.
+* No old/new value comparison – the report shows current field values only.
+* No per-change timestamps – the time of individual field modifications is not surfaced.
+* No indication of the number of changes – a user modified once and a user modified ten times appear identically in the export.
+* Existing report format is unchanged – the CSV column structure is the same as the full user report.
+
+### Connector integration
+
+The incremental user report is designed to be used in Adobe Learning Manager connectors (PowerBI, Salesforce, and others) as a drop-in replacement for the full user report in regular sync pipelines. This allows connectors that today use generateUsers to migrate to the incremental model without changes to the downstream data schema.
+
+Connectors can use the incremental report for delta-sync and fall back to the full report for bootstrap or recovery.
