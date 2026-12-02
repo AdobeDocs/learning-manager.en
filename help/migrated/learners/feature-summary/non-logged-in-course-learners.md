@@ -9,10 +9,6 @@ Adobe Learning Manager allows you to explore courses, learning paths, and certif
 
 You can browse the public catalog, find courses, and view course details before creating an account or signing in.
 
->[!NOTE]
->
->Learning activity completed without signing in is not tracked. Your progress and completions are not recorded, and certificates are not awarded.
-
 ## Find a course without signing in
 
 The public catalog shows the courses, learning paths, and certifications that your organization has made available to visitors who are not signed in. You can browse and filter the catalog, and open the overview page of a course to see its details.
