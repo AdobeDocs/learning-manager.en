@@ -18,30 +18,30 @@ Each MCP server registers an OAuth 2.0 client application that authorizes AI cli
 ## Create the MCP server
 
 1. Sign in to Adobe Learning Manager as an administrator.
-2. Navigate to **AI in Learning** > **MCP Servers**.
+2. Go to **AI in Learning** > **MCP Servers**.
 3. Select **New MCP Server**.
 4. Enter the server details, including a description.
 
     * **Server name:** Enter a name of up to 50 characters.
     * **Description:** Enter a short description of up to 150 characters.
     * **URL:** Enter your company or application URL.
-    * **Redirect Domains:** Enter the domain of each AI client that will connect, such as [http://\*.chatgpt.com](https://encoded-592c9deb-987b-4562-aa3c-9fa3d37d83e9.uri/http%3a%2f%2f*.chatgpt.com) or [http://\*.claude.ai](https://encoded-592c9deb-987b-4562-aa3c-9fa3d37d83e9.uri/http%3a%2f%2f*.claude.ai). This field is required.
+    * **Redirect Domains:** Enter the HTTPS domain of each AI client that will connect, one domain per line. For example, enter https://chatgpt.com or https://claude.ai. Enter only the domain, not the full callback URL, and do not include a path or query parameters. This field is required.
 
-    ![](assets/2_Administrator--Configure-MCP-image1.png)
-
+    ![](/help/migrated/administrators/feature-summary/assets/2_Administrator--Configure-MCP-image1.png)
+    
 5. Select **Next**.
 6. On the **Available tools** page, review the learner tools that the server exposes. Provide detailed, contextual, and purpose-driven descriptions for MCP tools.Provide detailed, contextual descriptions for each tool. A precise description helps MCP-compatible clients select and invoke the appropriate tool. Include the tool's purpose, supported tasks, expected inputs and typical use cases.
 
-    ![](assets/2_Administrator--Configure-MCP-image2.png)
+    ![](/help/migrated/administrators/feature-summary/assets/2_Administrator--Configure-MCP-image2.png)
 
     Select **View** for each tool to view the instructions to determine when the tool is selected and how the tool responds.
 
-    ![](assets/2_Administrator--Configure-MCP-image3.png)
+    ![](/help/migrated/administrators/feature-summary/assets/2_Administrator--Configure-MCP-image3.png)
 
 7. Select **Client credentials** in the left navigation pane.
 8. Copy the **MCP Endpoint URL**, **Client ID** and **Secret Key**. Select **Copy** next to each value.
 
-    ![](assets/2_Administrator--Configure-MCP-image4.png)
+    ![](/help/migrated/administrators/feature-summary/assets/2_Administrator--Configure-MCP-image4.png)
 
 9. Select **Close**.
 
@@ -58,16 +58,16 @@ A tool description tells the AI client when to select the tool and how the tool 
 1. On the **Available tools** page, select the **Actions** menu for a tool.
 2. Select **MCP tool configuration** \> **Edit**.
 
-    ![](assets/2_Administrator--Configure-MCP-image5.png)
+    ![](/help/migrated/administrators/feature-summary/assets/2_Administrator--Configure-MCP-image5.png)
 
 3. In the **Edit tool** dialog, update **Instructions/Description**.
 
-    ![](assets/2_Administrator--Configure-MCP-image6.png)
+    ![](/help/migrated/administrators/feature-summary/assets/2_Administrator--Configure-MCP-image6.png)
 
 4. Under **Example prompts**, edit the prompts. To add a prompt, select **Add another example**.
 5. Select **Save**.
 
-To return a tool to its original wording, select the **Actions** menu for the tool, and then select **MCP tool configuration** \> **Reset**.
+To return a tool to its original wording, select the **Actions** menu for the tool, and then select **MCP tool configuration** > **Reset**.
 
 ## Edit an MCP server
 
@@ -97,6 +97,9 @@ Create a new server and give the new credentials to your AI client administrator
 
 **The AI client uses the wrong tool.** 
 Review any tool descriptions you changed. Select **Reset** to restore the original wording.
+
+**Selecting Next during setup returns "Dont provide any path or query params."** 
+Check **Redirect Domains** on the application-details page. Replace any full callback URL with its HTTPS domain. For example, replace https://claude.ai/api/mcp/auth_callback with https://claude.ai. Remove any query parameters, and then continue setup.
 
 ## Best practices
 

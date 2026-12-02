@@ -23,11 +23,11 @@ An MCP client, such as Claude or ChatGPT, sends requests to the MCP server URL t
 
 The server uses the OAuth 2.0 authorization code flow. The AI assistant authenticates as a confidential client with the Client ID and Client Secret of an Adobe Learning Manager application. The server doesn't support OAuth Dynamic Client Registration.
 
-## Create an MCP server in Learning Manager
+## Create an MCP server in Adobe Learning Manager
 
 Creating an MCP server sets up an OAuth application and gives you the MCP server URL, Client ID, and Client Secret.
 
-1. Sign in to Learning Manager as an Integration Administrator.
+1. Sign in to Learning Manager as an Integration Admin.
 2. In the navigation menu, select **MCP Servers**.
 3. In the upper-right corner, select **Create**.
 
@@ -36,7 +36,7 @@ Creating an MCP server sets up an OAuth application and gives you the MCP server
 4. On the **Application Details** page, enter the following, and then select **Next**:
 
     * **Application Name:** Enter up to 50 characters, for example, ALM for Claude. Learners see this name when they authorize the connection, so choose a name they recognize.
-    * **Redirect Domains:** Enter the callback domain of each AI assistant, one domain per line. Start each with and don't include a path. This field is required.
+    * **Redirect Domains:** Enter the HTTPS domain of each AI assistant that will connect, one domain per line. For example, enter https://claude.ai or https://chatgpt.com. Do not include the callback path or query parameters. This field is required.
     * **Description:** Enter up to 150 characters, for example, lets learners use ALM from Claude.
 
 5. On the **Tool Configuration** page, review the tools and the descriptions that AI assistants use to decide when to call each tool. To change a description, select **Actions** (**…**) > **Edit**. To restore the default, select **Reset**. Then select **Next**.
@@ -53,7 +53,7 @@ Register the domain for each AI assistant you plan to connect.
 
 >[!IMPORTANT]
 >
->Register exact domains, such as [https://chatgpt.com](https://chatgpt.com/). Don't use partial wildcards such as [https://*chatgpt.com*](https://chatgpt.com)*, because they can match unrelated domains. To allow subdomains, use a whole-label wildcard such as* [*https://*.example.com](https://encoded-592c9deb-987b-4562-aa3c-9fa3d37d83e9.uri/https%3a%2f%2f.example.com).
+>Enter only the domain in **Redirect Domains**, not the full callback URL. For example, for the callback URL https://claude.ai/api/mcp/auth_callback, enter https://claude.ai. For a ChatGPT callback URL such as https://chatgpt.com/connector/oauth/\<id\>, enter https://chatgpt.com. The full callback URLs in the table are for reference only.
 
 One MCP server can serve several AI assistants if you list all their redirect domains. To revoke access for one assistant without affecting the others, create a separate MCP server for each. All servers use the same MCP server URL.
 
@@ -65,20 +65,18 @@ The administrator of your AI assistant connects the MCP server. Client interface
 
 >[!NOTE]
 >
->The AI client reframes and formats the responses that the answer_learning_content_question tool returns, so the verbosity of answers can vary between clients.
+>When you ask a question about learning content, Adobe Learning Manager returns the result through the answer_learning_content_question tool. The AI client uses its own language model, your preferences, project instructions, and the wording of your question to compose the displayed answer. Its wording, formatting, and level of detail can therefore differ from an answer to the same question in the Adobe Learning Manager Learning Assistant. This is expected behavior. Adobe Learning Manager does not control the AI client's final presentation.
 
 Before you begin, confirm that the MCP server is enabled for your account, and that you have the MCP Server URL, Client ID and Client Secret from the previous section.
 
 ### Connect Claude Pro or Max
 
-**Note:** The verbosity of the responses to questions posed changes as responses from the answer_learning_content_question tool are reframed and formatted by the clients.
-
-1. In Claude, go to **Customize** \> **Connectors**.
+1. In Claude, go to **Customize** > **Connectors**.
 2. Select **Add** (+), and then select **Add custom connector**.
 3. Enter the connector details, and then select **Continue**:
 
-    1.  **Name:** Enter a name your learners recognize, for example, Adobe Learning Manager.
-    2.  **Remote MCP server URL:** Enter the MCP Server URL from the Client Credentials page, in the format [https://\[alm-host\]/v1/mcp](https://[alm-host]/v1/mcp).
+    * **Name:** Enter a name your learners recognize, for example, Adobe Learning Manager.
+    * **Remote MCP server URL:** Enter the MCP Server URL from the Client Credentials page, in the format [https://\[alm-host\]/v1/mcp](https://[alm-host]/v1/mcp).
 
 4. Under **Authentication**, keep **Sign in now**. Claude reads the Learning Manager OAuth settings and marks matching options as *Detected*.
 5. Under **OAuth client**, select **Use your own OAuth client**. Paste the **Client ID** and **Client Secret**.
@@ -92,12 +90,8 @@ Before you begin, confirm that the MCP server is enabled for your account, and t
 
 Only an organization Owner, or a member with a role that can manage connectors, can add the connector. Members never see the Client ID or Client Secret.
 
->[!NOTE]
->
->The verbosity of the responses to questions posed changes as responses from the answer_learning_content_question tool are reframed and formatted by the clients.
-
-1. In Claude, sign in as an organization owner or a member with permission to manage connectors.
-2. Go to **Organization settings** \> **Connectors**.
+1. In Claude, sign in as an organization Owner or a member with permission to manage connectors.
+2. Go to **Organization settings** > **Connectors**.
 3. Select **Add**, hover over **Custom**, and then select **Web**.
 4. Enter the name and MCP server URL, and then set **Authentication** and **OAuth client** as described in steps 4 and 5 of the previous procedure.
 5. Select **Add**.
@@ -106,28 +100,24 @@ The connector is now available to your organization. Each member selects **Conne
 
 ### Connect ChatGPT Team or Enterprise
 
->[!NOTE]
->
->The verbosity of the responses to questions posed changes as responses from the answer_learning_content_question tool are reframed and formatted by the clients.
-
 1. Log in to ChatGPT as a workspace owner or admin.
 2. In the left sidebar, click **Plugins**.
 3. Click **Add** in the upper-right corner and select **Create MCP App**.
 4. In the **New Plugin** window, configure the connection:
 
-    *  **Name:** Adobe Learning Manager, or the name your learners know your learning platform by.
-    *  **Connection:** keep **Server URL** selected and enter [https://\[alm-host\]/v1/mcp](https://[alm-host]/v1/mcp)
-    *  **Authentication:** OAuth
+    * **Name:** Adobe Learning Manager, or the name your learners know your learning platform by.
+    * **Connection:** keep **Server URL** selected and enter [https://\[alm-host\]/v1/mcp](https://[alm-host]/v1/mcp)
+    * **Authentication:** OAuth
 
     ![](/help/migrated/integration-admin/feature-summary/assets/1.5-Integration-Administrator-Configure-ALM-MCP-server-image2.png)
 
 5. Click **Advanced OAuth settings**. ChatGPT discovers the ALM OAuth endpoints automatically.
 6. Under **Client registration**, keep **Registration method** set to **User-Defined OAuth Client**, then enter the **OAuth client ID** and **OAuth client secret** from Step 1.
-7. Check the **Callback URL** shown in this panel. Its domain (<https://chatgpt.com>) must be in the MCP server's **Redirect Domains** from Step 1.
+7. Check the **Callback URL** shown in this panel. Its domain, such as https://chatgpt.com, must be listed in the MCP server's **Redirect Domains**. Do not copy the callback path or query parameters into that field.
 
     ![](/help/migrated/integration-admin/feature-summary/assets/1.5-Integration-Administrator-Configure-ALM-MCP-server-image3.png)
 
-        **Endpoints are discovered automatically**
+    **Endpoints are discovered automatically**
 
     You normally don't need to change the OAuth endpoints. If ChatGPT asks for them, use: Auth URL [https://\[alm-host\]/oauth/o/authorize](https://[alm-host]/oauth/o/authorize), Token URL [https://\[alm-host\]/oauth/token](https://[alm-host]/oauth/token), Registration URL empty, Resource [https://\[alm-host\]/v1/mcp](https://[alm-host]/v1/mcp), scope learner:write.
 
@@ -153,7 +143,7 @@ You can't regenerate a Client Secret. To rotate it:
 
 1. Create a new MCP server, as described earlier in this article.
 2. Update your AI assistant with the new Client ID and Client Secret.
-3. In **Integration Admin** > **MCP Servers**, select **Actions** (**…**) > **Delete** for the old server.
+3. In **Integration Admin** \> **MCP Servers**, select **Actions** (**…**) \> **Delete** for the old server.
 
 Learners must sign in again after you switch.
 
@@ -178,30 +168,30 @@ The MCP server exposes the following tools. All of them run with the signed-in l
 </thead>
 <tbody>
 <tr>
-<td>search_learning_items</td>
+<td>search_learning_itemsread-only</td>
 <td>Searches the catalog for courses, learning paths, certifications, job aids, badges, skills, catalogs, and tags. Filters: type, learner state, skill, tag, catalog, delivery format, price, and language. Returns up to 10 results per page.</td>
 <td>"Beginner Python courses"<br />
 "Free classroom trainings in French"</td>
 </tr>
 <tr>
-<td>list_my_learning_enrollments</td>
+<td>list_my_learning_enrollmentsread-only</td>
 <td>Lists the learner's enrolled, in-progress, and completed learning, with state, progress, and deadline. Most recently enrolled first by default.</td>
 <td>"What am I enrolled in?"<br />
 "What's due soon?"<br />
 "My completed trainings"</td>
 </tr>
 <tr>
-<td>get_learning_object</td>
+<td>get_learning_objectread-only</td>
 <td>Gets full details of a course, learning path, certification, or job aid by ID, optionally including instances, skills, and sub-items.</td>
 <td>"Tell me more about the second course"</td>
 </tr>
 <tr>
-<td>get_my_learning_profile</td>
+<td>get_my_learning_profileread-only</td>
 <td>Gets the learner's ALM profile, including account and manager.</td>
 <td>"Who is my manager in ALM?"</td>
 </tr>
 <tr>
-<td>answer_learning_content_question</td>
+<td>answer_learning_content_questionuses AI credits</td>
 <td>Answers questions about course subject matter using the ALM Learning Assistant, grounded in course content with citations. Returns a conversation ID that the assistant uses for follow-up questions.</td>
 <td>"Explain TCP vs UDP as covered in my networking course"</td>
 </tr>
@@ -226,7 +216,7 @@ Conversations started through answer_learning_content_question appear in the Lea
 
 ## OAuth endpoints reference {#oauth-endpoints-reference}
 
-Claude and ChatGPT discover these automatically. They're listed here for clients or proxies that need them entered by hand. Replace `alm-host` with the host in your MCP Server URL (your region host or ALM custom domain).
+Claude and ChatGPT discover these automatically. They're listed here for clients or proxies that need them entered by hand. Replace \[alm-host\] with the host in your MCP Server URL (your region host or ALM custom domain).
 
 | **Value** | **URL** |
 |----|----|
@@ -234,7 +224,7 @@ Claude and ChatGPT discover these automatically. They're listed here for clients
 | Authorization URL | [https://\[alm-host\]/oauth/o/authorize](https://[alm-host]/oauth/o/authorize) |
 | Token URL | [https://\[alm-host\]/oauth/token](https://[alm-host]/oauth/token) |
 | Refresh URL | [https://\[alm-host\]/oauth/token/refresh](https://[alm-host]/oauth/token/refresh) |
-| Authorization server base | [https://\[alm-host\]](https://[alm-host]) |
+| Authorization server base | [https://\[alm-host](https://[alm-host)\] |
 | Resource | [https://\[alm-host\]/v1/mcp](https://[alm-host]/v1/mcp) |
 | Scope | learner:write |
 
@@ -248,6 +238,7 @@ Claude and ChatGPT discover these automatically. They're listed here for clients
 | Connected as the wrong ALM user | The browser already had an ALM session. Disconnect, sign out of ALM (or use a private window), and connect again. |
 | "Rate limit exceeded" from the Q&A tool | The learner exceeded the Q&A rate limit. Wait a minute and try again. |
 | The assistant asks to sign in again | The learner's token expired or was revoked. Click **Connect** again. |
+| Selecting **Next** on **Tool Configuration** returns 400 BAD_REQUEST with the message "Dont provide any path or query params". | A value in **Redirect Domains** includes a callback path or query parameters. Return to **Application Details** and enter only each AI assistant's HTTPS domain, such as https://claude.ai or https://chatgpt.com. Then select **Next** to continue setup. |
 
 ## FAQ
 
@@ -255,7 +246,7 @@ Claude and ChatGPT discover these automatically. They're listed here for clients
 No. An Integration Admin must create an MCP server in Adobe Learning Manager (Step 1), because the MCP server doesn't support dynamic client registration.
 
 **Can we use our own domain?**
-Yes. If your Adobe Learning Manager account has a custom domain, use it in place of `alm-host` in all URLs.
+Yes. If your Adobe Learning Manager account has a custom domain, use it in place of [alm-host] in all URLs.
 
 **Which ALM roles can use the MCP server?**
 Any Adobe Learning Manager user can connect. The tools act in the learner context, and ALM's own permission checks apply to every request.
