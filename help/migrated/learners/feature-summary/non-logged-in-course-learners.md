@@ -1,8 +1,9 @@
 ---
-title: Preview course modules without signing in
-description: Find courses, learning paths, and certifications in the public catalog and preview available course modules in Adobe Learning Manager without signing in.
+title: Explore courses in the public catalog
+description: Find courses, learning paths, and certifications in the public catalog in Adobe Learning Manager without signing in.
 ---
-# Preview course modules without signing in
+
+# Explore courses in the public catalog
 
 Adobe Learning Manager allows you to explore courses, learning paths, and certifications without signing in. You can discover learning content through search engines, AI assistants, or your organization's public catalog.
 

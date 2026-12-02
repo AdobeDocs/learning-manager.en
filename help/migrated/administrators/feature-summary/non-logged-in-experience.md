@@ -15,7 +15,7 @@ Visitors can browse public catalogs, search and filter learning content, and vie
 
 <!-- When Administrators enable content playback, visitors can also play eligible self-paced learning modules that authors have marked for public consumption. Enrollment and personalized learning features continue to require visitors to sign in.-->
 
-The Public Catalog page under Settings allows Administrators to select which catalogs are publicly accessible, control content playback, and manage how search engines and AI assistants discover public learning pages. Administrators can also configure page metadata and set up data delivery for custom or headless learning experiences.
+The Public Catalog page under Settings allows Administrators to select which catalogs are publicly accessible, and manage how search engines and AI assistants discover public learning pages. Administrators can also configure page metadata and set up data delivery for custom or headless learning experiences.
 
 >[!NOTE]
 >
@@ -203,7 +203,9 @@ When a crawler visits, Adobe Learning Manager serves a pre-rendered version of t
 
 Crawlers see only what a visitor can see without signing in. Allowing a crawler doesn't guarantee that a search engine or AI assistant indexes, ranks, or cites your pages.
 
-**Note:** When **Public discoverability** is enabled, AI crawlers can read course metadata such as the title, description, course ID, learning type, duration, skills, and completion information. Crawlers do not receive the module content.
+>[!NOTE]
+> 
+> When **Public discoverability** is enabled, AI crawlers can read course metadata such as the title, description, course ID, learning type, duration, skills, and completion information. Crawlers do not receive the module content.
 
 To enable public discoverability:
 
@@ -314,7 +316,6 @@ Changes to learning objects, catalogs, and Public Catalog settings in Adobe Lear
 | Add or remove a learning object from a catalog | Synchronization runs every 15 minutes, followed by 1 to 5 minutes of processing. | 15 to 20 minutes |
 | Add or remove catalogs under **Settings** > **Public Catalog** > **Edit Catalogs** | Synchronization runs every 30 minutes, followed by 5 to 30 minutes of processing. Allow up to one day for changes to appear. | Up to 1 day |
 | Enable or disable Public discoverability | Changes are applied once a day. | Up to 1 day |
-| Enable or disable Content playback | Changes apply only to learning objects created after catalog mapping is complete. The learning object synchronization timeline applies where relevant. | Not applicable |
 
 ## Use Public Catalog content on AEM sites
 
@@ -343,15 +344,13 @@ On the learning object page in AEM:
 
 Organizations can make learning object information publicly available while restricting access to learning content to signed-in learners.
 
-**Note:** Making a catalog public allows visitors to discover associated learning objects but doesn't grant access to the underlying learning content.
+>[!NOTE]
+>
+> Making a catalog public allows visitors to discover associated learning objects but doesn't grant access to the underlying learning content.
 
-## Limitations
+## Limitation
 
 - Only learning objects associated with public catalogs are available to anonymous visitors in supported AEM learning experiences.
-- A module must be eligible for public consumption and explicitly enabled by the author before anonymous visitors can launch it.
-- Making a catalog public doesn't automatically make all modules within its courses available for public consumption.
-- Changes to course slugs are not supported.
-- SEO meta tag injection is not supported.
 
 ## Frequently asked questions
 
