@@ -283,41 +283,27 @@ When Authors add a course or learning path, a window lists existing courses and 
 
 ## Non-logged-in enhancements
 
-Learning Manager now enables controlled access to learning content without requiring users to sign in. Administrators can specify which catalogs are public, while Authors can determine which courses and modules are available without an account. Public content is published as crawlable, AI-readable pages, making the academy discoverable through search engines and AI assistants such as Claude and ChatGPT. Anonymous usage is tracked per visitor and reported separately from signed-in usage.
-
-### Content consumption without logging in
-
-Visitors to your public academy can now play selected content straight from the course overview page, with no account, email, or form required.
-
-* **Turn non-logged-in access on or off:** Administrators can turn non-logged-in content consumption on or off for the whole account. 
-* **Make courses or modules available without logging in:** Authors can make an entire course available without login, or open up only specific modules, such as a free introductory module ahead of gated advanced content. 
-* **Inherit settings from courses:** Learning paths and certifications follow the settings of the courses inside them, with no extra setup.
-* **View content without logging in:** Unauthenticated Learners can view available non-logged-in content without logging in to their account.
-* **Self-paced content only:** Third-party licensed content and acquired catalog content can't be made available without login.
-* **Reports on anonymous consumption:** A report on monthly non-logged-in consumption can be generated. 
-* **Enable non-logged-in learning across platforms:** Non-logged-in content consumption is supported on native Adobe Learning Manager on web and mobile, on headless deployments, and on Adobe Experience Manager Sites widget-based academies.
+Adobe Learning Manager now enables controlled access to learning content without requiring users to sign in. Administrators can specify which catalogs are public. Training overviews in the public catalog are published as crawlable, AI-readable pages, making the academy discoverable through search engines and AI assistants such as Claude and ChatGPT.
 
 ### Choose which catalogs are public
 
-Administrators can now pick the specific catalogs that appear in the public academy. Only those catalogs can be browsed by anonymous visitors and indexed by search engines and AI assistants, so test courses or internal content stay private.
- 
-### Get found in search engines and AI assistants (Beta)
+Administrators can now select specific catalogs that appear in the public academy. Only those catalogs can be browsed by anonymous visitors and indexed by search engines and AI assistants, so test courses or internal content stay private.
 
-Adobe Learning Manager can now make your public academy discoverable by search engines like Google and by AI assistants like ChatGPT, Claude, and Gemini. Your courses can then appear in search results and AI-generated answers, attributed to your academy. 
+### Get discovered in search engines and AI assistants
 
-* Account-level controls allow Administrators to decide whether crawlers can access the public academy and whether its content can be indexed.
-* Each academy gets its own sitemap and robots.txt, generated automatically from the catalogs you've made public.
-* Pages are prerendered for crawlers, so AI assistants that don't run JavaScript can still read them.
-* Crawlers only ever see what a visitor could access. Gated content is never exposed.
-* Meta title, description, and structured data: Adobe Learning Manager generates them automatically for every course, learning path, and certification, based on learning metadata. 
+Adobe Learning Manager can now make your public academy discoverable by search engines like Google and by AI assistants like ChatGPT, Claude, and Gemini. Your courses can then appear in search results and AI-generated answers, attributed to your academy.
+
+* Account-level controls allow Administrators to decide whether crawlers can access the public academy and whether its page content can be indexed. 
+* Each academy gets its own sitemap and robots.txt, generated automatically from the catalogs you've made public. 
+* Pages are prerendered for crawlers, so AI assistants that don't run JavaScript can still read them. 
+* Crawlers only ever see what a visitor can access.
+* Meta title, description, and structured data: Adobe Learning Manager can generate them automatically for every course, learning path, and certification, based on learning metadata.
 
 >[!NOTE]
 >
 >AI and search discovery on native Adobe Learning Manager requires a custom domain. Headless deployments will need to implement parts of the setup in their own environment.
 
->[!NOTE]
->
->The documentation for this feature will be made available shortly.
+[Learn more](/help/migrated/administrators/feature-summary/non-logged-in-experience.md).
 
 ## Retire a course without making a learning path inaccessible
 

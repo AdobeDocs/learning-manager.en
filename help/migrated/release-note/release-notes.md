@@ -69,15 +69,15 @@ Live Hub now supports sessions of up to 5,000 attendees, multilingual closed cap
 
 [Learn more](/help/migrated/administrators/feature-summary/safe-exam-browser.md)
 
-**Non-logged-in enhancements:** Learning Manager now enables controlled access to learning content without requiring users to sign in.
+**Non-logged in experience enhancements:** Adobe Learning Manager introduces Public Catalog, a centralized configuration page that allows Administrators to manage public access to learning content and control how learning offerings are discovered by non-logged-in visitors, search engines, and AI assistants.
 
-* **Content consumption without logging in:** Administrators turn non-logged-in access on or off for the account. Authors make an entire course, or specific modules, available without login. Learning Paths and certifications follow the settings of the courses inside them. Only self-paced content is supported.
-* **Public catalogs:** Administrators choose which catalogs appear in the public academy.
-* **Discovery by search engines and AI assistants (Beta):** Public academies can be discovered by search engines and AI assistants. Each academy gets its own sitemap and robots.txt, and Learning Manager generates meta titles, meta descriptions, and structured data automatically. This capability requires a custom domain on native Adobe Learning Manager.
+The Training Data Access (TDA) connector, previously available for Integration Administrators, has been deprecated, and its functionality is now available under Public Catalog settings.  Administrators can manage allow-listed domains and data retrieval, and search service endpoints from the data delivery in the Public Catalog settings.
 
->[!NOTE]
->
->The documentation for this feature will be made available shortly.
+**How public catalogs work**
+
+* Administrators can enable Public Catalog from Advanced settings, select the catalogs to display in the public academy, and control how search engines and AI assistants discover public learning pages. Adobe Learning Manager also supports discoverability through automatically generated sitemaps, robots.txt files, and structured data. View [Non-logged-in experience](/help/migrated/administrators/feature-summary/non-logged-in-experience.md) for more information.
+* Authors can create and manage learning content that can be made available through public catalogs. View [Create a non-logged in course](/help/migrated/authors/feature-summary/non-logged-in-course.md) for more information.
+* Learners can explore publicly available learning content without signing in and discover relevant learning opportunities through search engines and AI assistants. View [Preview a course without signing in](/help/migrated/learner/feature-summary/non-logged-in-course-learners.md) for more information.
 
 **Virtual Coach:** Virtual Coach is an AI-powered role-play and coaching solution that allows Learners practice realistic workplace conversations. It supports nine languages and can be used as a standalone job aid or embedded within a course. 
 
@@ -316,12 +316,12 @@ Only the header row is affected; the underlying location data in the exported fi
 **Instructor cannot join the Virtual Classroom between modules**
 Instructors cannot join the Virtual Classroom when attempting to enter a room outside the scheduled time of their assigned course module.
 
-Adobe Learning Manager uses a single Virtual Classroom room for all modules within a course. When an Instructor launches the room, the session is associated with the module linked to that instructor’s join URL. Any subsequent join request must match the active module associated with the room. If another instructor attempts to join using a different module’s join link while a different module is active, access to the room is denied. Only one module can be active in the shared room at a time.
+Adobe Learning Manager uses a single Virtual Classroom room for all modules within a course. When an Instructor launches the room, the session is associated with the module linked to that instructor's join URL. Any subsequent join request must match the active module associated with the room. If another instructor attempts to join using a different module's join link while a different module is active, access to the room is denied. Only one module can be active in the shared room at a time.
 
 This behavior is expected in the current release. Enhancements to allow course Instructors to join the room regardless of the active module are planned for a future release.
 
 **Audio breaks up when the mic and speaker differ on macOS**
-Audio may intermittently break up or sound garbled during a Virtual Classroom session on macOS when the selected microphone and speaker are different devices. This behavior can occur when different devices are used for audio input and output, such as AirPods for the microphone and the built-in speaker for playback. Because each device introduces its own audio delay, echo cancellation is less effective, and background noise suppression can occasionally misidentify portions of speech as noise. This may result in brief audio interruptions. The issue is more noticeable when the speaker’s voice is captured at a low volume, such as when the microphone is positioned farther away.
+Audio may intermittently break up or sound garbled during a Virtual Classroom session on macOS when the selected microphone and speaker are different devices. This behavior can occur when different devices are used for audio input and output, such as AirPods for the microphone and the built-in speaker for playback. Because each device introduces its own audio delay, echo cancellation is less effective, and background noise suppression can occasionally misidentify portions of speech as noise. This may result in brief audio interruptions. The issue is more noticeable when the speaker's voice is captured at a low volume, such as when the microphone is positioned farther away.
 
 This is a known platform limitation and is not specific to Adobe Learning Manager. Similar behavior has been observed in other conferencing applications. No fix is included in this release, and the issue is being evaluated for a future release.
 
@@ -345,7 +345,7 @@ In Adobe Learning Manager, learners can join a Live Hub session through the port
 **Instructor cannot join a module already in use**
 When Instructors attempt to launch two course modules that use the same Virtual Classroom at the same time, only the first Instructor can successfully enter the room.
 
-Adobe Learning Manager uses a single shared Virtual Classroom for a course instance. When the first Instructor joins the room, the room is associated with that Instructor’s module. Additional join requests are validated against the active module. If another Instructor attempts to join using a different module link, access is denied. As a result, concurrent Instructor-led sessions cannot be conducted within the same course instance using separate modules that share a room.
+Adobe Learning Manager uses a single shared Virtual Classroom for a course instance. When the first Instructor joins the room, the room is associated with that Instructor's module. Additional join requests are validated against the active module. If another Instructor attempts to join using a different module link, access is denied. As a result, concurrent Instructor-led sessions cannot be conducted within the same course instance using separate modules that share a room.
 
 This behavior is expected in the current release and is consistent with the existing room architecture. The functionality is under review for future enhancement based on customer feedback.
 
