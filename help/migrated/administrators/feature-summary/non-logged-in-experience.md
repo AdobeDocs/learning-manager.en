@@ -26,8 +26,8 @@ The Public Catalog page under Settings allows Administrators to select which cat
 - **Marketing and outreach**: Organizations can promote their training programs to external audiences, such as prospective customers, partners, or job applicants, by making course catalogs and program details publicly accessible.
 - **Corporate training portals**: Companies can provide a public-facing portal for compliance or onboarding information, allowing new hires or contractors to see what training is available before they receive credentials.
 - **Event or campaign landing pages**: Organizations running learning campaigns or events can create dedicated public pages to highlight featured courses, schedules, or resources, increasing visibility and engagement.
-<!-- **Public learning**: Allow visitors to access eligible learning content without creating an account or signing in. -->
 - **Search and AI discoverability**: Make public learning pages discoverable by supported search engines and AI assistants.
+<!-- **Public learning**: Allow visitors to access eligible learning content without creating an account or signing in. -->
 
 ## Key concepts of non-logged in experience
 
@@ -36,9 +36,9 @@ Non-logged-in experience allows you publicly showcase learning content and porta
 - **Configure Public Catalog:** Activate Public Catalog from **Settings > Public Catalog** and select the catalogs you want to make publicly accessible.
 - **Customize public-facing pages:** Create pages and menus, add supported widgets, configure branding and localization, and preview both signed-in and non-logged-in experiences. Widget visibility adapts based on the visitor's sign-in status.
 - **Enable learning content discovery:** Allow visitors to browse public catalogs, search and filter learning content, and view overview pages for courses, learning paths, and certifications without signing in.
-<!-- **Enable content playback:** Allow visitors to play eligible self-paced learning modules that authors have marked for public consumption. Enrollment and personalized learning features continue to require authentication. -->
 - **Configure search and AI discoverability:** Control how search engines and AI assistants discover public learning pages. Configure default and individual learning object metadata to support discoverability.
 - **Configure data delivery:** Manage allow-listed domains and service endpoints for custom or headless learning experiences. <!-- Use Public Catalog reports to monitor anonymous content consumption and monthly active visitors.-->
+<!-- **Enable content playback:** Allow visitors to play eligible self-paced learning modules that authors have marked for public consumption. Enrollment and personalized learning features continue to require authentication. -->
 
 ## Non-logged-in experience in Native ALM
 
