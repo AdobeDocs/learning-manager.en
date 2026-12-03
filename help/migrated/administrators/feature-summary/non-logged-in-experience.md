@@ -335,6 +335,10 @@ AEM respects the Public Catalog configuration in Adobe Learning Manager. In supp
 
 Administrators can manage public catalog visibility by navigating to **Settings** > **Public Catalog** in Adobe Learning Manager.
 
+>[!NOTE]
+>
+> Only learning objects associated with public catalogs are available to anonymous visitors in supported AEM learning experiences.
+
 ### Access learning content on AEM sites
 
 Anonymous visitors can browse public catalogs and view the details of associated learning objects without signing in to Adobe Learning Manager.
@@ -349,10 +353,6 @@ Organizations can make learning object information publicly available while rest
 >[!NOTE]
 >
 > Making a catalog public allows visitors to discover associated learning objects but doesn't grant access to the underlying learning content.
-
-## Limitation
-
-- Only learning objects associated with public catalogs are available to anonymous visitors in supported AEM learning experiences.
 
 ## Frequently asked questions
 
