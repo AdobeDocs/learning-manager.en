@@ -334,7 +334,7 @@ The Public Catalog setting in Adobe Learning Manager lets administrators make le
 - Configure default and individual learning object metadata.
 - Manage data delivery settings for custom or headless learning experiences.
 
-See [Non-logged-in learning in Adobe Learning manager](../experience-builder/non-logged-in-experience.md) for more information.
+See [Non-logged-in learning in Adobe Learning manager](../non-logged-in-experience.md) for more information.
 
 ## Reports
 

@@ -294,7 +294,8 @@ Complete these steps for each catalog that your public experience uses:
 
 3. Select **Save**.
 
-<!-- ## Download Public Catalog Reports
+<!--
+## Download Public Catalog Reports
 
 Public Catalog Reports in Adobe Learning Manager allow Administrators to track learning content consumption by visitors who access public catalogs without signing in. These reports provide insights into the content accessed by visitors and the number of unique non-logged-in users who consume learning content each month.
 
@@ -304,7 +305,8 @@ The following reports are available:
 
 Both reports are available for download in CSV format.
 
-View [Download Public Catalog reports](../feature-summary/reports.md#public-catalog-reports) for more information. -->
+View [Download Public Catalog reports](../feature-summary/reports.md#public-catalog-reports) for more information.
+-->
 
 ### Understand when changes appear on the public site
 

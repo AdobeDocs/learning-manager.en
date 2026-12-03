@@ -27,7 +27,8 @@ To find a course:
 
    The **Course overview** page opens, displaying the course details and available module.
 
-<!-- ## Preview a course module
+<!--
+## Preview a course module
 
 You can preview course modules that the course Author has made publicly available without signing in. On the course overview page, modules available for preview appear unlocked, while those that require sign-in appear with a lock icon. To access locked modules, sign in or register from the course overview page.
 
@@ -48,7 +49,8 @@ To preview a course module:
 
    This opens a publicly available module. The module opens in a limited player, where you can view supported content, such as videos, PDFs, and SCORM modules, without signing in.
 
-   ![Course module open in the limited player](assets/locked-unlocked-course.png) -->
+   ![Course module open in the limited player](assets/locked-unlocked-course.png)
+-->
 
 ### Frequently asked questions
 
@@ -61,7 +63,8 @@ The Administrator must verify the Public Catalog configuration in **Admin Settin
 
 +++
 
-<!-- +++ Why cannot an anonymous visitor play a module?
+<!--
++++ Why cannot an anonymous visitor play a module?
 
 Making a catalog publicly accessible does not automatically make its course modules available for public consumption.
 
@@ -82,4 +85,5 @@ A lock icon indicates that the module is not available for public consumption. A
 * The module is eligible for public consumption.
 * The module is enabled for public consumption.
 
-+++ -->
++++
+-->
