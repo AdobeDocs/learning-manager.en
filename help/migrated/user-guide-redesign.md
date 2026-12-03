@@ -32,7 +32,7 @@ Go directly to the workflows and concepts that match what you need to accomplish
             <div class="card-content is-padded-small" style="display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between;">
                 <div class="top-card-content">
                     <p class="headline is-size-6 has-text-weight-bold">
-                        <b>Administrator</b>
+                        Administrator
                     </p>
                     <p class="is-size-6">Configure accounts, users, access, and learning paths.</p>
                 </div>
@@ -55,7 +55,7 @@ Go directly to the workflows and concepts that match what you need to accomplish
             <div class="card-content is-padded-small" style="display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between;">
                 <div class="top-card-content">
                     <p class="headline is-size-6 has-text-weight-bold">
-                        <b>Author</b>
+                        Author
                     </p>
                     <p class="is-size-6">Create courses, certifications, content, and learning paths.</p>
                 </div>
@@ -78,7 +78,7 @@ Go directly to the workflows and concepts that match what you need to accomplish
             <div class="card-content is-padded-small" style="display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between;">
                 <div class="top-card-content">
                     <p class="headline is-size-6 has-text-weight-bold">
-                        <b>Learner</b>
+                        Learner
                     </p>
                     <p class="is-size-6">Discover, take, and track assigned learning.</p>
                 </div>
@@ -101,7 +101,7 @@ Go directly to the workflows and concepts that match what you need to accomplish
             <div class="card-content is-padded-small" style="display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between;">
                 <div class="top-card-content">
                     <p class="headline is-size-6 has-text-weight-bold">
-                        <b>Manager</b>
+                        Manager
                     </p>
                     <p class="is-size-6">Assign learning and monitor team progress.</p>
                 </div>
@@ -124,7 +124,7 @@ Go directly to the workflows and concepts that match what you need to accomplish
             <div class="card-content is-padded-small" style="display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between;">
                 <div class="top-card-content">
                     <p class="headline is-size-6 has-text-weight-bold">
-                        <b>Integration administrator</b>
+                        Integration administrator
                     </p>
                     <p class="is-size-6">Connect systems, APIs, data, and workflows.</p>
                 </div>
@@ -155,7 +155,7 @@ Follow guided learning paths in ALM Academy to configure and manage Adobe Learni
             <div class="card-content is-padded-small" style="display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between;">
                 <div class="top-card-content">
                     <p class="headline is-size-6 has-text-weight-bold">
-                        <a href="https://content.adobelearningmanageracademy.com/app/learner?accountId=98632&sdid=N7FDRBP4&mv=partner#/learningProgram/168917" target="_blank" rel="referrer" title="Course and content management">Course and content management</a>
+                        Course and content management
                     </p>
                     <p class="is-size-6">Learn how to create, organize, and manage learning content effectively through this learning journey.</p>
                 </div>
@@ -176,7 +176,7 @@ Follow guided learning paths in ALM Academy to configure and manage Adobe Learni
             <div class="card-content is-padded-small" style="display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between;">
                 <div class="top-card-content">
                     <p class="headline is-size-6 has-text-weight-bold">
-                        <a href="https://content.adobelearningmanageracademy.com/app/learner?accountId=98632&sdid=NC5FR6Y3&mv=partner#/learningProgram/168919" target="_blank" rel="referrer" title="Portal and experience">Portal and experience</a>
+                        Portal and experience
                     </p>
                     <p class="is-size-6">Learn how to build custom branded portals and engaging public-facing homepages with Experience Builder.</p>
                 </div>
@@ -197,7 +197,7 @@ Follow guided learning paths in ALM Academy to configure and manage Adobe Learni
             <div class="card-content is-padded-small" style="display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between;">
                 <div class="top-card-content">
                     <p class="headline is-size-6 has-text-weight-bold">
-                        <a href="https://content.adobelearningmanageracademy.com/app/learner?accountId=98632&sdid=NGWGR372&mv=partner#/learningProgram/168920" target="_blank" rel="referrer" title="Administration and access">Administration and access</a>
+                        Administration and access
                     </p>
                     <p class="is-size-6">Learn how to structure roles, manage permissions, and establish governance frameworks.</p>
                 </div>
@@ -218,7 +218,7 @@ Follow guided learning paths in ALM Academy to configure and manage Adobe Learni
             <div class="card-content is-padded-small" style="display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between;">
                 <div class="top-card-content">
                     <p class="headline is-size-6 has-text-weight-bold">
-                        <a href="https://content.adobelearningmanageracademy.com/app/learner?accountId=98632&sdid=NLMHQYH1&mv=partner#/learningProgram/168921" target="_blank" rel="referrer" title="Recognition and compliance">Recognition and compliance</a>
+                        Recognition and compliance
                     </p>
                     <p class="is-size-6">Learn how to set up compliance certifications, design custom certificates, and badges that celebrate learner achievements.</p>
                 </div>
@@ -239,7 +239,7 @@ Follow guided learning paths in ALM Academy to configure and manage Adobe Learni
             <div class="card-content is-padded-small" style="display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between;">
                 <div class="top-card-content">
                     <p class="headline is-size-6 has-text-weight-bold">
-                        <a href="https://content.adobelearningmanageracademy.com/app/learner?accountId=98632&sdid=NQCJQTQZ&mv=partner#/learningProgram/168918" target="_blank" rel="referrer" title="Learning experience journeys">Learning experience journeys</a>
+                        Learning experience journeys
                     </p>
                     <p class="is-size-6">Learn how to arrange courses into structured paths and automate enrollment through learning plans.</p>
                 </div>
@@ -260,7 +260,7 @@ Follow guided learning paths in ALM Academy to configure and manage Adobe Learni
             <div class="card-content is-padded-small" style="display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between;">
                 <div class="top-card-content">
                     <p class="headline is-size-6 has-text-weight-bold">
-                        <a href="https://content.adobelearningmanageracademy.com/app/learner?accountId=98632&sdid=NV3KQPZY&mv=partner#/learningProgram/168922" target="_blank" rel="referrer" title="Reporting and analytics">Reporting and analytics</a>
+                        Reporting and analytics
                     </p>
                     <p class="is-size-6">Learn how to transform dashboards and reports into meaningful decisions for leadership.</p>
                 </div>
