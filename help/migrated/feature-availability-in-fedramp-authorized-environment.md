@@ -31,7 +31,6 @@ As part of FedRAMP security and compliance requirements, the following features 
 | [Gamification Audit Report](/help/migrated/administrators/feature-summary/reports.md#gamification-audit-trail-report) | Not Supported |
 | [GSD report](/help/migrated/administrators/feature-summary/group-success-dashboard.md) | Not Supported |
 | [L1 report](/help/migrated/administrators/feature-summary/l1-feedback-form.md) | Not Supported |
-| [Non-logged-in experience in Experience Builder](/help/migrated/administrators/feature-summary/experience-builder/non-logged-in-experience.md) | Not Supported |
-| [Non-logged-in experience for Learners](./administrators/feature-summary/non-logged-in-experience.md) | Not Supported |
+| [Non-logged-in experience](./administrators/feature-summary/non-logged-in-experience.md) | Not Supported |
 
 
