@@ -143,6 +143,8 @@ Once you've filled in the relevant information, select **Save**.
 >[!NOTE]
 >
 >Changes to persona settings take effect immediately for any unpublished role-play. If you edit a role-play that's already published and assigned to learners, republish it to apply the updated persona to future sessions.
+>
+>This applies to persona settings only. The passing score, topic weights, Knowledge/Style ratio, and learner presentation upload option are locked once the role-play is published, so editing and republishing can't change them. View [Settings locked after publishing](/help/migrated/authors/feature-summary/virtual-coach/create-publish-virtual-coach-role-play.md#settings-locked-after-publishing) for more information.
 
 ## Configure a presentation for your simulation
 
@@ -162,6 +164,8 @@ Once you upload a presentation, the **Allow learners to upload their own present
 Select **Allow learners to upload their own presentation** if you want each learner to practice with their own version of a deck rather than a shared one. This is useful when learners are assessed on a presentation they've personally prepared, such as a business review or a custom sales pitch. This toggle is disabled by default; when enabled, learners see an upload prompt at the start of their session.
 
 >[!NOTE]
+>
+>The learner presentation upload option is locked after publishing. The Allow learners to upload their own presentation toggle can't be changed once the role-play is published. Presentation settings lock at publishing to keep the learning experience and evaluation criteria consistent. Changing this toggle afterward would create two different experiences: some learners would have used only the standard presentation, while others could upload their own. Learners would effectively be completing different versions of the same assessment, so their performance couldn't be compared fairly. It could also affect how consistently the AI persona gives feedback, since its responses may be calibrated to the expected presentation content. You must upload a default presentation before you can turn this toggle on, so that every learner has at least one presentation available, even if they don't upload their own. View [Settings locked after publishing](/help/migrated/authors/feature-summary/virtual-coach/create-publish-virtual-coach-role-play.md#settings-locked-after-publishing) for more information.
 >
 >Make sure any presentation you upload is accessible. Use sufficient color contrast, include alt text for images, and avoid content that relies on color alone to convey meaning.
 
@@ -273,6 +277,10 @@ Each row in the topics table represents one required area of conversation:
 | Helpful link | An optional URL shown on the learner's analysis page alongside the evaluation criteria |
 | Make or Break | When enabled, if the learner doesn't address this topic at all, the simulation's final score is 0, regardless of performance on other topics |
 
+>[!NOTE]
+>
+>Topic weights are locked after publishing. The percentage assigned to each evaluation topic (for example, Objection Handling = 25% and Product Knowledge = 30%) must total 100%. Topic weights directly determine how scores are calculated. Changing them after publishing would mean earlier learners were scored on different criteria than later learners. Historical performance data would no longer be comparable, and completed assessments could be invalidated. View [Settings locked after publishing](/help/migrated/authors/feature-summary/virtual-coach/create-publish-virtual-coach-role-play.md#settings-locked-after-publishing) for more information.
+
 ![](/help/migrated/authors/feature-summary/assets/virtual_coach6.png)
 *Each topic row defines what to evaluate, how much it's worth, and whether it's required to pass.*
 
@@ -282,7 +290,7 @@ Each row in the topics table represents one required area of conversation:
 2. Select **Add topic**. A new row appears with empty fields.
 3. Enter the topic name in the **Topic** field. Use a short, descriptive label that reflects the conversation area, for example, `Opening and Rapport`, `Handling Objections`, or `Agreeing Next Steps`.
 4. Enter the evaluation guidelines in the **Evaluation guidelines** field. Write these as a completion statement starting with "To successfully cover this topic, the learner needs to..."
-5. Enter a percentage in the **Weight** field. Distribute weights across all topics so the total equals 100%.
+5. Enter a percentage in the **Weight** field. Distribute weights across all topics so the total equals 100%. Weights lock once the role-play is published.
 6. Optionally, select **Click to add video** to attach an example video, or **Click to add URL** to attach a helpful link, such as a knowledge base article or product one-pager.
 7. Optionally, enable **Make or Break** for non-negotiable topics.
 8. Repeat for each topic you want to include, then select **Done**.
@@ -344,6 +352,10 @@ When recording a best-practice video, describe every action in audio and on scre
 >
 >For formal assessments, a passing score of 75 to 80 is typical. For practice-mode role-plays where the goal is skill development rather than certification, consider a lower threshold or enable **Practice Mode**.
 
+>[!NOTE]
+>
+>**Passing Score is locked after publishing**. It is the minimum score (for example 70%, 80%, or 90%) a learner must achieve to complete the role-play. Once learners start completing the role-play, changing the passing score would make completion data and reporting inconsistent: learners who passed at 70% would be held to a different standard than those evaluated at 80%, so performance comparisons and compliance tracking would no longer be reliable. View [Settings locked after publishing](/help/migrated/authors/feature-summary/virtual-coach/create-publish-virtual-coach-role-play.md#settings-locked-after-publishing) for more information.
+
 **AI Scoring Weights** set how much the Knowledge component (whether the learner covered required topics and gave accurate information) and the Style component (pace, clarity, filler words, sentence length, energy) each contribute to the overall score. Drag the slider to adjust the balance; the two values always total 100%, and the default is Knowledge 70% / Style 30%. For guidance on how learners interpret these scores, see [understand your Virtual Coach performance report](/help/migrated/learners/feature-summary/virtual-coach/understand-virtual-coach-performance-report.md).
 
 | Scenario type | Recommended ratio | Reason |
@@ -352,6 +364,10 @@ When recording a best-practice video, describe every action in audio and on scre
 | Sales enablement | 60% Knowledge / 40% Style | Delivery matters as much as message in customer conversations |
 | Leadership development | 70% Knowledge / 30% Style | Balanced — both content and tone are critical in people conversations |
 | Communication coaching | 40% Knowledge / 60% Style | Style is the primary learning objective |
+
+>[!NOTE]
+>
+>The Knowledge/Style ratio is locked after publishing. This is the overall split between knowledge-based scoring (what the learner says) and style-based scoring (how they say it), usually set as percentages such as 70% Knowledge / 30% Style. Like topic weights, this ratio fundamentally shapes how the AI evaluates performance. Changing it would measure different learners against different standards, which undermines comparative analytics and learner progress tracking. View [Settings locked after publishing](/help/migrated/authors/feature-summary/virtual-coach/create-publish-virtual-coach-role-play.md#settings-locked-after-publishing) for more information.
 
 **Enable Practice Mode for learners** lets learners request hints during the simulation to help them stay on track — useful for early-stage learning. When enabled, you can set **Max Hints Per Session** (default 5, adjustable from 1–10) and hint visibility duration (default 30 seconds).
 
@@ -386,7 +402,45 @@ These optional settings control how and when the simulation ends and how the ses
 
 **Enable AI persona subtitles** displays on-screen text of what the AI persona is saying in real time. Enable this for learners with hearing difficulties or practicing in a second language, for noisy environments, or for scenarios where reading the persona's exact words matters for understanding nuanced objections.
 
-## Publish the Virtual Coach role-play
+## Settings locked after publishing {#settings-locked-after-publishing}
+
+Once a role-play is published, the four settings below are locked. Locking them keeps scoring, completion data and reporting consistent, so every learner is measured against the same standard.
+
+### Passing Score
+
+**What it is:** The minimum score (for example 70%, 80%, or 90%) a learner must achieve to complete the role-play.
+
+**Why it's locked:** Once learners start completing the role-play, changing the passing score would make completion data and reporting inconsistent. Learners who passed at 70% would be held to a different standard than those evaluated at 80%, so performance comparisons and compliance tracking would no longer be reliable.
+
+### Topic Weights
+
+****What it is:**** The percentage assigned to each evaluation topic (for example, Objection Handling = 25% and Product Knowledge = 30%). All topic weights must total 100%.
+
+**Why it's locked:** Topic weights directly determine how scores are calculated. Changing them after publishing would mean earlier learners were scored on different criteria than later learners. Historical performance data would no longer be comparable, and completed assessments could be invalidated.
+
+### Knowledge/Style Ratio
+
+**What it is:** The overall split between knowledge-based scoring (what the learner says) and style-based scoring (how they say it), usually set as percentages such as 70% knowledge / 30% style.
+
+**Why it's locked:** Like topic weights, this ratio fundamentally shapes how the AI evaluates performance. Changing it would measure different learners against different standards, which undermines comparative analytics and learner progress tracking.
+
+### Allow learners to upload their own presentation
+
+**What it is:** A toggle in a role-play's Presentation Settings that lets learners upload their own presentation instead of using the one you provided.
+
+**Why it's locked:** Presentation settings lock at publishing to keep the learning experience and evaluation criteria consistent. Changing this toggle afterward would create two ifferent experiences: some learners would have used only the standard presentation, while others could upload their own. Learners would effectively be completing different versions of the same assessment, so their performance couldn't be compared fairly. It could also affect how consistently the AI persona gives feedback, since its responses may be calibrated to the expected presentation content.
+
+>[!NOTE]
+>
+>You must upload a default presentation before you can turn this toggle on. That way every learner has at least one presentation vailable, even if they don't upload their own.
+>
+>Before you select Publish, review the passing score, topic weights, Knowledge/Style ratio, and learner presentation upload setting. These four settings can't be changed after the role-play is published. View [Settings locked after publishing](#settings-locked-after-publishing) for more information.
+
+### Publish the Virtual Coach role-play
+
+>[!NOTE]
+>
+>Before you select **Publish**, review the passing score, topic weights, Knowledge/Style ratio, and learner presentation upload setting. These four settings can't be changed after the role-play is published. View [Settings locked after publishing](#settings-locked-after-publishing) for more information.
 
 After configuring all sections, select **Publish**.
 

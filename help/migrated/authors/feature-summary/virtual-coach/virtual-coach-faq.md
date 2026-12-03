@@ -25,9 +25,10 @@ This depends on the persona type you select. **System Personas** support either 
 
 4. **How do I write a good prompt for the AI Co-create Assistant?**
 Enter a short description that outlines the scenario, such as `Handling price objections in enterprise sales` or `Pitching our new product to a buying committee`. The AI assistant then asks follow-up questions to help you build the Overview, AI persona, and Evaluation Topics. Provide as much context as you can about the situation, the persona's role and concerns, and how you want to measure success — more detail in your initial description means less back-and-forth in the chat. See [gather materials for a Virtual Coach role-play](/help/migrated/authors/feature-summary/virtual-coach/gather-materials-for-virtual-coach-role-play.md) for a fuller prompt template.
-
 5. **Can I edit a role-play after it's published?**
 Yes. Changes to persona settings, topics, and other configuration take effect immediately for any unpublished role-play. If a role-play is already published and assigned to learners, republish it after making changes so learners see the latest version.
+
+    **Exception:** Four settings are locked after publishing and can't be edited: the passing score, topic weights, the Knowledge/Style ratio, and the Allow learners to upload their own presentation toggle. Locking them keeps scoring, completion data, and reporting consistent, so every learner is measured against the same standard. View [Settings locked after publishing](/help/migrated/authors/feature-summary/virtual-coach/create-publish-virtual-coach-role-play.md#settings-locked-after-publishing) for more information.
 
 For general product, licensing, and admin questions, see the [Adobe Learning Manager Virtual Coach FAQ](/help/migrated/authors/feature-summary/virtual-coach/virtual-coach-faq.md).
 
