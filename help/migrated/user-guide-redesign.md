@@ -273,7 +273,11 @@ Follow guided learning paths in ALM Academy to configure and manage Adobe Learni
 </div>
 
 
+[!BADGE Explore ALM Academy]{type=Informative url="https://cdn.content.adobelearningmanageracademy.com/?sdid=PC1PQ72T&mv=partner"}
+
+<!--
 [**Explore ALM Academy**](https://cdn.content.adobelearningmanageracademy.com/?sdid=PC1PQ72T&mv=partner)
+-->
 
 
 <!--
