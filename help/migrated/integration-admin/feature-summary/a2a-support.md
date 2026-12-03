@@ -4,13 +4,10 @@ jcr-language: en_us
 title: A2A support
 exl-id: 888e7b3c-f22c-433a-abc7-8a51890b77bd
 contentowner: mmanuel
-product_v2:
   - internal-label: Learning Manager
 ---
 
 # Agent2Agent (A2A) support for Adobe Learning Manager
-
-## Overview
 
 Adobe Learning Manager exposes a learner assistant agent, `almLearnerAssistant`, over the open A2A protocol. Any A2A-compatible client (including your own custom agents or supported third-party AI assistants) can discover its capabilities and call it directly, using your organization's existing Adobe Learning Manager OAuth credentials.
 
