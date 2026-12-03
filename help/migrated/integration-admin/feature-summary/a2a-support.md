@@ -10,6 +10,8 @@ product_v2:
 
 # Agent2Agent (A2A) support for Adobe Learning Manager
 
+## Overview
+
 Adobe Learning Manager exposes a learner assistant agent, `almLearnerAssistant`, over the open A2A protocol. Any A2A-compatible client (including your own custom agents or supported third-party AI assistants) can discover its capabilities and call it directly, using your organization's existing Adobe Learning Manager OAuth credentials.
 
 The agent can answer learning questions grounded in your organization's own catalog, build personalized multi-course learning paths, and guide learners through using Adobe Learning Manager, all through a standard, discoverable interface.
@@ -61,6 +63,7 @@ Step-by-step guidance for using Adobe Learning Manager itself as a learner — e
    GET https://<your-alm-domain>/.well-known/agent-card.json
    Accept: application/json
    ```
+
 2. Authenticate with your Adobe Learning Manager OAuth token
 
    Every call after discovery requires a valid Adobe Learning Manager access token in the `Authorization` header. The token must be issued *for the learner* the agent will act on behalf of. If your organization doesn't already have a token-issuing integration, see [Obtaining a learner access token](#obtain-token).
@@ -68,6 +71,7 @@ Step-by-step guidance for using Adobe Learning Manager itself as a learner — e
    ```
    Authorization: oauth <your-access-token>
    ```
+
 3. Send a message
 
    POST a JSON-RPC request to the URL in the agent card's `supportedInterfaces`. The example below uses A2A 1.0 (`SendMessage`). Use `SendStreamingMessage` with `Accept: text/event-stream` to receive the answer incrementally. Legacy A2A 0.3 clients can keep using `message/send` / `message/stream`.
@@ -92,6 +96,7 @@ Step-by-step guidance for using Adobe Learning Manager itself as a learner — e
      }
    }
    ```
+
 4. Read the answer and keep the conversation going
 
    Join the agent's text in order, show citations, and send follow-ups with the returned `contextId` (and `taskId` when the agent is waiting for input).

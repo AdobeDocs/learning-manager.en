@@ -79,9 +79,9 @@ The Training Data Access (TDA) connector, previously available for Integration A
 
 **How public catalogs work**
 
-* Administrators can enable Public Catalog from Advanced settings, select the catalogs to display in the public academy, and control how search engines and AI assistants discover public learning pages. Adobe Learning Manager also supports discoverability through automatically generated sitemaps, robots.txt files, and structured data. View [Non-logged-in experience](/help/migrated/administrators/feature-summary/non-logged-in-experience.md) for more information.
+* Administrators can enable Public Catalog from Advanced settings, select the catalogs to display in the public academy, and control how search engines and AI assistants discover public learning pages. Adobe Learning Manager also supports discoverability through automatically generated sitemaps, robots.txt files, and structured data. View [Non-logged-in experience](../administrators/feature-summary/non-logged-in-experience.md) for more information.
 * Authors can create and manage learning content that can be made available through public catalogs. View [Create a non-logged in course](/help/migrated/authors/feature-summary/non-logged-in-course.md) for more information.
-* Learners can explore publicly available learning content without signing in and discover relevant learning opportunities through search engines and AI assistants. View [Preview a course without signing in](/help/migrated/learner/feature-summary/non-logged-in-course-learners.md) for more information.
+* Learners can explore publicly available learning content without signing in and discover relevant learning opportunities through search engines and AI assistants. View [Explore courses without signing in](../learners/feature-summary/non-logged-in-course-learners.md) for more information.
 
 **Virtual Coach:** Virtual Coach is an AI-powered role-play and coaching solution that allows Learners practice realistic workplace conversations. It supports nine languages and can be used as a standalone job aid or embedded within a course. 
 
