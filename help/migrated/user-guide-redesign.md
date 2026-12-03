@@ -306,7 +306,7 @@ Discover what's new, explore key features, and build your skills.
    
    <p><strong>What's new in Adobe Learning Manager</strong>
     </p>
-    <p>Explore the latest features and updates in August 2026 release.</p>
+    <p>Explore the latest features and updates in December 2026 release.</p>
                 <p>
                     <a href="/help/migrated/whats-new.md">Summary of new features</a>
                 </p>
@@ -338,7 +338,7 @@ Discover what's new, explore key features, and build your skills.
    
    </td>
    <td><img src="./help/assets/overview/learning-experience-new.png" alt="Check what's new" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover;">
-   <p><strong>Admin tools</strong>
+   <p><strong>Cutomize platform</strong>
     </p>
    <p>
                     Experience Builder<br>
