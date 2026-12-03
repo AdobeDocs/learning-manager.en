@@ -85,6 +85,12 @@ Each question can be marked as required and configured to allow reviewer remarks
 
 Authors can now choose whether file submissions require Instructor approval or are completed automatically. This setting is independent of the Evaluation Plan.
 
+## LTI support for NRPS
+
+Adobe Learning Manager now reads custom learner attributes through the optional Names and Role Provisioning Services endpoint of Learning Tools Interoperability. It also reads them from the launch request. Attributes such as country or city are stored in groupable profile fields. Launch parameters need a required prefix so that Adobe Learning Manager recognizes them. Some learning systems, such as Moodle, do not support this endpoint. Learn more in the integration documentation.
+
+[Learn more](/help/migrated/integration-admin/feature-summary/lti-support-for-nrps.md)
+
 ## Model Context Protocol server for Learner Assistant
 
 ALM enables Learners to access learning in the tools they already use through a Model Context Protocol (MCP) server. Learners can access Learning Manager from anywhere, including ChatGPT, Claude, and custom agents. Configure the server in the integration admin app to give Administrators access to six core tools for Learners. These include two Learner Assistant tools: Answer Agent and Personalized Learning Path.

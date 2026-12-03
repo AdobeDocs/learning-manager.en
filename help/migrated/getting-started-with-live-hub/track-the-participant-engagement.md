@@ -41,7 +41,7 @@ Learner engagement score changes throughout a live session based on their attent
 - **Activity duration**: Most participation activities temporarily increase the engagement score, with their contribution gradually decreasing over approximately five minutes. For example, if a learner speaks during a session and then switches to another window, their engagement score decreases gradually rather than immediately
 - **Screen sharing**: The engagement score remains at 100 while a Learner or a participant shares their screen.
 - **Simultaneous activities**: When a Learner or a participant performs multiple activities simultaneously, only the activity with the highest engagement value is considered. The scores from individual activities are not combined, ensuring that the engagement score does not exceed 100.
-- **Multiple devices**: If a Learner o a participant joins the session from multiple devices, the highest engagement score across those devices is considered.
+- **Multiple devices**: If a Learner or a participant joins the session from multiple devices, the highest engagement score across those devices is considered.
 
 ## Overall engagement score
 

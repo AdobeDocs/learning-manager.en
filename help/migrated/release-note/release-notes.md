@@ -61,6 +61,10 @@ Live Hub now supports sessions of up to 5,000 attendees, multilingual closed cap
 
 [Learn more](/help/migrated/integration-admin/feature-summary/configure-alm-mcp-server.md)
 
+**LTI support for NRPS:** Adobe Learning Manager now reads custom learner attributes through the optional Names and Role Provisioning Services endpoint of Learning Tools Interoperability. It also reads them from the launch request. Attributes such as country or city are stored in groupable profile fields. Launch parameters need a required prefix so that Adobe Learning Manager recognizes them. Some learning systems, such as Moodle, do not support this endpoint. Learn more in the integration documentation.
+
+[Learn more](/help/migrated/integration-admin/feature-summary/lti-support-for-nrps.md)
+
 **Email Builder for courses and instances:** The full Email Builder experience is now available for course-level and instance-level emails. Administrators define account layouts and templates, and Authors customize course and instance emails while inheriting the layout and formatting. A template links to the nearest available layout, and you can unlink a template to edit it independently. **Banner** and **Signature** settings have moved from the **Settings** tab, which is removed, to **Global Layout**. If Email Builder is already enabled for your account, you receive these changes automatically.
 
 [Learn more](/help/migrated/authors/feature-summary/customize-course-instance-emails.md)
