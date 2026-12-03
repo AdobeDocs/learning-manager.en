@@ -36,9 +36,9 @@ Go directly to the workflows and concepts that match what you need to accomplish
                     </p>
                     <p class="is-size-6">Configure accounts, users, access, and learning paths.</p>
                 </div>
-                <a href="/help/migrated/administrators/feature-summary/getting-started-admin.md" target="_blank" rel="referrer" class="spectrum-Button spectrum-Button--fill spectrum-Button--accent spectrum-Button--sizeM" style="align-self: flex-start; margin-top: 1rem;">
+                <!--<a href="/help/migrated/administrators/feature-summary/getting-started-admin.md" target="_blank" rel="referrer" class="spectrum-Button spectrum-Button--fill spectrum-Button--accent spectrum-Button--sizeM" style="align-self: flex-start; margin-top: 1rem;">
                     <span class="spectrum-Button-label has-no-wrap has-text-weight-bold">Learn more</span>
-                </a>
+                </a>-->
             </div>
         </div>
     </div>
@@ -59,9 +59,9 @@ Go directly to the workflows and concepts that match what you need to accomplish
                     </p>
                     <p class="is-size-6">Create courses, certifications, content, and learning paths.</p>
                 </div>
-                <a href="/help/migrated/authors/feature-summary/getting-started-author.md" target="_blank" rel="referrer" class="spectrum-Button spectrum-Button--fill spectrum-Button--accent spectrum-Button--sizeM" style="align-self: flex-start; margin-top: 1rem;">
+                <!--<a href="/help/migrated/authors/feature-summary/getting-started-author.md" target="_blank" rel="referrer" class="spectrum-Button spectrum-Button--fill spectrum-Button--accent spectrum-Button--sizeM" style="align-self: flex-start; margin-top: 1rem;">
                     <span class="spectrum-Button-label has-no-wrap has-text-weight-bold">Learn more</span>
-                </a>
+                </a>-->
             </div>
         </div>
     </div>
@@ -82,9 +82,9 @@ Go directly to the workflows and concepts that match what you need to accomplish
                     </p>
                     <p class="is-size-6">Discover, take, and track assigned learning.</p>
                 </div>
-                <a href="/help/migrated/learners/feature-summary/getting-started-learner.md" target="_blank" rel="referrer" class="spectrum-Button spectrum-Button--fill spectrum-Button--accent spectrum-Button--sizeM" style="align-self: flex-start; margin-top: 1rem;">
+                <!--<a href="/help/migrated/learners/feature-summary/getting-started-learner.md" target="_blank" rel="referrer" class="spectrum-Button spectrum-Button--fill spectrum-Button--accent spectrum-Button--sizeM" style="align-self: flex-start; margin-top: 1rem;">
                     <span class="spectrum-Button-label has-no-wrap has-text-weight-bold">Learn more</span>
-                </a>
+                </a>-->
             </div>
         </div>
     </div>
@@ -105,9 +105,9 @@ Go directly to the workflows and concepts that match what you need to accomplish
                     </p>
                     <p class="is-size-6">Assign learning and monitor team progress.</p>
                 </div>
-                <a href="/help/migrated/managers/feature-summary/getting-started-manager.md" target="_blank" rel="referrer" class="spectrum-Button spectrum-Button--fill spectrum-Button--accent spectrum-Button--sizeM" style="align-self: flex-start; margin-top: 1rem;">
+                <!--<a href="/help/migrated/managers/feature-summary/getting-started-manager.md" target="_blank" rel="referrer" class="spectrum-Button spectrum-Button--fill spectrum-Button--accent spectrum-Button--sizeM" style="align-self: flex-start; margin-top: 1rem;">
                     <span class="spectrum-Button-label has-no-wrap has-text-weight-bold">Learn more</span>
-                </a>
+                </a>-->
             </div>
         </div>
     </div>
@@ -128,9 +128,9 @@ Go directly to the workflows and concepts that match what you need to accomplish
                     </p>
                     <p class="is-size-6">Connect systems, APIs, data, and workflows.</p>
                 </div>
-                <a href="/help/migrated/integration-admin/feature-summary/connectors.md" target="_blank" rel="referrer" class="spectrum-Button spectrum-Button--fill spectrum-Button--accent spectrum-Button--sizeM" style="align-self: flex-start; margin-top: 1rem;">
+                <!--<a href="/help/migrated/integration-admin/feature-summary/connectors.md" target="_blank" rel="referrer" class="spectrum-Button spectrum-Button--fill spectrum-Button--accent spectrum-Button--sizeM" style="align-self: flex-start; margin-top: 1rem;">
                     <span class="spectrum-Button-label has-no-wrap has-text-weight-bold">Learn more</span>
-                </a>
+                </a>-->
             </div>
         </div>
     </div>
@@ -139,7 +139,7 @@ Go directly to the workflows and concepts that match what you need to accomplish
 
 ## Start your learning journey as an administrator
 
-Build the skills you need to configure and manage Adobe Learning Manager.
+Follow guided learning paths in ALM Academy to configure and manage Adobe Learning Manager. Available for administrators. Links open in a new tab and may require sign-in.
 
 <div class="columns">
 
@@ -272,12 +272,11 @@ Build the skills you need to configure and manage Adobe Learning Manager.
 
 </div>
 
-Choose focused courses for key capabilities or follow guided learning paths. Academy links open in a new tab and may require sign-in.
 
 [**Explore ALM Academy**](https://cdn.content.adobelearningmanageracademy.com/?sdid=PC1PQ72T&mv=partner)
 
-<!--
-<div style="margin-top: 1rem;">
+
+<!--<div style="margin-top: 1rem;">
     <a href="https://cdn.content.adobelearningmanageracademy.com/?sdid=PC1PQ72T&mv=partner"
        target="_blank"
        rel="referrer"
@@ -286,8 +285,8 @@ Choose focused courses for key capabilities or follow guided learning paths. Aca
             Explore ALM Academy
         </span>
     </a>
-</div>
--->
+</div>-->
+
 
 ## Explore Adobe Learning Manager
 
@@ -353,9 +352,9 @@ Discover what's new, explore key features, and build your skills.
  </tbody>
 </table>
 
-Discover how ALM can help you create, manage, and deliver engaging learning experiences. Sign up for a personalized demo today.
+<!---Discover how ALM can help you create, manage, and deliver engaging learning experiences. Sign up for a personalized demo today.
 
-[**Sign up**](https://business.adobe.com/resources/demo/adobe-learning-manager-lms.html?sdid=P79NQBSV&mv=partner#make-personalized-learning-the-new-normal)
+[**Sign up**](https://business.adobe.com/resources/demo/adobe-learning-manager-lms.html?sdid=P79NQBSV&mv=partner#make-personalized-learning-the-new-normal)-->
 
 <!--
 <div>
