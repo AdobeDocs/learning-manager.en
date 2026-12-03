@@ -276,7 +276,8 @@ Follow guided learning paths in ALM Academy to configure and manage Adobe Learni
 [**Explore ALM Academy**](https://cdn.content.adobelearningmanageracademy.com/?sdid=PC1PQ72T&mv=partner)
 
 
-<!--<div style="margin-top: 1rem;">
+<!--
+<div style="margin-top: 1rem;">
     <a href="https://cdn.content.adobelearningmanageracademy.com/?sdid=PC1PQ72T&mv=partner"
        target="_blank"
        rel="referrer"
@@ -285,7 +286,8 @@ Follow guided learning paths in ALM Academy to configure and manage Adobe Learni
             Explore ALM Academy
         </span>
     </a>
-</div>-->
+</div>
+-->
 
 
 ## Explore Adobe Learning Manager
@@ -352,9 +354,11 @@ Discover what's new, explore key features, and build your skills.
  </tbody>
 </table>
 
-<!---
+<!--
 Discover how ALM can help you create, manage, and deliver engaging learning experiences. Sign up for a personalized demo today.
+-->
 
+<!--
 [**Sign up**](https://business.adobe.com/resources/demo/adobe-learning-manager-lms.html?sdid=P79NQBSV&mv=partner#make-personalized-learning-the-new-normal)
 -->
 
