@@ -313,7 +313,7 @@ Discover what's new, explore key features, and build your skills.
                     <li><a href="/help/migrated/administrators/feature-summary/insights-agent.md#create-a-report-from-an-insights-agent-answer">Insights Agent reports in Report Builder</a></li>
                 </ul>
                 <p>
-                    <a href="/help/migrated/whats-new.md">Explore all</a> | <a href="/help/migrated/release-note/release-notes.md">Release notes</a>
+                    <a href="/help/migrated/whats-new.md">Explore all features</a> | <a href="/help/migrated/release-note/release-notes.md">Release notes</a>
                 </p>
 
    
