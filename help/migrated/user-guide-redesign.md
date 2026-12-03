@@ -307,12 +307,14 @@ Discover what's new, explore key features, and build your skills.
    <p><strong>What's new in Adobe Learning Manager</strong>
     </p>
     <p>Explore the latest features and updates in December 2026 release.</p>
+                <ul>
+                    <li><a href="/help/migrated/integration-admin/feature-summary/configure-alm-mcp-server.md">Model Context Protocol server for Learner Assistant</a></li>
+                    <li><a href="/help/migrated/administrators/feature-summary/report-builder-visualization.md">Report Builder charts and dashboards</a></li>
+                    <li><a href="/help/migrated/administrators/feature-summary/insights-agent.md#create-a-report-from-an-insights-agent-answer">Insights Agent reports in Report Builder</a></li>
+                </ul>
                 <p>
-                    <a href="/help/migrated/whats-new.md">Summary of new features</a>
+                    <a href="/help/migrated/whats-new.md">Explore all</a> | <a href="/help/migrated/release-note/release-notes.md">Release notes</a>
                 </p>
-                <p>
-                    <a href="/help/migrated/authors/feature-summary/content-composer/content-composer-help.md">Content Composer (Beta)</a>
-    </p>
 
    
    </td>
@@ -379,8 +381,36 @@ Discover how ALM can help you create, manage, and deliver engaging learning expe
 </div>
 -->
 
-## Additional resources {#additional-resources}
+## Connect with us {#connect-with-us}
 
-- [Release notes](/help/migrated/release-note/release-notes.md)
-- [Ask community](https://community.adobe.com/adobe-learning-manager-466)
-- [Send feedback](https://github.com/AdobeDocs/learning-manager.en/issues)
+<table style="table-layout: fixed; width: 100%;">
+  <tbody>
+    <tr style="border: 0;">
+      <td style="width: 15%; vertical-align: middle;">
+        <img src="ask-community-1.png"
+             alt="Ask community"
+             style="width: 100%; object-fit: contain;">
+      </td>
+      <td style="width: 35%; vertical-align: middle;">
+        <p><strong>Ask community</strong></p>
+        <p>Connect with Adobe Learning Manager users, ask questions, and share knowledge.</p>
+        <p>
+          <a href="https://community.adobe.com/adobe-learning-manager-466">Visit community</a>
+        </p>
+      </td>
+      <td style="width: 15%; vertical-align: middle;">
+        <img src="send-feedback-1.png"
+             alt="Send feedback"
+             style="width: 100%; object-fit: contain;">
+      </td>
+      <td style="width: 35%; vertical-align: middle;">
+        <p><strong>Send feedback</strong></p>
+        <p>Share suggestions, report documentation issues, and help us improve the content.</p>
+        <p>
+          <a href="https://github.com/AdobeDocs/learning-manager.en/issues">Submit feedback</a>
+        </p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
