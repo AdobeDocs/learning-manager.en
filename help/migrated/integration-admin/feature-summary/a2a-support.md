@@ -4,7 +4,7 @@ jcr-language: en_us
 title: A2A support
 exl-id: 888e7b3c-f22c-433a-abc7-8a51890b77bd
 contentowner: mmanuel
-  - internal-label: Learning Manager
+internal-label: Learning Manager
 ---
 
 # Agent2Agent (A2A) support for Adobe Learning Manager
