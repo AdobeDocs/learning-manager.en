@@ -400,27 +400,26 @@ When courses are chargeable, authors can specify the course, Learning Path, or c
 
 ### Auto team formation for team based submissions {#enable-auto-team-formation}
 
-Turn on automatic team formation in the administrator settings, so Adobe Learning Manager groups enrolled learners into teams before each course instance starts.
+Turn on automatic team formation in the Administrator settings, so Adobe Learning Manager groups enrolled Learners into teams before each course instance starts.
 
-This setting is optional. Team submissions work without it, and instructors can create teams manually.
+This setting is optional. Team submissions work without it, and Instructors can create teams manually.
 
-When you turn on this account setting, Adobe Learning Manager automatically groups enrolled learners into teams a set number of days before the start of each course instance. The setting is off by default. Authors can adjust the schedule for their courses, and instructors can still create teams manually.
+When you turn on this account setting, Adobe Learning Manager automatically groups enrolled Learners into teams a set number of days before the start of each course instance. The setting is off by default. Authors can adjust the schedule for their courses, and Instructors can still create teams manually.
 
 1. In the administrator app, select **Settings** > **General**.
-
-1. In **Auto team formation for team based submissions section**, select **Edit**. The option remains disabled by default.
+2. In **Auto team formation for team-based submissions section**, select **Edit**. The option remains disabled by default.
 
    ![Auto team formation section in General settings](assets/Group-Team-submission-and-rubric-based-assessments-image1.png "Auto team formation section")
 
-1. Select the **Enable** checkbox.
+3. Select the **Enable** checkbox.
 
    ![Enable checkbox for automatic team formation](assets/Group-Team-submission-and-rubric-based-assessments-image2.png "Enable checkbox")
 
-1. Under **Team formation schedule**, enter the number of days in the **Create teams** field. The value must be 0 or higher. This field is required.
+4. Under **Team formation schedule**, enter the number of days in the **Create teams** field. The value must be 0 or higher. This field is required.
 
    ![Create teams field in the team formation schedule](assets/Group-Team-submission-and-rubric-based-assessments-image3.png "Team formation schedule")
 
-1. Select **Save**.
+5. Select **Save**.
 
 The setting works only for courses that have a team-based file submission module and an instance start date.
 
@@ -433,8 +432,8 @@ Adobe Learning Manager doesn't apply the change to existing courses because that
 You can change the setting at any time. Whatever you choose applies to all courses created after that, until you change it again. This lets you set the policy that suits your organization.
 
 * If you turn the setting off, courses that already use automatic team formation keep working as configured.
-* Teams that were already formed stay in place, and instructors can still edit them.
-* When authors create a new course, they can adjust the schedule for that course. View how authors set team rules.
+* Teams that were already formed stay in place, and Instructors can still edit them.
+* When Authors create a new course, they can adjust the schedule for that course. View how Authors set team rules.
 
 After you turn the setting off, teams that were already formed stay in place. Instructors can still edit them.
 
