@@ -32,13 +32,13 @@ Go directly to the workflows and concepts that match what you need to accomplish
             <div class="card-content is-padded-small" style="display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between;">
                 <div class="top-card-content">
                     <p class="headline is-size-6 has-text-weight-bold">
-                        <b><a href="/help/migrated/administrators/feature-summary/getting-started-admin.md" target="_blank" rel="referrer" title="Administrator">Administrator</a></b>
+                        <b>Administrator</b>
                     </p>
                     <p class="is-size-6">Configure accounts, users, access, and learning paths.</p>
                 </div>
-                <!--<a href="/help/migrated/administrators/feature-summary/getting-started-admin.md" target="_blank" rel="referrer" class="spectrum-Button spectrum-Button--fill spectrum-Button--accent spectrum-Button--sizeM" style="align-self: flex-start; margin-top: 1rem;">
+                <a href="/help/migrated/administrators/feature-summary/getting-started-admin.md" target="_blank" rel="referrer" class="spectrum-Button spectrum-Button--fill spectrum-Button--accent spectrum-Button--sizeM" style="align-self: flex-start; margin-top: 1rem;">
                     <span class="spectrum-Button-label has-no-wrap has-text-weight-bold">Learn more</span>
-                </a>-->
+                </a>
             </div>
         </div>
     </div>
@@ -55,13 +55,13 @@ Go directly to the workflows and concepts that match what you need to accomplish
             <div class="card-content is-padded-small" style="display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between;">
                 <div class="top-card-content">
                     <p class="headline is-size-6 has-text-weight-bold">
-                        <b><a href="/help/migrated/authors/feature-summary/getting-started-author.md" target="_blank" rel="referrer" title="Author">Author</a></b>
+                        <b>Author</b>
                     </p>
                     <p class="is-size-6">Create courses, certifications, content, and learning paths.</p>
                 </div>
-                <!--<a href="/help/migrated/authors/feature-summary/getting-started-author.md" target="_blank" rel="referrer" class="spectrum-Button spectrum-Button--fill spectrum-Button--accent spectrum-Button--sizeM" style="align-self: flex-start; margin-top: 1rem;">
+                <a href="/help/migrated/authors/feature-summary/getting-started-author.md" target="_blank" rel="referrer" class="spectrum-Button spectrum-Button--fill spectrum-Button--accent spectrum-Button--sizeM" style="align-self: flex-start; margin-top: 1rem;">
                     <span class="spectrum-Button-label has-no-wrap has-text-weight-bold">Learn more</span>
-                </a>-->
+                </a>
             </div>
         </div>
     </div>
@@ -78,13 +78,13 @@ Go directly to the workflows and concepts that match what you need to accomplish
             <div class="card-content is-padded-small" style="display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between;">
                 <div class="top-card-content">
                     <p class="headline is-size-6 has-text-weight-bold">
-                        <b><a href="/help/migrated/learners/feature-summary/getting-started-learner.md" target="_blank" rel="referrer" title="Learner">Learner</a></b>
+                        <b>Learner</b>
                     </p>
                     <p class="is-size-6">Discover, take, and track assigned learning.</p>
                 </div>
-                <!--<a href="/help/migrated/learners/feature-summary/getting-started-learner.md" target="_blank" rel="referrer" class="spectrum-Button spectrum-Button--fill spectrum-Button--accent spectrum-Button--sizeM" style="align-self: flex-start; margin-top: 1rem;">
+                <a href="/help/migrated/learners/feature-summary/getting-started-learner.md" target="_blank" rel="referrer" class="spectrum-Button spectrum-Button--fill spectrum-Button--accent spectrum-Button--sizeM" style="align-self: flex-start; margin-top: 1rem;">
                     <span class="spectrum-Button-label has-no-wrap has-text-weight-bold">Learn more</span>
-                </a>-->
+                </a>
             </div>
         </div>
     </div>
@@ -101,13 +101,13 @@ Go directly to the workflows and concepts that match what you need to accomplish
             <div class="card-content is-padded-small" style="display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between;">
                 <div class="top-card-content">
                     <p class="headline is-size-6 has-text-weight-bold">
-                        <b><a href="/help/migrated/managers/feature-summary/getting-started-manager.md" target="_blank" rel="referrer" title="Manager">Manager</a></b>
+                        <b>Manager</b>
                     </p>
                     <p class="is-size-6">Assign learning and monitor team progress.</p>
                 </div>
-                <!--<a href="/help/migrated/managers/feature-summary/getting-started-manager.md" target="_blank" rel="referrer" class="spectrum-Button spectrum-Button--fill spectrum-Button--accent spectrum-Button--sizeM" style="align-self: flex-start; margin-top: 1rem;">
+                <a href="/help/migrated/managers/feature-summary/getting-started-manager.md" target="_blank" rel="referrer" class="spectrum-Button spectrum-Button--fill spectrum-Button--accent spectrum-Button--sizeM" style="align-self: flex-start; margin-top: 1rem;">
                     <span class="spectrum-Button-label has-no-wrap has-text-weight-bold">Learn more</span>
-                </a>-->
+                </a>
             </div>
         </div>
     </div>
@@ -124,13 +124,13 @@ Go directly to the workflows and concepts that match what you need to accomplish
             <div class="card-content is-padded-small" style="display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between;">
                 <div class="top-card-content">
                     <p class="headline is-size-6 has-text-weight-bold">
-                        <b><a href="/help/migrated/integration-admin/feature-summary/connectors.md" target="_blank" rel="referrer" title="Integration administrator">Integration administrator</a></b>
+                        <b>Integration administrator</b>
                     </p>
                     <p class="is-size-6">Connect systems, APIs, data, and workflows.</p>
                 </div>
-                <!--<a href="/help/migrated/integration-admin/feature-summary/connectors.md" target="_blank" rel="referrer" class="spectrum-Button spectrum-Button--fill spectrum-Button--accent spectrum-Button--sizeM" style="align-self: flex-start; margin-top: 1rem;">
+                <a href="/help/migrated/integration-admin/feature-summary/connectors.md" target="_blank" rel="referrer" class="spectrum-Button spectrum-Button--fill spectrum-Button--accent spectrum-Button--sizeM" style="align-self: flex-start; margin-top: 1rem;">
                     <span class="spectrum-Button-label has-no-wrap has-text-weight-bold">Learn more</span>
-                </a>-->
+                </a>
             </div>
         </div>
     </div>
@@ -352,9 +352,11 @@ Discover what's new, explore key features, and build your skills.
  </tbody>
 </table>
 
-<!---Discover how ALM can help you create, manage, and deliver engaging learning experiences. Sign up for a personalized demo today.
+<!---
+Discover how ALM can help you create, manage, and deliver engaging learning experiences. Sign up for a personalized demo today.
 
-[**Sign up**](https://business.adobe.com/resources/demo/adobe-learning-manager-lms.html?sdid=P79NQBSV&mv=partner#make-personalized-learning-the-new-normal)-->
+[**Sign up**](https://business.adobe.com/resources/demo/adobe-learning-manager-lms.html?sdid=P79NQBSV&mv=partner#make-personalized-learning-the-new-normal)
+-->
 
 <!--
 <div>
