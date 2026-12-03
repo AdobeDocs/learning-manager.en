@@ -340,7 +340,7 @@ Discover what's new, explore key features, and build your skills.
    
    </td>
    <td><img src="./help/assets/overview/learning-experience-new.png" alt="Check what's new" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover;">
-   <p><strong>Cutomize platform</strong>
+   <p><strong>Customize platform</strong>
     </p>
    <p>
                     Experience Builder<br>
