@@ -7,7 +7,7 @@ product_v2:
     internal-label: Learning Manager
 ---
 
-# Feature availability in FedRAMP-authorizerd environments
+# Feature availability in FedRAMP-authorized environments
 
 ## Introduction
 
