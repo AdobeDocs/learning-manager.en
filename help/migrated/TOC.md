@@ -307,7 +307,7 @@ nudge: true
    * [Log in](learners/feature-summary/user-login.md)
    * [Profile Settings](learners/feature-summary/settings.md)
    * [Catalogs](learners/feature-summary/catalogs.md)
-   * [Preview a non-logged in course](../migrated/learners/feature-summary/non-logged-in-course-learners.md)
+   * [Explore courses in the public catalog](../migrated/learners/feature-summary/non-logged-in-course-learners.md)
    * Virtual Coach {#virtualcoach}
       * [Practice a role play with Virtual Coach](learners/feature-summary/virtual-coach/practice-role-play-with-virtual-coach.md)
       * [Understand your Virtual Coach performance report](learners/feature-summary/virtual-coach/understand-virtual-coach-performance-report.md)
