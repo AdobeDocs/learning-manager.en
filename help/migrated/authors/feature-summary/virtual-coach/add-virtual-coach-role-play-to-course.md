@@ -10,6 +10,8 @@ product_v2:
 
 # Add a Virtual Coach role-play to a course
 
+## Overview
+
 Publish a Virtual Coach role-play as a job aid, then add it to a course so learners can access it as part of a structured learning journey.
 
 Virtual Coach role-plays aren't added to courses directly. Instead, you first publish the role-play as a job aid, then add that job aid to a course as a module. This two-step process lets you reuse the same role-play across multiple courses without duplicating it. Under the hood, a published role-play is added to your Content Library as an LTI module, which is how it can be deployed as either a standalone job aid or a course module. Before you start, [create and publish a Virtual Coach role-play](/help/migrated/authors/feature-summary/virtual-coach/create-publish-virtual-coach-role-play.md) if you haven't already.
@@ -61,6 +63,8 @@ Once the job aid is published, add it to any course as a module. The role-play a
 >[!NOTE]
 >
 >Any updates you make to the job aid, including changes to the role-play content, are reflected automatically in all courses it's been added to. If the role-play is part of a formal assessment, republish the job aid after making changes so learners see the latest version.
+>
+>This doesn't apply to the passing score, topic weights, Knowledge/Style ratio, or learner presentation upload option. They are locked once the role-play is published, so updating the job aid can't change them. View [Settings locked after publishing](/help/migrated/authors/feature-summary/virtual-coach/create-publish-virtual-coach-role-play.md#settings-locked-after-publishing) for more information.
 
 ## Package Virtual Coach as part of a learning journey
 

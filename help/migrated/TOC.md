@@ -10,7 +10,7 @@ nudge: true
 * [Adobe Learning Manager User Guide](user-guide.md)
 * {hide-from-toc} [Adobe Learning Manager User Guide](user-guide-redesign.md)
 * Introduction {#introduction}
-   * [New features summary Dec 2026](whats-new.md)
+   * [New features summary December 2026](whats-new.md)
    * [New features summary August 2026](whats-new-aug-2026.md)
    * [New features summary April 2026](whats-new-april-2026.md)
    * [New features summary October 2025](/help/migrated/whats-new-october-2025.md)
@@ -63,6 +63,7 @@ nudge: true
       * [Active Fields](/help/migrated/administrators/feature-summary/active-fields.md)   
    * [Enable Safe Exam Browser](./administrators/feature-summary/safe-exam-browser.md)
    * [Add classroom locations](administrators/feature-summary/classroom.md)
+   * [Non-logged-in learning in Adobe Learning Manager](/help/migrated/administrators/feature-summary/non-logged-in-experience.md)
    * [Create course instances and learning paths](administrators/feature-summary/courses.md)
    * [Group (team) submissions and rubric based assessments](/help/migrated/administrators/feature-summary/team-submissions-and-rubrics.md)
    * [Module access time control](/help/migrated/administrators/feature-summary/module-access-time-control.md)
@@ -84,7 +85,6 @@ nudge: true
          * [Overview](/help/migrated/administrators/feature-summary/experience-builder/customization-overview.md)
          * [Customize Experience Builder](/help/migrated/administrators/feature-summary/experience-builder/customization-experience-builder.md)
       * [Experience Builder guidelines and limitations](/help/migrated/administrators/feature-summary/experience-builder/experience-builder-guidelines.md)
-      * [Non-logged in experience in Experience Builder](/help/migrated/administrators/feature-summary/experience-builder/non-logged-in-experience.md)
       * [Use a non-logged-in menu URL for self-registration](/help/migrated/administrators/feature-summary/experience-builder/non-logged-in-menu-url-self-registration.md)      
    * Settings {#settings}
       * [Overview](/help/migrated/administrators/feature-summary/settings/settings-overview.md)
@@ -166,7 +166,6 @@ nudge: true
    * [Map skill with skill domains](administrators/feature-summary/curation-skills.md)
    * [Native extensibility](administrators/feature-summary/native-extensibility.md)
    * [Multiple enrollment](administrators/feature-summary/multiple-enrollment.md)
-   * [Non-logged in experience for learners](administrators/feature-summary/non-logged-in-experience-learners.md)
    * [Learning Programs](administrators/feature-summary/learning-programs.md)
    * [Product Terminology](administrators/feature-summary/product-terminology.md)
 * Integration Admin {#integration}
@@ -222,6 +221,7 @@ nudge: true
    * [User login](authors/feature-summary/user-login.md)
    * [Content library](authors/feature-summary/content-library.md)
    * [Create, modify, and publish courses](authors/feature-summary/courses.md)
+   * [Create a non-logged-in course](./authors/feature-summary/non-logged-in-course.md)
    * [Create a course with Safe Exam Browser](./authors/feature-summary/create-a-course-with-safe-exam-browser.md)
    * [Create a learning path](/help/migrated/authors/feature-summary/create-learning-path.md)
    * [Catalogs](authors/feature-summary/catalogs.md)
@@ -307,6 +307,7 @@ nudge: true
    * [Log in](learners/feature-summary/user-login.md)
    * [Profile Settings](learners/feature-summary/settings.md)
    * [Catalogs](learners/feature-summary/catalogs.md)
+   * [Explore courses in the public catalog](../migrated/learners/feature-summary/non-logged-in-course-learners.md)
    * Virtual Coach {#virtualcoach}
       * [Practice a role play with Virtual Coach](learners/feature-summary/virtual-coach/practice-role-play-with-virtual-coach.md)
       * [Understand your Virtual Coach performance report](learners/feature-summary/virtual-coach/understand-virtual-coach-performance-report.md)

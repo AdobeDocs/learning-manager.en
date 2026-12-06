@@ -73,15 +73,15 @@ Live Hub now supports sessions of up to 5,000 attendees, multilingual closed cap
 
 [Learn more](/help/migrated/administrators/feature-summary/safe-exam-browser.md)
 
-**Non-logged-in enhancements:** Learning Manager now enables controlled access to learning content without requiring users to sign in.
+**Non-logged in experience enhancements:** Adobe Learning Manager introduces Public Catalog, a centralized configuration page that allows Administrators to manage public access to learning content and control how learning offerings are discovered by non-logged-in visitors, search engines, and AI assistants.
 
-* **Content consumption without logging in:** Administrators turn non-logged-in access on or off for the account. Authors make an entire course, or specific modules, available without login. Learning Paths and certifications follow the settings of the courses inside them. Only self-paced content is supported.
-* **Public catalogs:** Administrators choose which catalogs appear in the public academy.
-* **Discovery by search engines and AI assistants (Beta):** Public academies can be discovered by search engines and AI assistants. Each academy gets its own sitemap and robots.txt, and Learning Manager generates meta titles, meta descriptions, and structured data automatically. This capability requires a custom domain on native Adobe Learning Manager.
+The Training Data Access (TDA) connector, previously available for Integration Administrators, has been deprecated, and its functionality is now available under Public Catalog settings.  Administrators can manage allow-listed domains and data retrieval, and search service endpoints from the data delivery in the Public Catalog settings.
 
->[!NOTE]
->
->The documentation for this feature will be made available shortly.
+**How public catalogs work**
+
+* Administrators can enable Public Catalog from Advanced settings, select the catalogs to display in the public academy, and control how search engines and AI assistants discover public learning pages. Adobe Learning Manager also supports discoverability through automatically generated sitemaps, robots.txt files, and structured data. View [Non-logged-in experience](../administrators/feature-summary/non-logged-in-experience.md) for more information.
+* Authors can create and manage learning content that can be made available through public catalogs. View [Create a non-logged in course](/help/migrated/authors/feature-summary/non-logged-in-course.md) for more information.
+* Learners can explore publicly available learning content without signing in and discover relevant learning opportunities through search engines and AI assistants. View [Explore courses without signing in](../learners/feature-summary/non-logged-in-course-learners.md) for more information.
 
 **Virtual Coach:** Virtual Coach is an AI-powered role-play and coaching solution that allows Learners practice realistic workplace conversations. It supports nine languages and can be used as a standalone job aid or embedded within a course. 
 

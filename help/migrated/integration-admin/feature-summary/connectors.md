@@ -240,11 +240,15 @@ The Training Data Access connector enables organizations to create custom learni
 - Headless learning experience creation.
 - Advanced search and ﬁltering capabilities.
 
-For more information, see [Training Data Access connector](/help/migrated/integration-admin/feature-summary/training-data-access-connector.md).
+>[!NOTE]
+> 
+> Starting with the December 2026 M47 release, the Training Data Access (TDA) connector is deprecated. Administrators must enable non-logged in access to training metadata through the Activate Public Catalog settings.
+
+For more information, see [Activate Public Catalog](../../administrators/feature-summary/non-logged-in-experience.md).
 
 ## eCommerce and marketing connectors
 
-These connectors enable monetization of learning content and integration with marketing automation platforms.
+These connectors enables the monetization of learning content and integration with marketing automation platforms.
 
 ### Adobe Commerce connector
 

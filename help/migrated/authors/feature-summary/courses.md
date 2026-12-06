@@ -147,7 +147,7 @@ After enabling Gradebook, add your content modules and assign a weightage percen
 >
 >The scoring scale does not need to match across delivery types. A classroom session scored out of 100 and a SCORM module scored out of 10 can coexist in the same Gradebook. The formula normalizes each contribution automatically.
 
-### Add a team-based submission module in Adobe Learning Manager
+### Add a team-based submission module in Adobe Learning Manager {#add-team-based-submission-module}
 
 Add a team-based file submission module so one team member can upload a file for the whole team, and choose how it is reviewed and scored.
 
@@ -156,33 +156,27 @@ A team-based file submission module lets one learner submit a file on behalf of 
 ### Add the module to a course
 
 1. Sign in to Adobe Learning Manager as an Author.
-
-1. In the author app, create a course or open an unpublished course.
-
-1. Add a new activity module.
-
-1. Select the file submission activity type.
-
-1. Select the team-based option. The individual option is the earlier file submission module for single learners.
+2. In the author app, create a course or open an unpublished course.
+3. Add a new activity module.
+4. Select the file submission activity type.
+5. Select the team-based option. The individual option is the earlier file submission module for single learners.
 
    ![](assets/Group-Team-submission-and-rubric-based-assessments-image4.png)
 
-1. Select the instructor or instructors.
-
-1. Set the module duration.
+6. Select the instructor or instructors.
+7. Set the module duration.
 
 A course can have team-based and individual submission modules together. All team-based modules in a course instance share the same teams.
 
 ### Choose the review and scoring options
 
 1. Open the team-based file submission module.
-
-1. Choose whether **Reviewer approval is required**.
+2. Choose whether **Reviewer approval is required**.
 
    * If you turn it on, an instructor must approve or reject each submission before the module completes.
    * If you turn it off, the module completes for all team members as soon as the team submits.
 
-1. Choose a scoring method:
+3. Choose a scoring method:
 
    * Select manual scoring to let the instructor enter one overall score.
    * Select criteria-based scoring to calculate the score from the points on each evaluation plan option. This method requires an Evaluation Plan.
@@ -202,10 +196,8 @@ An evaluation plan is the set of questions that instructors use to assess a subm
 #### Turn on the evaluation plan
 
 1. Turn on the Evaluation Plan.
-
-1. Enter a description of the assessment.
-
-1. Choose whether learners can view the evaluation plan before they submit. This is off by default. Learners see the assessment description and each criterion's description. They don't see the answer options, points, or weightage.
+2. Enter a description of the assessment.
+3. Choose whether learners can view the evaluation plan before they submit. This is off by default. Learners see the assessment description and each criterion's description. They don't see the answer options, points, or weightage.
 
    ![Evaluation plan settings for a file submission module](assets/Group-Team-submission-and-rubric-based-assessments-image6.png "Evaluation plan settings")
 
@@ -217,7 +209,7 @@ You can add up to 100 evaluation parameters. Each parameter is either objective 
 
    ![Define parameters option with the Parameter/Question field](assets/Group-Team-submission-and-rubric-based-assessments-image7.png "Define parameters")
 
-1. Select the parameter type:
+2. Select the parameter type:
 
    * **Objective:** The instructor selects from answer options. Add the options.
 
@@ -227,18 +219,15 @@ You can add up to 100 evaluation parameters. Each parameter is either objective 
 
      ![Subjective parameter with a descriptive response](assets/Group-Team-submission-and-rubric-based-assessments-image9.png "Subjective parameter")
 
-1. For an objective parameter with criteria-based scoring, enter whole-number points for each option. Negative numbers are allowed. Each option needs a point value.
-
-1. Choose the parameter settings:
+3. For an objective parameter with criteria-based scoring, enter whole-number points for each option. Negative numbers are allowed. Each option needs a point value.
+4. Choose the parameter settings:
 
    * **Required:** The instructor must respond to the parameter. Parameters that aren't required show an optional tag to the instructor.
    * **Allow reviewer remarks:** The instructor can add remarks to the parameter. This option appears for objective parameters only.
 
-1. To let instructors add one comment for the whole evaluation plan, turn on overall remarks.
-
-1. Repeat for each question.
-
-1. Select **Save**.
+5. To let instructors add one comment for the whole evaluation plan, turn on overall remarks.
+6. Repeat for each question.
+7. Select **Save**.
 
 >[!NOTE]
 >
@@ -316,29 +305,25 @@ Automatic team creation acts as a fallback when instructors haven't created team
 
 The course must include a team-based submission module. Each instance needs a start date.
 
-## Set the team rules for a course
+### Set the team rules for a course
 
 1. In the author app, open a course that has a team-based submission module.
-
-1. Open the course settings, and then find the **Automatic team formation for team submissions** setting. It appears only when the course has at least one team-based file submission module.
-
-1. Select **Enable**.
+2. Open the course settings, and then find the **Automatic team formation for team submissions** setting. It appears only when the course has at least one team-based file submission module.
+3. Select **Enable**.
 
    ![Enable option for automatic team formation in course settings](assets/Group-Team-submission-and-rubric-based-assessments-image10.png "Enable automatic team formation")
 
-1. Review the **Team formation schedule**. If your administrator turned on the account setting, it shows the number of days they set. Teams are created that many days before the instance start date.
-
-1. Optional: To change the number of days for this course, select **Edit**, select **Yes** on the warning, and then enter a new number.
+4. Review the **Team formation schedule**. If your administrator turned on the account setting, it shows the number of days they set. Teams are created that many days before the instance start date.
+5. Optional: To change the number of days for this course, select **Edit**, select **Yes** on the warning, and then enter a new number.
 
    ![Warning shown when editing the team formation schedule](assets/Group-Team-submission-and-rubric-based-assessments-image11.png "Edit warning")
 
-1. Change the value to a different one.
+6. Change the value to a different one.
 
    ![Team formation schedule value field](assets/Group-Team-submission-and-rubric-based-assessments-image12.png "Team formation schedule value")
 
-1. Review the **Team formation schedule**. It starts with the account value. To use a different lead time, enter a new number of days.
-
-1. Choose how to form teams. Enter 1 or higher. A team can have up to 100 members.
+7. Review the **Team formation schedule**. It starts with the account value. To use a different lead time, enter a new number of days.
+8. Choose how to form teams. Enter 1 or higher. A team can have up to 100 members.
 
    * Select **Members per team** and enter the number of learners for each team.
 
@@ -348,7 +333,7 @@ The course must include a team-based submission module. Each instance needs a st
 
      ![Number of teams option](assets/Group-Team-submission-and-rubric-based-assessments-image14.png "Number of teams")
 
-1. Save your changes, and then publish the course.
+9. Save your changes, and then publish the course.
 
 >[!WARNING]
 >
@@ -356,29 +341,30 @@ The course must include a team-based submission module. Each instance needs a st
 
 ![Published course with automatic team formation settings](assets/Group-Team-submission-and-rubric-based-assessments-image15.png "Published course settings")
 
-## Set the instance start date
+### Set the instance start date
 
 1. Open the course instance.
-
-1. Enter a start date and select **Save**.
+2. Enter a start date and select **Save**.
 
    ![Instance start date field](assets/Group-Team-submission-and-rubric-based-assessments-image16.png "Instance start date")
 
 Teams are created at 12:00 am on the lead-time day, in the time zone of the instance. For example, with a lead time of 3 days, teams are created at 12:00 am three days before the start date. The start date only sets this timing. It doesn't block enrollment.
 
-## Change the team rules after publishing
+### Change the team rules after publishing
 
 You can change the rule, **Members per team**, or **Number of teams** at any time. The change applies to all instances but takes effect only where teams haven't been created yet. Teams that already exist are never regrouped.
 
-## Use team-based courses in learning paths
+### Use team-based courses in learning paths
 
 Teams belong to the course instance. If you add a team-based course to a learning path, set the lead time and start date on the course instance, not on the learning path. For how learners are divided, see team settings and limits.
 
-## Troubleshooting
+### Troubleshooting
 
-**Teams weren't created for an instance.** Check that the instance has a start date. Automatic creation doesn't run without one. Also check that automatic team formation is turned on for the course. Teams weren't created for an instance that starts soon.
+**Teams weren't created for an instance.** 
+Check that the instance has a start date. Automatic creation doesn't run without one. Also check that automatic team formation is turned on for the course. Teams weren't created for an instance that starts soon.
 
-**You can't find the course-level setting.** The setting appears only when the course has at least one team-based module. Add one before you publish.
+**You can't find the course-level setting.** 
+The setting appears only when the course has at least one team-based module. Add one before you publish.
 
 **You changed the rules, but the teams didn't change.** The rules apply only if teams haven't been created for the instance. To change existing teams, ask the instructor to edit them.
 

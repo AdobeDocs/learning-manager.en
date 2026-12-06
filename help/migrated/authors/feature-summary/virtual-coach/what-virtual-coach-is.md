@@ -94,6 +94,8 @@ An author builds every role-play from materials they provide — reference docum
 
 Every role-play produces an overall score made up of a **Knowledge score** (whether the learner covered the required topics and provided accurate information) and a **Style score** (how the learner communicated — pace, clarity, filler words, sentence length, and energy). Authors set the weight of each component when they configure the scenario. Understand the full breakdown of how these scores are calculated and how to interpret a report. Learn about [understanding your Virtual Coach performance report](/help/migrated/learners/feature-summary/virtual-coach/understand-virtual-coach-performance-report.md).
 
+Passing score, topic weights, and the Knowledge/Style ratio are locked once the role-play is published. View [Settings locked after publishing](/help/migrated/authors/feature-summary/virtual-coach/create-publish-virtual-coach-role-play.md#settings-locked-after-publishing) for more information.
+
 ## Key capabilities
 
 - **Voice-based interaction**: Learners speak naturally with an AI persona represented by a photorealistic AI avatar.

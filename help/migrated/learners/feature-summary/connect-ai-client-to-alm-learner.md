@@ -15,11 +15,11 @@ Your integration administrator must configure the connector first. If you don't 
 2. Find the Adobe Learning Manager connector in the list of connectors.
 3. Select **Connect**.
 4. Authenticate the connection and provide your Adobe Learning Manager account details when prompted.
-5. Ask a question about your learning. For ideas, learn more about [sample prompts for learners](/help/migrated/learners/feature-summary/sample-prompts-for-learners.md).
+5. Ask a question about your learning. For ideas, view [Sample prompts for learners](/help/migrated/learners/feature-summary/sample-prompts-for-learners.md).
 
 >[!NOTE]
 >
->You authenticate once. Your requests run with your own permissions, so you see only what you can access in Adobe Learning Manager.
+>You authenticate once. Your requests run with your own permissions, so you see only what you can access in Adobe Learning Manager. Answers to questions about learning content can differ in wording, formatting, and level of detail from answers in the Adobe Learning Manager Learning Assistant. Your AI client composes the displayed answer using its own model and instructions. This is expected behavior.
 
 ## Troubleshooting
 

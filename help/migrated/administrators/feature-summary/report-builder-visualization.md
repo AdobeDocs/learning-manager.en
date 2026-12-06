@@ -53,6 +53,37 @@ Choose the chart type by the question you want to answer.
 
 Create a chart from a saved report to see enrollment, completion, or time-spent data at a glance. You configure the chart once, and it draws from your report data each time you open it.
 
+## Chart load time and performance {#chart-load-time}
+
+### How visualization works {#how-visualization-works}
+
+A chart is built on a Report Builder report, and a dashboard can combine charts from several reports. A report must load successfully before its chart can be plotted. Chart load time therefore depends on the report's data, not on the chart alone.
+
+### What affects chart load time {#load-time-factors}
+
+The following factors combine to determine how long a chart takes to load:
+
+* **Filters applied.** Filters that reduce the data processed have the biggest effect.
+* **Amount of data in the report.** For example, the number of enrollments, users, user groups, or completions.
+* **Data sets and columns.** The number of data sets and specific columns combined in the report.
+* **Chart complexity.** The number of dimensions and measures, distinct counts, averages, and pivot charts.
+
+### Where charts load reliably {#charts-expected-to-work}
+
+* Charts built on existing templates, or on templates extended with logically related fields from data sets already in the template.
+* Reports where filters, such as a date range, reduce the data processed enough.
+
+### Where charts may not load {#charts-may-not-work}
+
+* Charts may time out or fail to load when the report processes a very large volume of data. This is most likely on templates that join manager hierarchies, user groups, and enrollments.
+* A chart request that runs longer than the time limit is stopped, and the chart shows an error message.
+
+### Improve chart load time {#improve-load-time}
+
+* Narrow the date range, such as the enrollment date, so the report covers less data.
+* Add filters, such as user group, course, learning object, or manager, to reduce the volume.
+* Reduce complexity. Use fewer dimensions and measures per chart, and avoid combining data sets you don't need.
+
 ### Before you create a chart {#before-you-create-chart}
 
 Confirm the following:
@@ -60,7 +91,7 @@ Confirm the following:
 * **Save the report.** The option to add a chart appears on the Report Builder page after you save the report.
 * **Use your own report.** Duplicate a shared report to create your own copy, and then use it to create charts.
 * **Check the size.** A report with more than 10 million rows can't be plotted. A summarized report with more than 10,000 data points isn't plotted. See Chart and dashboard limits.
-* **Optimize the data for visualization.** Apply appropriate report-level or chart-level filters to limit the amount of data plotted. The time required to load a chart depends on factors such as the volume of report data, the selected date range, and the combination of datasets and tables used in the report. Reports that process large data volumes or complex dataset combinations may take longer to load or may time out. If this occurs, narrow the filters or date range and try again.
+* **Optimize the data for visualization.** Apply report-level or chart-level filters to limit the data plotted. See [Chart load time and performance](#chart-load-time).
 * **Know your columns.** The chart's X axis (dimension) and Y axis (measure) come from your report's columns. To summarize the report itself, use **Group by** and aggregates. For more information, see Apply group by and aggregations.
 
 ### Configure a chart {#configure-chart}

@@ -19,7 +19,9 @@ Templates are organized by domain, simulation type, and language. Use the filter
 >[!TIP]
 >
 >Selecting a template doesn't lock you into its default configuration. Every field, including the persona background, topics, scoring weights, and conversation opening, can be edited after you select the template. Treat templates as a starting point, not a final design. For the full explanation of each configurable field, see [create and publish a Virtual Coach role-play](/help/migrated/authors/feature-summary/virtual-coach/create-publish-virtual-coach-role-play.md).
-
+>
+>
+>Before you publish, note that the passing score, topic weights, Knowledge/Style ratio, and learner presentation upload option can be edited only until the role-play is published. After that, they are locked. View [Settings locked after publishing](/help/migrated/authors/feature-summary/virtual-coach/create-publish-virtual-coach-role-play.md#settings-locked-after-publishing) for more information.
 
 1. Sign in to Adobe Learning Manager as an author.
 2. Select **Virtual Coach** in the left navigation pane.
