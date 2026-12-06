@@ -349,10 +349,11 @@ The browser warns authors before they reload or close the page while Content Com
 Learners can collapse the table of contents in courses published to Adobe Learning Manager or exported as SCORM packages. On mobile devices, the table of contents opens over the course content.
 Quiz option edits made by the AI assistant now appear in the editor. Correct answers are highlighted after submission, and quiz results fit on smaller screens.
 
-Earlier beta improvements to publishing and video
+### Earlier beta improvements to publishing and video
+
 An earlier beta update improved reliability when downloading large SCORM packages or publishing large courses to Adobe Learning Manager. Uploaded videos can now play and seek before the full file loads, and authors can preview a video as soon as they select it for upload.
 
-Learn more about Adobe Learning Manager Content Composer.
+[Learn more](./authors/feature-summary/content-composer/content-composer-help.md)
 
 ## Live Hub
 
