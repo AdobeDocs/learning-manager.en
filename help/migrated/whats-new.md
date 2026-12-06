@@ -331,6 +331,29 @@ Report Builder now includes the dataset name in default column headings of downl
 
 After the upgrade, existing reports without custom aliases show the updated headings, while report data, filters, and schedules aren't affected. If your scripts, spreadsheets, business intelligence dashboards, or integrations reference columns by heading, update them to the new names, or set a custom alias to keep a specific heading.
 
+## Adobe Learning Manager Content Composer (Beta)
+
+Authors can now embed web content and PDFs directly in their courses. This beta update also improves AI-assisted authoring, course navigation, and the quiz experience on mobile.
+
+### Embed web content and PDFs
+
+Use the Web Object block to add a web page by URL, paste embed code, or upload a PDF up to 100 MB. Authors can preview a PDF while it uploads. The block keeps the uploaded PDF when authors switch to another source type.
+
+### Authoring improvements
+
+Course outlines suggest merging topics that have limited source material. Content Composer also checks AI-generated content before adding it to a course. Preferences in the account menu lets authors change the app theme and language. Recents now shows only projects the author owns.
+The browser warns authors before they reload or close the page while Content Composer is generating content, responding to a prompt, or uploading a file.
+
+### Learner navigation and quizzes
+
+Learners can collapse the table of contents in courses published to Adobe Learning Manager or exported as SCORM packages. On mobile devices, the table of contents opens over the course content.
+Quiz option edits made by the AI assistant now appear in the editor. Correct answers are highlighted after submission, and quiz results fit on smaller screens.
+
+Earlier beta improvements to publishing and video
+An earlier beta update improved reliability when downloading large SCORM packages or publishing large courses to Adobe Learning Manager. Uploaded videos can now play and seek before the full file loads, and authors can preview a video as soon as they select it for upload.
+
+Learn more about Adobe Learning Manager Content Composer.
+
 ## Live Hub
 
 Live Hub is now generally available for Ultimate customers and remains in beta for Prime customers.
