@@ -337,17 +337,18 @@ Authors can now embed web content and PDFs directly in their courses. This beta 
 
 ### Embed web content and PDFs
 
-Use the Web Object block to add a web page by URL, paste embed code, or upload a PDF up to 100 MB. Authors can preview a PDF while it uploads. The block keeps the uploaded PDF when authors switch to another source type.
+Use the [Web Object](./authors/feature-summary/content-composer/add-content-component.md#add-a-web-object) block to add a web page by URL, paste embed code, or upload a PDF up to 100 MB. Authors can preview a PDF while it uploads. The block keeps the uploaded PDF when authors switch to another source type.
 
 ### Authoring improvements
 
-Course outlines suggest merging topics that have limited source material. Content Composer also checks AI-generated content before adding it to a course. Preferences in the account menu lets authors change the app theme and language. Recents now shows only projects the author owns.
-The browser warns authors before they reload or close the page while Content Composer is generating content, responding to a prompt, or uploading a file.
+- Course outlines suggest merging topics that have limited source material. Content Composer also checks AI-generated content before adding it to a course. 
+- Preferences in the account menu lets authors change the app theme and language. Recents now shows only projects the author owns.
+- The browser warns authors before they reload or close the page while Content Composer is generating content, responding to a prompt, or uploading a file.
 
 ### Learner navigation and quizzes
 
-Learners can collapse the table of contents in courses published to Adobe Learning Manager or exported as SCORM packages. On mobile devices, the table of contents opens over the course content.
-Quiz option edits made by the AI assistant now appear in the editor. Correct answers are highlighted after submission, and quiz results fit on smaller screens.
+- Learners can collapse the table of contents in courses published to Adobe Learning Manager or exported as SCORM packages. On mobile devices, the table of contents opens over the course content.
+- Quiz option edits made by the AI assistant now appear in the editor. Correct answers are highlighted after submission, and quiz results fit on smaller screens.
 
 ### Earlier beta improvements to publishing and video
 
