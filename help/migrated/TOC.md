@@ -175,6 +175,7 @@ nudge: true
    * [Migration manual](integration-admin/feature-summary/migration-manual.md)
    * [ALM-Workfront cancellation/update trigger](integration-admin/feature-summary/alm-workfront-cancellation.md)
    * [Track attendance through Adobe Connect recording views](integration-admin/feature-summary/track-attendance-through-adobe-connect.md)
+   * [Agent2Agent support for ALM](integration-admin/feature-summary/a2a-support.md)
    * Learning Manager Connectors {#connectors}
       * [Connectors overview](integration-admin/feature-summary/connectors.md)
       * [ADFS connector](integration-admin/feature-summary/adfs-connector.md)
